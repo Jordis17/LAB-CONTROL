@@ -144,20 +144,28 @@ ruido (misma semilla), integrador numérico y duración. Casos:
 `D2_MIL_LQR_BoP` (unos minutos en MATLAB; en Octave tardó ~35 min). Devolver
 `etapaC/resultados/C2_*` y `etapaD/resultados/D2_*` y `D_caso_LQR_*`.
 
-**Resultados preliminares (Octave 8.4, `verificacion_octave/D2_consola.txt`):**
+**Resultados (MATLAB R2026a, `resultados/D2_consola.txt`, 2026-11-30):**
 
 | Ensayo | PID | LQR |
 |---|---|---|
-| L1 requisitos: ts / Mp / ess | 1,30 s / 4,5 % / 0,16 mm | 2,03 s / 5,2 % / 0,15 mm (cumplen los dos) |
-| L1: inclinación máxima / temblor en reposo | 3,6° / 0,31° | 8,5° / 0,62° |
-| L2 empujón (LQR): sin AW / con AW | — | ess 12,7 / 11,6 mm; los dos llegan a 133 mm (pasan el borde) |
-| L3 desnivel 1°: max\|x\| / ess / vuelve a < 3 mm | 31,3 mm / 0,89 mm / 5,2 s | 24,0 mm / 1,23 mm / 8,8 s |
-| L5 retardo 120 ms: ts | 3,90 s (no cumple) | 1,77 s (cumple) |
-| L5 ruido 2 mm: ts | 7,0 s | 6,5 s (ninguno cumple) |
-| L5 c = 0,2: Mp | 37 % | 39 % (ninguno cumple) |
+| L1 requisitos: ts / Mp / ess | 1,30 s / 4,4 % / 0,18 mm | 1,00 s / 4,6 % / 0,40 mm (cumplen los dos) |
+| L1: tiempo de subida | 0,77 s | 0,60 s |
+| L1: inclinación máxima / temblor en reposo | 3,8° / 0,28° | 8,8° / 0,52° |
+| L2 empujón (LQR): sin AW / con AW | — | ess 13,3 / 12,2 mm; los dos llegan a 133 mm (pasan el borde) |
+| L3 desnivel 1°: max\|x\| / ess / vuelve a < 3 mm | 29,0 mm / 0,27 mm / 7,4 s | 21,0 mm / 0,19 mm / 8,3 s |
+| L4 dos ejes: ts por tramo | 3,4–4,2 s | 1,9–3,6 s |
+| L5 retardo 120 ms: ts | 3,03 s (no cumple) | 1,27 s (cumple) |
+| L5 ruido 2 mm | no se establece | no se establece |
+| L5 c = 0,2: Mp | 36 % | 40 % (ninguno cumple) |
 
-**Selección:** el PID sigue a las etapas E–H. Cumple los requisitos con menos de la mitad de la
-inclinación y la mitad del temblor del plato (importante con 1–2° de holgura), corrige el
-desnivel más rápido y es más simple: 3 ganancias y 2 variables internas, contra 7 y 5 del LQR.
+**Diferencia con la corrida en Octave:** el PID da lo mismo que en D1 de MATLAB. El LQR dio ts
+1,00 s en MATLAB y 2,03 s en Octave, con Mp de 4,6 % y 5,2 %. La secuencia de ruido es otra, y
+con un sobreimpulso cercano al 5 %, que es el ancho de la banda de ts, el tiempo de
+establecimiento cambia mucho con pequeñas diferencias. El informe usa los números de MATLAB.
+
+**Selección:** el PID sigue a las etapas E–H. El LQR es algo más rápido y tolera mejor el
+retardo, pero el PID cumple los requisitos con menos de la mitad de la inclinación y casi la
+mitad del temblor del plato (importante con 1–2° de holgura). Además corrige el desnivel un poco
+antes y es más simple: 3 ganancias y 2 variables internas, contra 7 y 5 del LQR.
 El LQR tolera mejor el retardo: es el candidato natural para un rediseño con el modelo
 identificado.

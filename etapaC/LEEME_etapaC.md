@@ -168,7 +168,7 @@ u      = −( Ke·e + Kv·v̂ + Σ Ku_i·θ_cmd[k−i] + Kz·z )
 z      ← z + Ts·sat(e, ±5 mm)    salvo saturado y el integrador empujando hacia la saturación
 ```
 
-### Resultados preliminares (Octave 8.4, `verificacion_octave/C2_consola.txt`; falta MATLAB)
+### Resultados (MATLAB R2026a, `resultados/C2_consola.txt`, 2026-11-30; idénticos a Octave)
 
 | Magnitud | LQR | PID (C1) |
 |---|---|---|
@@ -186,3 +186,5 @@ z      ← z + Ts·sat(e, ±5 mm)    salvo saturado y el integrador empujando ha
 **Cómo correrlo:** `cd etapaC`, `C2_disenar_LQR_BoP` (después de C1). Genera
 `resultados/C2_controlador_LQR.mat`, `C2_grilla.csv`, `C2_bode.csv`, `C2_robustez.csv` y
 `C2_consola.txt`.
+
+MATLAB (2026-11-30) dio exactamente lo mismo que Octave y confirmó K con `dlqr`: max|K − K_dlqr| = 2,1e-13.

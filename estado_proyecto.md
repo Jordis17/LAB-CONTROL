@@ -857,3 +857,19 @@ se movía la bola con la mano.
   modo.
 - Los firmwares `bop_controlador_estable` (PID) y `bop_controlador_lqr` se conservan. Al LQR
   solo se le agregó el bit 3 en la telemetría.
+
+### 2026-11-30 — C2 y D2 corridos en MATLAB R2026a
+
+- Consolas guardadas en `etapaC/resultados/C2_consola.txt` y `etapaD/resultados/D2_consola.txt`.
+  El equipo pegó solo las consolas; faltan subir los `.mat` y `.csv` de esas carpetas.
+- **C2:** idéntico a Octave. `dlqr` confirma K (diferencia 2,1e-13).
+- **D2:**
+  - El PID repite el D1 de MATLAB.
+  - El LQR da **ts 1,00 s**, Mp 4,6 %, ess 0,40 mm, θmax 8,8° y temblor de 0,52° (Octave daba
+    2,03 s y 5,2 %; la diferencia es la secuencia de ruido, con Mp cerca del 5 % de la banda).
+  - Con 120 ms de retardo: LQR 1,27 s (cumple), PID 3,03 s (no cumple).
+  - Desnivel: el PID vuelve a < 3 mm en 7,4 s y el LQR en 8,3 s.
+- **Informe actualizado:** tabla de la sección III-C con los números de MATLAB.
+  - El texto ya no dice que el PID sea más rápido. La selección se justifica por el esfuerzo del
+    actuador y el temblor, frente a la holgura del mecanismo, más la simplicidad.
+  - La curva del LQR de la figura del MIL sigue siendo la de Octave (falta el CSV de MATLAB).
