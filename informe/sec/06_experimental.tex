@@ -133,11 +133,23 @@ MIL D4, Y & $0 \rightarrow 50$        & 48,5  & 4,20 & 16,7 & 3,0 & 1,9 \\
 \end{table}
 
 Con el PID, ningún escalón se estableció dentro del tramo, y el error final fue de
-\SIrange{9}{80}{\milli\metre}, contra \SIrange{1.5}{3.0}{\milli\metre} en el MIL, sin sobreimpulso:
-con $\Kp = \SI{0.034}{\degree\per\milli\metre}$, un error de \SI{30}{\milli\metre} pide apenas
-\SI{1}{\degree}, del orden de la zona muerta identificada. En el círculo de
-\SI{45}{\milli\metre}, la órbita quedó centrada en $(6, -4)\,\si{\milli\metre}$, con un error
-mediano de \SI{30}{\milli\metre}, y la bola se detectó en todos los cuadros.
+\SIrange{9}{80}{\milli\metre}, contra \SIrange{1.5}{3.0}{\milli\metre} en el MIL, sin
+sobreimpulso. La bola avanza hacia la referencia y se detiene antes de llegar: en X quedó cerca
+de \SI{20}{\milli\metre} cuando se pedían \SI{40}{\milli\metre}. Con
+$\Kp = \SI{0.034}{\degree\per\milli\metre}$, un error de \SI{30}{\milli\metre} pide apenas
+\SI{1}{\degree}, que es del orden de la zona muerta del mecanismo, así que cerca de la
+referencia la inclinación pedida casi no llega al plato. El integrador, que debería eliminar ese
+error, solo acumula con la bola quieta, tenía un tope de \SI{3}{\degree} y sube a lo sumo
+$\Ki\,e_{\mathrm{clip}} \approx \SI{0.7}{\degree\per\second}$, de modo que en los \SI{4}{\second}
+de cada tramo no alcanza a despegar la bola. En Y la bola se quedó cerca de
+$-\SI{50}{\milli\metre}$ durante casi todo el ensayo, también con la referencia en cero: ese eje
+tiene la mayor holgura (hasta \SI{2.4}{\degree}, Tabla~\ref{tab:caracterizacion}), y el nivel del
+plato usado ese día estaba corrido, lo que se corrigió después. A esto se suma que la planta real
+responde con una ganancia unas cuatro veces menor que la del diseño y con unos
+\SI{0.3}{\second} de retardo (Sección~II-C), lo que la Sección~VII analiza con los márgenes del
+lazo. En el círculo de \SI{45}{\milli\metre}, la órbita quedó centrada en
+$(6, -4)\,\si{\milli\metre}$, con un error mediano de \SI{30}{\milli\metre}, y la bola se detectó
+en todos los cuadros.
 
 El 2026-11-18, en modo centro, la bola quedó \SI{55}{\second} quieta en
 $(110, 58)\,\si{\milli\metre}$ con el integrador en cero, porque se descargaba lejos de la
