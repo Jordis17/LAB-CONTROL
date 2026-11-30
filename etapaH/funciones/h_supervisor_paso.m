@@ -8,9 +8,9 @@ function [S, sal] = h_supervisor_paso(S, nueva, estado, v, boton, H)
 % Salidas (struct sal): ejecutar (corre el controlador en este paso), hab,
 % r, xh, vh (2x1), sin_tramas, modo, fase, ignorado, led.
 %#codegen
-sal.ejecutar = false;
-sal.hab = false;
-sal.ignorado = false;
+% Todos los campos se crean aqui (la generacion de codigo no permite agregarlos despues)
+sal = struct('ejecutar', false, 'hab', false, 'ignorado', false, 'sin_tramas', false, ...
+    'r', [0; 0], 'xh', [0; 0], 'vh', [0; 0], 'modo', 0, 'fase', 0, 'led', false);
 
 % Boton con antirrebote
 S.pasos_btn = S.pasos_btn + 1;
@@ -85,7 +85,7 @@ sal.fase = S.fase;
 % LED: sin tramas = parpadeo rapido; ensayo = destellos; centro = encendido; desarmado = apagado
 S.n_led = mod(S.n_led + 1, 300);
 if sal.sin_tramas
-    sal.led = mod(floor(S.n_led/30), 2) == 0;
+    sal.led = (mod(floor(S.n_led/30), 2) == 0);
 elseif S.modo == 3
     sal.led = mod(floor(S.n_led/45), 4) == 0;
 else

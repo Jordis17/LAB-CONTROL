@@ -127,7 +127,7 @@ catch err
 end
 fprintf('\nBloques del nivel superior:\n');
 b = find_system(mdl, 'SearchDepth', 1, 'Type', 'Block');
-for i = 2:numel(b)
+for i = 1:numel(b)
     fprintf('  %-28s %s\n', get_param(b{i},'Name'), get_param(b{i},'BlockType'));
 end
 save_system(mdl, archivo);
