@@ -13,4 +13,3 @@ D2_sat_con_AW: 179 cuadros, 9 saturados en el MIL, 9 en la ESP32
 Tiempo de _step en la ESP32 (todas las llamadas): max 31.3 us = 0.0939 % de Ts
 Resultado PIL del controlador (ESP32 vs MIL): PASS (criterio max|dif| <= 1e-12)
 FIN G4
-G5_PIL_lazo_cerrado_ESP32_BoP

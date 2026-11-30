@@ -1,6 +1,6 @@
 %% ETAPA G - SCRIPT 3: PREPARAR EL PIL EN LA ESP32 (ruta propia)
-% El PIL de Simulink no se puede usar con la ESP32 (G0, G0b, G0c; ver
-% LEEME_etapaG.md). Este script arma la ruta propia:
+% El PIL de Simulink no se puede usar con la ESP32 (el paquete de Arduino no
+% lo habilita para esa placa). Este script arma la ruta propia:
 %   1. Copia al sketch pil_esp32/bop_pil_esp32 EXACTAMENTE el codigo de
 %      etapaE/codigo_generado (el verificado en SIL, Etapa F), sin ert_main.c,
 %      y comprueba que las copias sean identicas byte a byte. El sketch solo
@@ -10,7 +10,7 @@
 %   3. Prueba la comunicacion con un paso.
 % Por que no se usa el codigo generado con la placa ESP32 (Controller_BoP_ESP32):
 % no es identico al verificado en SIL (tiene una variable temporal mas) y
-% depende de encabezados de Simulink (rtw_continuous.h). Ver LEEME_etapaG.md.
+% depende de encabezados de Simulink (rtw_continuous.h).
 % Requisitos: ESP32 en el puerto y nada mas usandolo; pyserial instalado
 % (sudo apt install python3-serial).
 % Salida: resultados/G3_consola.txt

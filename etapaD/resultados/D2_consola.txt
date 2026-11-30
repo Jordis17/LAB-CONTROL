@@ -68,4 +68,3 @@ Los dos: th_lim = 10.0 deg, Kalman sigma_a = 500, sigma_m = 1, servo omega_n = 5
 
 Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\resultados
 FIN D2
-D3_build_MIL_BoP

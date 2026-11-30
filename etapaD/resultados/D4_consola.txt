@@ -86,4 +86,3 @@ Metricas sobre x_hat en los instantes de captura (definiciones de C0, igual que 
 
 Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\resultados
 FIN D4
-E4_Code_preparation_BoP

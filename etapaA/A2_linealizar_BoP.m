@@ -41,7 +41,7 @@ fprintf('MATLAB %s\n', version);
 P = A0_parametros_BoP(true);
 L = bop_modelo_lineal(P);
 
-%% Parametros de la comparacion (decisiones de la Etapa A, documentadas en LEEME_etapaA.md)
+%% Parametros de la comparacion (decisiones de la Etapa A)
 A_casos_deg   = [1 10];        % las dos amplitudes de la comparacion [deg]
 x_pico_frac   = 0.6;           % desplazamiento maximo pedido al triplete, fraccion de x_max
 umbral_rel    = 5;             % umbral de validez del modelo lineal [% de max|x|]

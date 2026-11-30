@@ -26,4 +26,3 @@ BoP_MIL_PID_LQR
 Configuracion: ode4, paso fijo 1/3000 s (Ts/100, T_pwm/60), un solo task.
 Siguiente: D4_validar_MIL_BoP
 FIN D3
-D4_validar_MIL_BoP

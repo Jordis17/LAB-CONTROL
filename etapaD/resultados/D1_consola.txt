@@ -90,4 +90,3 @@ Simulacion: dt = Ts/33, retardo total 0.075 s (medicion 0.065 s + PWM), servo om
 
 Resultados en /home/ablopez@estudiantes.ie.tec.ac.cr/Downloads/git/LAB_Control/LAB-CONTROL/etapaD/resultados
 FIN D1
-cd ../etapaE, E0_build_Controller_BoP, E1_verificar_equivalencia_BoP

@@ -1,6 +1,6 @@
 function mp = mil_param_BoP()
 %MIL_PARAM_BOP Parametros de los modelos MIL de Simulink (etapaD, BoP_MIL_*.slx).
-% ARCHIVO GENERADO por mil_param_BoP_escribir (2026-11-30 15:58). No editar a mano.
+% Generado a partir de A0_parametros_BoP, C1 y C2. No editar a mano.
 %#codegen
 P.g = 9810;
 P.c_rod = 0.7142857142857143;

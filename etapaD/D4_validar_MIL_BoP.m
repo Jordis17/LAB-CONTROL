@@ -1,14 +1,14 @@
 %% ETAPA D - SCRIPT 4: SIMULACION Y METRICAS DE LOS MODELOS MIL DE SIMULINK
-% Corre los modelos que arma D3_build_MIL_BoP y calcula sus metricas con las
+% Corre los modelos MIL de Simulink (BoP_MIL_*.slx) y calcula sus metricas con las
 % mismas definiciones de toda la Etapa D (bop_metricas_respuesta, C0):
 %
 %   Parte 1  BoP_MIL_PID.slx      ensayo de requisitos y empujon de 420 mm/s con
 %                                 desnivel de 1 deg; tres ramas (sin saturacion,
 %                                 saturado sin AW, saturado con AW). Verifica R1-R4
-%                                 en la rama con AW (como A8_validar_TCLab_SIMC).
+%                                 en la rama con AW.
 %   Parte 2  BoP_MIL_LQR.slx      lo mismo con el LQR.
 %   Parte 3  BoP_MIL_PID_LQR.slx  requisitos y desnivel de 1 deg con las dos
-%                                 estrategias (como A9_metricas_CSD).
+%                                 estrategias.
 %   Parte 4  Simulink contra el MIL por script: cada rama se repite con
 %            bop_mil_simular en las mismas condiciones y se comparan las
 %            metricas y las senales cuadro a cuadro. Las dos implementaciones
@@ -18,7 +18,7 @@
 %            (mil_ensayo_BoP). Se esperan diferencias pequenas, no cero; la
 %            comparacion muestra que el modelo de Simulink es el mismo MIL.
 %
-% Requisitos: correr antes D3_build_MIL_BoP.
+% Requisitos: los tres modelos BoP_MIL_*.slx en etapaD.
 % Uso: en MATLAB, con etapaD como carpeta actual:  >> D4_validar_MIL_BoP
 % Salidas (resultados/): D4_consola.txt, D4_metricas.csv, D4_resultados.mat,
 %   D4_<modelo>_<ensayo>_<rama>.csv (series por cuadro). Columnas en orden_csv.md.
@@ -49,7 +49,7 @@ fprintf('Metricas sobre x_hat en los instantes de captura (definiciones de C0, i
 
 for m = {'BoP_MIL_PID','BoP_MIL_LQR','BoP_MIL_PID_LQR'}
     if ~isfile(fullfile(carpeta, [m{1} '.slx']))
-        error('D4:SinModelo', 'Falta %s.slx. Corra primero D3_build_MIL_BoP.', m{1});
+        error('D4:SinModelo', 'Falta %s.slx en etapaD.', m{1});
     end
 end
 

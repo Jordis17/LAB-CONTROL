@@ -6,8 +6,7 @@
 %   integrador (clamping, integracion condicional, recorte), tipos de dato y
 %   AUSENCIA de la planta.
 %
-% ANTES de correr este script: Code Generation Advisor (ver LEEME_etapaE.md,
-% seccion 3). Criterio: cero Fail; las advertencias se revisan y se
+% ANTES de correr este script: Code Generation Advisor. Criterio: cero Fail; las advertencias se revisan y se
 % justifican; NO usar "Fix All" ni modificaciones automaticas.
 %
 % Requisitos: Embedded Coder, Controller_BoP.slx (E0), E1 en PASS.

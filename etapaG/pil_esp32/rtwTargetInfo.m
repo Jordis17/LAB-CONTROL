@@ -5,7 +5,7 @@ function rtwTargetInfo(tr)
 % Por que: el Simulink Support Package for Arduino Hardware (R2026a) trae PIL
 % para Arduino ("Arduino Board", arduinoregistry/registerpil.m), pero solo lo
 % habilita en las placas con boardInfo.IsPilSupported = true. En la clase
-% ESP32WROOMdevkitC_38Board esa propiedad es 0 (G0c, 2026-11-06), asi que la
+% ESP32WROOMdevkitC_38Board esa propiedad es 0 (comprobado el 2026-11-06), asi que la
 % ESP32 queda sin conexion PIL.
 %
 % Que hace: registra "ESP32 BoP (Arduino PIL)", que usa una subclase sin cambios

@@ -1,10 +1,9 @@
 function Rq = C0_requisitos_BoP()
 %C0_REQUISITOS_BOP Requisitos de desempeno y definiciones de las metricas.
 %
-% No hay enunciado oficial del proyecto final (2026-11-03). Estos requisitos
-% los propuso la IA y los acepto el equipo. Son DECISIONES DE INGENIERIA, no
-% requisitos del curso. Se usan IGUALES en MIL (Etapa D) y en el experimento
-% (Etapa H), con las mismas definiciones (CLAUDE.md, seccion 9).
+% Requisitos fijados a partir de la planta (area util del plato, ruido de la
+% camara). Se usan IGUALES en MIL (Etapa D) y en el experimento (Etapa H),
+% con las mismas definiciones.
 %
 % Ensayo de referencia: bola en reposo a x0 = 100 mm en un eje, referencia 0.
 

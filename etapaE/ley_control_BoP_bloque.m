@@ -2,8 +2,7 @@ function [th_cmd, I_est, saturado] = ley_control_BoP_bloque(r, x_hat, v_hat, hab
     Kp, Ki, Kd, Ts, th_lim, e_clip, v_int, Nq)
 %LEY_CONTROL_BOP_BLOQUE Funcion principal del bloque MATLAB Function de Controller_BoP.slx.
 %
-% E0_build_Controller_BoP copia este archivo, seguido de bop_ley_control.m,
-% dentro del bloque "ley_control". El modelo queda autocontenido: no depende
+% El bloque "ley_control" contiene este archivo seguido de bop_ley_control.m. El modelo queda autocontenido: no depende
 % de archivos externos despues de construido.
 %
 % Un eje. Se llama una vez por cuadro de camara (Ts).

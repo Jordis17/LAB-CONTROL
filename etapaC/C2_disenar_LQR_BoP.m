@@ -1,7 +1,6 @@
 %% ETAPA C - SEGUNDA ESTRATEGIA: LQR CON ACCION INTEGRAL (UN EJE; EL OTRO ES IGUAL)
-% El enunciado del proyecto final (Intrucciones.txt) pide dos estrategias de control
-% distintas llevadas hasta MIL. La primera es el PID con integracion condicional
-% (C1). Esta es la segunda: realimentacion de estados optima (LQR) sobre un modelo
+% Segunda estrategia de control, validada hasta MIL igual que la primera (el PID
+% con integracion condicional, C1): realimentacion de estados optima (LQR) sobre un modelo
 % discreto que incluye el retardo del lazo, con un integrador del error (LQI).
 %
 % Por que esta y no otra:

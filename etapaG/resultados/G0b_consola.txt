@@ -88,4 +88,3 @@ Donde aparece IsPilSupported:
 /home/ablopez@estudiantes.ie.tec.ac.cr/Documents/MATLAB/SupportPackages/R2026a/toolbox/target/supportpackages/arduinotarget/+arduinoregistry/registerpil.m:33:					isConfigSetCompatible = boardInfo.IsPilSupported;
 
 FIN G0b
-G0_prueba_PIL_minima_BoP

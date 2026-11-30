@@ -1,0 +1,9 @@
+ensayo,senal,muestras,max_abs_dif,rmse,igualdad_exacta,pasa
+requisitos,thcmd,196,0,0,1,1
+requisitos,I,196,0,0,1,1
+requisitos,xh,196,0,0,1,1
+requisitos,sat,196,0,0,1,1
+empujon,thcmd,181,0,0,1,1
+empujon,I,181,0,0,1,1
+empujon,xh,181,0,0,1,1
+empujon,sat,181,0,0,1,1

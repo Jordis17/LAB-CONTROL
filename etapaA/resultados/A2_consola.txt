@@ -258,4 +258,3 @@ MATLAB 26.1.0.3346908 (R2026a) Update 5
 
 Resultados guardados en /home/ablopez@estudiantes.ie.tec.ac.cr/Downloads/git/LAB_Control/LAB-CONTROL/etapaA/resultados
 FIN A2
-cd ../etapaC, C1_disenar_controlador_BoP

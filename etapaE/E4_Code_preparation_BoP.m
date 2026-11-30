@@ -1,9 +1,8 @@
-%% ETAPA E - SCRIPT 4: MODELO DE PREPARACION PARA CODIGO (BoP_Code_preparation.slx)
-% Equivalente al A9_Code_preparation.slx del Proyecto 1: el caso que sigue a
-% la generacion de codigo (PID saturado con anti-windup) con el controlador
-% separado en un bloque Model que referencia Controller_BoP.slx, la referencia
-% intocable de las etapas E a G, y la misma planta del MIL de Simulink
-% (etapaD, mil_construir_modelo).
+%% ETAPA E - SCRIPT 4: COMPROBACION DEL MODELO DE PREPARACION PARA CODIGO
+% BoP_Code_preparation.slx tiene el caso que sigue a la generacion de codigo
+% (PID saturado con anti-windup) con el controlador separado en un bloque
+% Model que referencia Controller_BoP.slx, la referencia de las etapas E a G,
+% y la misma planta del MIL de Simulink (etapaD/BoP_MIL_PID.slx).
 %
 % Comprobacion: con el mismo ensayo, BoP_Code_preparation y la rama
 % Lazo_PID_conAW de etapaD/BoP_MIL_PID.slx deben dar exactamente lo mismo
@@ -12,15 +11,13 @@
 % Criterio PASS (igual que E1): max|dif| <= 1e-12 en th_cmd, I y x_hat, y
 % ninguna diferencia en saturado.
 %
-% Requisitos: etapaE/Controller_BoP.slx (E0) y etapaD/BoP_MIL_PID.slx (D3).
-% No modifica Controller_BoP.slx: solo lo referencia. No sobrescribe
-% BoP_Code_preparation.slx salvo forzar = true.
+% Requisitos: etapaE/Controller_BoP.slx, etapaE/BoP_Code_preparation.slx y
+% etapaD/BoP_MIL_PID.slx.
 % Uso: en MATLAB, con etapaE como carpeta actual:  >> E4_Code_preparation_BoP
-% Salidas: BoP_Code_preparation.slx, resultados/E4_consola.txt,
-%          resultados/E4_equivalencia.csv, resultados/E4_resultados.mat
+% Salidas: resultados/E4_consola.txt, resultados/E4_equivalencia.csv,
+%          resultados/E4_resultados.mat
 
 clearvars; close all; clc;
-forzar = false;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
@@ -38,24 +35,17 @@ fprintf('ETAPA E - E4_Code_preparation_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH
 fprintf('MATLAB %s\n', version);
 
 if ~isfile(fullfile(etapaD,'BoP_MIL_PID.slx'))
-    error('E4:SinMIL', 'Falta etapaD/BoP_MIL_PID.slx. Corra primero etapaD/D3_build_MIL_BoP.');
+    error('E4:SinMIL', 'Falta etapaD/BoP_MIL_PID.slx.');
 end
 S1 = load(fullfile(raiz,'etapaC','resultados','C1_controlador.mat'));  Rq = S1.Rq;
 init_Controller_BoP();
 load_system(fullfile(carpeta,'Controller_BoP.slx'));
 mp = mil_param_BoP();
 
-%% Construccion
 mdl = 'BoP_Code_preparation';
 archivo = fullfile(carpeta, [mdl '.slx']);
-if isfile(archivo) && ~forzar
-    fprintf('%s ya existe; no se reconstruye (forzar = false)\n', mdl);
-else
-    fprintf('Construyendo %s\n', mdl);
-    rama = struct('sub', 'Lazo_Controller_BoP', 'suf', 'REF', 'tipo', 'REF', 'ideal', false, 'usar_aw', true);
-    mil_construir_modelo(mdl, archivo, rama, ['Preparacion para codigo: PID saturado con anti-windup ' ...
-        'con el controlador en un bloque Model que referencia Controller_BoP.slx (modo Normal) y la ' ...
-        'planta del MIL de Simulink. Ensayo en la variable mil (mil_ensayo_BoP).']);
+if ~isfile(archivo)
+    error('E4:SinModelo', 'Falta %s.', archivo);
 end
 
 %% Comparacion con el MIL de Simulink

@@ -10,7 +10,7 @@ function qdd = bop_aceleracion(q, qd, th, thd, thdd, P)
 %   thd, thdd            primera y segunda derivada de th [rad/s, rad/s^2]
 %   qdd  = [xdd; ydd]    [mm/s^2]
 %
-% Modelo (Lagrange, derivado en etapaA/LEEME_etapaA.md, seccion 2):
+% Modelo (Lagrange):
 %   - rotacion del plato R = Rx(thy)*Ry(-thx) alrededor del centro de la junta
 %     universal (eje exterior de la cruceta fijo a la base sobre X);
 %   - centro de la bola a una altura h sobre el pivote, medida sobre la normal;

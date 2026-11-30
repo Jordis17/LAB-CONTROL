@@ -1,8 +1,7 @@
 """Margen de fase del lazo con el modelo nominal identificado y retardo puro.
 
 L(s) = c*g*(Kd*s + Kp + Ki/s)*exp(-td*s)/s^2   (ganancias en rad/mm, g en mm/s^2)
-Repite el calculo del rediseno preliminar (estado_proyecto.md, 2026-11-13), que se hizo
-originalmente fuera de MATLAB. Correr: python3 informe/scripts/margenes_retardo.py
+Repite el calculo del rediseno preliminar del 2026-11-13. Correr: python3 informe/scripts/margenes_retardo.py
 """
 import numpy as np
 G, R = 9810.0, np.pi / 180

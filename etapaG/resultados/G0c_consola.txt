@@ -499,4 +499,3 @@ arduino-cli:
 /home/ablopez@estudiantes.ie.tec.ac.cr/Documents/MATLAB/SupportPackages/R2026a/3P.instrset/arduinoide.instrset/aCLI/arduino-cli
 
 FIN G0c
-G0_prueba_PIL_minima_BoP

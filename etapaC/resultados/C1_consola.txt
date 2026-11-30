@@ -99,4 +99,3 @@ MATLAB 26.1.0.3346908 (R2026a) Update 5
 
 Controlador guardado en /home/ablopez@estudiantes.ie.tec.ac.cr/Downloads/git/LAB_Control/LAB-CONTROL/etapaC/resultados/C1_controlador.mat (variable Ctrl)
 FIN C1
-cd ../etapaD, D1_MIL_BoP

@@ -1,6 +1,5 @@
 %% ETAPA D - MIL DE LA SEGUNDA ESTRATEGIA (LQR) Y COMPARACION CON EL PID
-% El enunciado pide dos estrategias de control validadas hasta MIL. Este script
-% evalua el LQR de C2 con el mismo simulador, la misma planta, el mismo Ts,
+% Este script evalua el LQR de C2 con el mismo simulador, la misma planta, el mismo Ts,
 % retardo, ruido (misma semilla), configuracion numerica y tiempo de simulacion
 % que el PID de D1, y corre el PID en cada caso para comparar en igualdad:
 %   L1  Requisitos: bola a 100 mm en X, referencia 0.

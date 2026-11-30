@@ -6,4 +6,3 @@ Rama SIL   : Ctrl_X_SIL y Ctrl_Y_SIL en modo "Software-in-the-loop (SIL)", plant
 
 Banco guardado: /home/ablopez@estudiantes.ie.tec.ac.cr/Downloads/git/LAB_Control/LAB-CONTROL/etapaF/BoP_Test_SIL.slx
 FIN F0
-F1_comparar_Normal_SIL_BoP

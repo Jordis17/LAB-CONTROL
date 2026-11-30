@@ -1,5 +1,5 @@
 function M = b_metricas_ajuste(y, yhat)
-%B_METRICAS_AJUSTE Metricas de validacion (CLAUDE.md, Etapa B).
+%B_METRICAS_AJUSTE Metricas de validacion (Etapa B).
 %   RMSE, MAE, sesgo = media(y - yhat), R2, FIT = 100*(1 - ||e|| / ||y - media(y)||),
 %   y estructura temporal del residuo: autocorrelacion en el retardo 1 y pendiente
 %   del residuo contra el tiempo de muestra (si el residuo tiene tendencia o esta

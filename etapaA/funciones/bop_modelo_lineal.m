@@ -3,7 +3,7 @@ function L = bop_modelo_lineal(P)
 %
 %   L = bop_modelo_lineal(P)
 %
-% Linealizando bop_aceleracion y bop_medicion (ver LEEME_etapaA.md):
+% Linealizando bop_aceleracion y bop_medicion:
 %
 %   xdd = c*( -g*th + h_ef*thdd ),     h_ef = h + k*r_b
 %   Xm  = x - h*th                      (lo que mide la camara)

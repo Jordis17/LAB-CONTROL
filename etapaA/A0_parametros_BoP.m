@@ -71,7 +71,7 @@ P.T_pwm     = 0.020;           % periodo del PWM del servo [s] (50 Hz)    HOJA_D
 
 %% Medicion
 P.Ts        = 1/30;            % periodo de muestreo [s], nominal 30 fps  PENDIENTE medir (--period)
-P.retardo   = 0.075;           % retardo total del lazo [s]               ESTIMADO (punto medio de 60-90 ms, CLAUDE.md)
+P.retardo   = 0.075;           % retardo total del lazo [s]               ESTIMADO (punto medio de 60-90 ms, estimacion a priori)
                                % Reemplazar con run_benchmark.py --latency.
 P.H_cam     = 450.0;           % lente sobre la cara superior del plato [mm]   MEDIDO (confirmado por el equipo)
 

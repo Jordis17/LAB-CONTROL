@@ -124,4 +124,3 @@ Inspeccion automatica: PASS
 Pendiente manual: revisar el reporte html (codigo_generado/html) y completar la
 tabla de correspondencia modelo <-> codigo con estas lineas.
 FIN E2
-F1_comparar_Normal_SIL_BoP

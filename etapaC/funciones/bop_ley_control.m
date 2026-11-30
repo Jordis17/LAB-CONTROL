@@ -7,8 +7,8 @@ function [th_cmd, I_n, nq_n, u, saturado, integra] = bop_ley_control(x_hat, v_ha
 %
 % UNICA FUENTE del algoritmo. La usan:
 %   - el MIL (etapaD, a traves de bop_controlador_paso), y
-%   - el bloque MATLAB Function de Controller_BoP.slx (etapaE): el script
-%     E0_build_Controller_BoP copia este archivo dentro del bloque.
+%   - el bloque MATLAB Function de Controller_BoP.slx (etapaE), que contiene
+%     una copia de este archivo.
 % Si se cambia aqui, hay que reconstruir el modelo y repetir E1 (equivalencia).
 %
 % Entradas:  x_hat [mm], v_hat [mm/s], r [mm], I [rad], nq [cuadros]

@@ -10,7 +10,7 @@
 
 clearvars; close all; clc;
 puerto = '/dev/ttyUSB0';
-f_cpu = 240e6;                          % ESP32_CPUFrequency de la placa (G0c)
+f_cpu = 240e6;                          % ESP32_CPUFrequency de la placa
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
@@ -25,7 +25,7 @@ diary(archivoConsola);  limpiezaDiary = onCleanup(@() diary('off'));
 fprintf('ETAPA G - G4_PIL_controlador_ESP32_BoP   (%s)\nMATLAB %s\n', datestr(now,'yyyy-mm-dd HH:MM:SS'), version);
 tol = 1e-12;
 
-% Mismos ensayos que G0 y E1
+% Mismos ensayos que E1
 S = load(fullfile(raiz,'etapaC','resultados','C1_controlador.mat'));
 C = S.Ctrl;  P = A0_parametros_BoP();
 base = bop_mil_config(P, C);

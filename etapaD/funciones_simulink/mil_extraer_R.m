@@ -17,7 +17,7 @@ function R = mil_extraer_R(out, suf, mil, Ts)
 try
     [~, u] = leer(out, ['u_' suf]);
 catch
-    u = th;            % rama REF: el bloque Model no expone u (igual que en el Proyecto 1)
+    u = th;            % rama REF: el bloque Model no expone u
 end
 [tc, x] = leer(out, ['x_' suf]);
 

@@ -1,6 +1,6 @@
 function Pp = planta_bop_param()
 %PLANTA_BOP_PARAM Parametros de la planta del banco SIL/PIL.
-% ARCHIVO GENERADO por planta_bop_param_escribir (2026-11-06 10:35). No editar a mano.
+% Generado a partir de A0_parametros_BoP y C1_controlador.mat. No editar a mano.
 %#codegen
 P.g = 9810;
 P.c_rod = 0.7142857142857143;

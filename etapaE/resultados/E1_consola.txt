@@ -24,4 +24,3 @@ Caso D4_dos_ejes    eje 2: 269 cuadros, saturado en 0, habilitado desde el cuadr
 
 Resultado: Parte A PASS, Parte B PASS
 FIN E1
-E2_generar_codigo_BoP
