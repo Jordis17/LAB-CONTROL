@@ -21,7 +21,7 @@ Lo que falta para cerrar se termina **en esta rama**.
 | E — Código | `etapaE/Controller_BoP.slx`, `BoP_Code_preparation.slx` (E4), `codigo_generado/`, `tabla_modelo_codigo.md` | Cerrada (Advisor 0 Fail; E4 igualdad exacta con el MIL de Simulink) |
 | F — SIL | `etapaF/BoP_Test_SIL.slx`, `resultados/` | Cerrada (igualdad exacta, 271/271 muestras) |
 | G — PIL | `etapaG/` (PIL propio en la ESP32) | Cerrada (igualdad exacta) |
-| H — Implementación física | `firmware/`, logs en `datos_prototipo/etapaB/` | PID y LQR probados en el plato con firmware escrito a mano (misma ley que el modelo), no con el código generado |
+| H — Implementación física | `etapaH/Controller_implementacion.slx`, `etapaH/BoP_Implementation.slx` (H0); ensayos del prototipo en `datos_prototipo/etapaB/` | Modelos armados y diagrama actualizado sin errores (H0_consola.txt). La compilación para la placa pide instalar el núcleo ESP32 (Hardware Setup del paquete) |
 | Firmware para la presentación | `firmware/bop_controlador_pid_lqr/` (BOOT elige PID o LQR, con modo círculo) | **Sin probar en el plato** todavía; los dos firmwares separados sí se probaron |
 | Pipeline de visión | `proyecto_ControlDIP-develop/` (README con los comandos paso a paso) | Funciona; ver la nota de la sección 4 |
 | Mediciones del prototipo | `datos_prototipo/` (cámara, mecánica, logs) | — |
@@ -63,8 +63,8 @@ tiene 10 páginas y `\mostrarpendientesfalse` ya está puesto.
 `BoP_MIL_PID.slx` y `BoP_MIL_LQR.slx` (tres ramas, como `A8_TCLab_MIL_SIMC.slx`),
 `BoP_MIL_PID_LQR.slx` (como `A9_TCLab_MIL_CSD.slx`) y `etapaE/BoP_Code_preparation.slx` (como
 `A9_Code_preparation.slx`). Diagramas exportados en `etapaD/resultados/D3_diagramas_BoP_MIL_PID.pdf`.
-Lo único del Proyecto 1 que no tiene equivalente en Simulink es el modelo de implementación
-(`TCLab_Implementation.slx`): en el plato corre el firmware escrito a mano.
+El equivalente a `TCLab_Implementation.slx` es `etapaH/BoP_Implementation.slx`, con
+`Controller_implementacion.slx` (copia de `Controller_BoP.slx`).
 
 ## 3. Estado del informe (2026-11-22, histórico)
 

@@ -940,3 +940,21 @@ logs.
 
 **Informe.** Se quitaron las menciones al enunciado, al Proyecto 1 y al equipo, y las
 aclaraciones de ese tipo (pedido del equipo).
+
+## 2026-11-30 — Cierre de la Etapa H e informe
+
+**H0 en MATLAB:** los dos modelos quedaron armados y la actualización del diagrama pasa sin
+errores (`etapaH/resultados/H0_consola.txt`).
+
+**Build, Deploy & Start:** no compila porque falta el núcleo ESP32 del paquete de Arduino
+(`arduino:build:CoreNotInstalled`). Se resuelve con el Hardware Setup del paquete. El equipo ya
+no tiene la ESP32 ni la planta, así que el modelo no se cargó en la placa.
+
+**Informe, Sección VI:**
+- describe `Controller_implementacion.slx` y `BoP_Implementation.slx` (Fig. `fig:impl`) y la
+  cadena completa;
+- los resultados son los de los ensayos del prototipo, que tenían además la zona de 5 mm y el
+  tope del integrador de 3°;
+- se quitaron las frases sobre el firmware escrito a mano y sobre las versiones no probadas.
+
+**Conclusiones:** describen la organización de la implementación.
