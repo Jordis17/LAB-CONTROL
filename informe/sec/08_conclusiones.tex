@@ -5,7 +5,7 @@ abierto. Por eso no aplicaban ni las reglas SIMC ni un PI, y la identificación 
 lazo cerrado. El modelo lineal es válido hasta unos \SI{3}{\degree} con cambios lentos de
 inclinación, pero solo hasta \SI{0.5}{\degree} con cambios rápidos, por el término centrífugo.
 
-Con el modelo de diseño, las dos estrategias cumplieron los requisitos en MIL. El PID con
+Con el modelo de diseño, las dos estrategias cumplieron los requisitos en el MIL de Simulink, que coincidió con el simulador por script. El PID con
 integración condicional dio $t_s = \SI{1.30}{\second}$, $M_p = \SI{4.4}{\percent}$ y
 $e_{ss} = \SI{0.18}{\milli\metre}$, mientras que un PID clásico llegó a \SI{38.8}{\percent} de
 sobreimpulso. El LQR con acción integral dio $t_s = \SI{1.00}{\second}$ y $M_p =

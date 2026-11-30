@@ -170,14 +170,59 @@ ganancia algo mayor, a cambio de ganancias de posición y velocidad de dos a tre
 
 \subsection{Evaluación Model-in-the-Loop}
 
-El MIL simula la cadena completa con el modelo no lineal de dos ejes: la cámara toma muestras
+El MIL simula la cadena completa con el modelo no lineal de la bola: la cámara toma muestras
 cada $\Ts$ con ruido de \SI{1}{\milli\metre}, el dato llega a la ESP32 con el retardo, pasa por el
 Kalman y el controlador, la inclinación se convierte en comando con la tabla servo--plato medida,
 y el servo, de segundo orden con $\omega_n = \SI{50}{\radian\per\second}$, velocidad de
-\SI{600}{\degree\per\second} y carrera de $\pm\SI{45}{\degree}$, mueve el plato. Todos los casos
-comparten planta, $\Ts$, retardo, ruido (con la misma semilla), integrador numérico y duración,
-salvo lo que cada caso cambia a propósito. La Fig.~\ref{fig:mil} muestra el ensayo de requisitos
-y el de saturación, y la Tabla~\ref{tab:mil} las métricas.
+\SI{600}{\degree\per\second} y carrera de $\pm\SI{45}{\degree}$, mueve el plato. Como en el
+Proyecto~1, el MIL se armó en Simulink. \texttt{BoP\_MIL\_PID.slx} y \texttt{BoP\_MIL\_LQR.slx}
+tienen tres ramas en paralelo cada uno: sin saturación, saturado sin anti-windup y saturado con
+anti-windup. \texttt{BoP\_MIL\_PID\_LQR.slx} compara las dos estrategias. Cada rama tiene su propia
+copia de la planta (Fig.~\ref{fig:mil_slx}), y todas comparten la referencia, la secuencia de
+ruido, $\Ts$, el integrador (ode4 con paso fijo de $1/3000$~\si{\second}) y la duración. Los
+bloques llaman a las mismas funciones de la planta y de la ley de control que un simulador por
+script con el que se corrieron además los casos de robustez y de dos ejes. Repetidos en las
+mismas condiciones, los dos dieron los mismos $t_s$ y $M_p$ en todos los casos, con diferencias
+en $\xh$ de \SI{0.3}{\milli\metre} como máximo en el ensayo de requisitos y de
+\SI{0.7}{\milli\metre} en el empujón, por el integrador y el manejo de eventos. La
+Fig.~\ref{fig:mil} muestra el ensayo de requisitos y el de saturación, y las
+Tablas~\ref{tab:mil} y~\ref{tab:mil_slx} las métricas.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figuras/Lazo_PID_conAW_slx.png}
+\caption{Una rama del modelo MIL de Simulink (\texttt{BoP\_MIL\_PID.slx}, subsistema
+\texttt{Lazo\_PID\_conAW}): controlador, conversión del firmware con la tabla medida, PWM de
+\SI{50}{\hertz}, servo con límites, mecanismo, desnivel, bola no lineal, cámara, retardo de
+medición, llegada a la ESP32 cada $\Ts$ con ruido y filtro de Kalman.}
+\label{fig:mil_slx}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Métricas de los modelos MIL de Simulink (eje X) y máxima diferencia de $\xh$ con el
+simulador por script en las mismas condiciones; distancias en \si{\milli\metre}. Ideal: sin
+saturación; AW: saturado con anti-windup. Fuente: \texttt{etapaD/resultados/D4\_metricas.csv}.}
+\label{tab:mil_slx}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Ensayo} & \textbf{Rama} & $t_s$ / $M_p$ & $e_{ss}$ & $\max|x|$ & $\max|\Delta\xh|$ \\
+\midrule
+Requisitos & PID, AW & \SI{1.30}{\second} / \SI{4.4}{\percent} & 0,17 & 102,5 & 0,30 \\
+           & LQR, AW & \SI{1.00}{\second} / \SI{4.6}{\percent} & 0,38 & 105,5 & 0,30 \\
+\midrule
+Empujón    & PID ideal    & --- & 1,48  & 127,7 & 0,70 \\
+           & PID sin/con AW & --- & 4,49/4,49 & 133,4 & 0,70 \\
+           & LQR ideal    & --- & 11,74 & 121,1 & 0,73 \\
+           & LQR sin/con AW & --- & 13,32/12,23 & 133,3 & 0,70 \\
+\midrule
+Desnivel   & PID, AW & --- & 0,26 & 28,8 & 0,13 \\
+           & LQR, AW & --- & 0,17 & 20,2 & 0,11 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure*}[!t]
 \centering

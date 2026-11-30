@@ -878,3 +878,41 @@ se movía la bola con la mano.
   consola).
 - (2026-11-30) Autores completos en el informe: Anthony Villalta Ramírez (2022133951) y Yonaikel
   Tencio Valverde (2021057737). El informe queda sin pendientes.
+
+## 2026-11-30 — MIL en Simulink (D3, D4) y preparación para código (E4)
+
+**Por qué.** El profesor pidió que las simulaciones sigan el proceso del Proyecto 1, donde el MIL
+fue un modelo de Simulink.
+
+**Modelos.** Los arman `etapaD/D3_build_MIL_BoP` y `etapaE/E4_Code_preparation_BoP`:
+- `etapaD/BoP_MIL_PID.slx` y `BoP_MIL_LQR.slx`: tres ramas, como `A8_TCLab_MIL_SIMC.slx`;
+- `BoP_MIL_PID_LQR.slx`: compara las dos estrategias, como `A9_TCLab_MIL_CSD.slx`;
+- `etapaE/BoP_Code_preparation.slx`: como `A9_Code_preparation.slx`.
+
+Los bloques llaman a las mismas funciones del MIL por script. Los parámetros están en
+`funciones_simulink/mil_param_BoP.m`, que se genera desde C1, C2 y A0.
+
+**Resultados.** MATLAB R2026a, `etapaD/resultados/D4_consola.txt` y `etapaE/resultados/E4_consola.txt`:
+
+| Ensayo | Resultado |
+|---|---|
+| Requisitos, PID con AW | ts 1,30 s, Mp 4,4 %, ess 0,17 mm, máx \|x\| 102,5 mm: cumple R1–R4 |
+| Requisitos, LQR con AW | ts 1,00 s, Mp 4,6 %, ess 0,38 mm, máx \|x\| 105,5 mm: cumple R1–R4 |
+| Empujón | Igual que D1/D2. PID con y sin AW idénticos (ess 4,49 mm). LQR: ess 13,32 mm sin AW y 12,23 mm con AW. Todos pasan el borde (133 mm) |
+| Desnivel de 1° | PID máx 28,8 mm; LQR máx 20,2 mm |
+
+**Simulink contra el script.** Mismos ts y Mp en los 16 casos. Diferencia máxima de x̂: 0,30 mm
+en requisitos, 0,73 mm en empujón y 0,13 mm en desnivel; de θ_cmd, 0,06° como máximo. Las
+causas son el integrador (ode4 con 1/3000 s frente a RK4 con Ts/33), el manejo de eventos y la
+rejilla de cuadros corrida 1,7 ms. La emulación en Octave había anticipado lo mismo
+(`etapaD/verificacion_octave/D4_emulacion.txt`).
+
+**E4.** `BoP_Code_preparation` contra `Lazo_PID_conAW`: igualdad exacta en θ_cmd, I, x̂ y
+saturado (196 y 181 cuadros). PASS.
+
+**Informe.** Sección III-C con la Fig. `fig:mil_slx` (subsistema exportado del PDF del equipo,
+`informe/figuras/Lazo_PID_conAW_slx.png`) y la Tabla `tab:mil_slx`. La Sección IV-B menciona E4.
+El informe pasó a 11 páginas; el profesor no fijó un límite.
+
+**No hecho:** no hay modelo de Simulink para la implementación (equivalente a
+`TCLab_Implementation.slx`). En el plato corre el firmware escrito a mano.
