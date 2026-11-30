@@ -12,7 +12,7 @@ la variable manipulada es la inclinación del plato, en grados.
 
 El problema de control consiste en llevar la bola a una posición de referencia y mantenerla ahí
 sin que salga del área útil del plato, $|x|, |y| \le \SI{127}{\milli\metre}$, con una inclinación
-limitada por el recorrido de los servos. A diferencia de una planta térmica, esta no tiene un
+limitada por el recorrido de los servos. La planta no tiene un
 equilibrio estable: sin control, cualquier inclinación lleva la bola al borde en alrededor de un
 segundo. Además, el periodo de muestreo no es libre, porque lo fija la cámara a
 \SI{30}{fps}, y la cadena de medición agrega un retardo que es tiempo muerto dentro del lazo.

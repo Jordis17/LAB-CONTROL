@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\title{Diseño basado en modelos de un controlador de posición\\
+\title{Diseño basado en modelos de controladores PID y LQR\\
 para una planta \emph{Ball on Plate} de dos grados de libertad}
 
 \author{%
@@ -25,7 +25,7 @@ posición de la bola. Siguiendo un flujo de diseño basado en modelos, se obtuvo
 lineal por el método de Lagrange cuya linealización es, por eje, un doble integrador que no es
 estable en lazo abierto. Se diseñaron dos estrategias: un PID con integración condicional,
 sintonizado por asignación de polos, y un LQR con acción integral que compensa el retardo con
-las entradas pasadas. En simulación \emph{Model-in-the-Loop} las dos cumplieron los requisitos; el
+las entradas pasadas. En simulación \emph{Model-in-the-Loop} en Simulink las dos cumplieron los requisitos; el
 PID, con un tiempo de establecimiento de \SI{1.30}{\second} y un sobreimpulso de
 \SI{4.4}{\percent}, se seleccionó porque usa menos de la mitad de la inclinación. El código generado con Embedded Coder reprodujo exactamente el modelo en
 \emph{Software-in-the-Loop} y en \emph{Processor-in-the-Loop} sobre una ESP32, con igualdad en las
