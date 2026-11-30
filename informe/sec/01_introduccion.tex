@@ -20,7 +20,11 @@ segundo. Además, el periodo de muestreo no es libre, porque lo fija la cámara 
 El enunciado del proyecto pide aplicar el flujo de diseño basado en modelos con dos
 estrategias de control distintas, validar ambas hasta la simulación \emph{Model-in-the-Loop} y
 llevar una de ellas hasta la implementación física. No fija requisitos numéricos, así que los de
-la Tabla~\ref{tab:requisitos} los fijó el equipo como una decisión de ingeniería.
+la Tabla~\ref{tab:requisitos} los fijó el equipo como una decisión de ingeniería, a partir de la
+planta: con un sobreimpulso del \SI{20}{\percent} desde \SI{100}{\milli\metre}, la bola sigue a
+más de \SI{100}{\milli\metre} del borde; \SI{3}{\milli\metre} de error es más de veinte veces el
+ruido medido de la cámara (Tabla~\ref{tab:caracterizacion}); R4 es el área útil del plato; y los márgenes
+son los usuales.
 
 \begin{table}[!t]
 \caption{Requisitos de desempeño fijados por el equipo. Ensayo: bola quieta a
@@ -60,6 +64,4 @@ El orden real del trabajo no fue estrictamente ese. Para avanzar mientras se ter
 prototipo, el diseño, el MIL, la generación de código, el SIL y el PIL se hicieron primero con el
 modelo físico, y la identificación con el prototipo se hizo después. Por eso la
 Sección~II presenta el modelo identificado, pero los controladores de la Sección~III se
-diseñaron con el modelo físico; la Sección~VII analiza esa diferencia. Las dos estrategias fueron
-un PID con integración condicional y un LQR con acción integral; el PID es el que continuó hasta
-la implementación.
+diseñaron con el modelo físico; la Sección~VII analiza esa diferencia.
