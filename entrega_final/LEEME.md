@@ -19,7 +19,7 @@ carpeta de la etapa como carpeta actual; cada uno agrega al path lo que necesita
 | H — Implementación | `Controller_implementacion.slx`, `BoP_Implementation.slx`, `bop_io/` | Copia del controlador para la ESP32 y lazo físico (recepción, supervisor, actuación, telemetría) |
 
 Orden: A → B → C → D (`D1`, `D2`, `D4`) → E (`E1`, `E2`, `E4`) → F → G → H. Los modelos `.slx` ya
-están construidos. Los scripts de las etapas G y H necesitan la ESP32 conectada.
+están construidos. Los scripts de la etapa G y el modelo de la etapa H necesitan la ESP32 conectada; G3 copia el código generado al sketch `pil_esp32/bop_pil_esp32` antes de compilarlo.
 
 `informe/scripts/` tiene los dos scripts de Python que calculan las métricas experimentales y los
 márgenes con retardo citados en el informe.
