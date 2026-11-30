@@ -1,0 +1,29 @@
+ETAPA D - D3_build_MIL_BoP   (2026-11-30 15:58:48)
+MATLAB 26.1.0.3312084 (R2026a) Update 4
+Generado funciones_simulink/mil_param_BoP.m
+  PID: Kp = 0.03412 deg/mm, Ki = 0.02275 deg/(mm s), Kd = 0.02588 deg/(mm/s), th_lim = 10.0 deg
+  LQR: K = [-0.0014169 -0.00082116 0.085214 0.18154 0.17091 0.1605 -0.00080488] (rad, mm, s), d = 4, th_lim = 10.0 deg
+  Ts = 0.033333 s, PWM 0.020 s, retardo 0.075 s, servo wn = 50 rad/s, Kalman sigma_a = 500, sigma_m = 1
+  Actuador medido (eje X): carrera [-0.698, 0.698] rad de comando, 6.16 rad/s, a0 = 0.0422 rad
+
+BoP_MIL_PID
+  rama Lazo_PID_ideal   tipo PID, sin saturacion (actuador ideal), con AW
+  rama Lazo_PID_sinAW   tipo PID, saturado (actuador medido), sin AW
+  rama Lazo_PID_conAW   tipo PID, saturado (actuador medido), con AW
+  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\BoP_MIL_PID.slx
+
+BoP_MIL_LQR
+  rama Lazo_LQR_ideal   tipo LQR, sin saturacion (actuador ideal), con AW
+  rama Lazo_LQR_sinAW   tipo LQR, saturado (actuador medido), sin AW
+  rama Lazo_LQR_conAW   tipo LQR, saturado (actuador medido), con AW
+  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\BoP_MIL_LQR.slx
+
+BoP_MIL_PID_LQR
+  rama Lazo_PID         tipo PID, saturado (actuador medido), con AW
+  rama Lazo_LQR         tipo LQR, saturado (actuador medido), con AW
+  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\BoP_MIL_PID_LQR.slx
+
+Configuracion: ode4, paso fijo 1/3000 s (Ts/100, T_pwm/60), un solo task.
+Siguiente: D4_validar_MIL_BoP
+FIN D3
+D4_validar_MIL_BoP
