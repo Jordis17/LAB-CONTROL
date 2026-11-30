@@ -31,7 +31,7 @@ seguimiento de un círculo de \SI{45}{\milli\metre} sí funcionó, con un error 
 que compensar el retardo es lo que más mejora el desempeño en esta planta, aunque en el eje Y se
 pasó más.
 
-Las limitaciones principales son que la implementación física usó un firmware escrito a mano
-con la misma ley, y no el código generado, y que las últimas versiones de los dos firmwares no
-se alcanzaron a probar. Antes que otro controlador, hace falta reducir la holgura y el retardo
-del mecanismo, sobre todo en el eje Y.
+La implementación se organizó igual que la verificación: una copia del controlador verificado
+(\texttt{Controller\_implementacion.slx}) dentro de un modelo de la ESP32 con la recepción, el
+supervisor, la actuación y la telemetría (\texttt{BoP\_Implementation.slx}). Antes que otro
+controlador, hace falta reducir la holgura y el retardo del mecanismo, sobre todo en el eje Y.

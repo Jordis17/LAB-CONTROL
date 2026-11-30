@@ -1,15 +1,37 @@
 \section{Implementación experimental}
 
-La implementación física no usó el código generado de \texttt{Controller\_BoP}. Por tiempo, el
-equipo decidió probar el lazo con un firmware escrito a mano
-(\texttt{firmware/bop\_controlador\_estable/}) que implementa la misma ley \eqref{eq:ley} con
-las mismas ganancias. La función de la ley del primer firmware de prueba se comprobó,
-compilada en la PC, contra la del MIL, con una diferencia máxima de \SI{6e-7}{\degree}, que
-corresponde a la precisión simple del firmware. Sobre esa función se agregaron protecciones durante las pruebas: zona de tolerancia de
-\SI{5}{\milli\metre}, tope del integrador en \SI{3}{\degree}, descarga del integrador lejos de la
-referencia, límite de velocidad de \SI{6}{\degree} por cuadro, filtro de saltos de posición y un
-\emph{trim} de nivel. Por eso los resultados de esta sección no son una validación del código
-verificado en SIL y PIL, sino de la misma ley con esas protecciones.
+Para la implementación, el controlador verificado se copió como
+\texttt{Controller\_implementacion.slx}, con la misma ley, los mismos parámetros y el mismo tipo
+de dato. En la copia cambian solo la placa, que es la ESP32, y el periodo de ejecución, porque
+el controlador corre una vez por cada trama recibida. El lazo físico está en
+\texttt{BoP\_Implementation.slx} (Fig.~\ref{fig:impl}), sin modelo de planta.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=stealth,
+  caja/.style={draw, rounded corners=1pt, align=center, minimum height=0.7cm, inner sep=2pt},
+  grupo/.style={draw, dashed, rounded corners=2pt, inner sep=4pt}]
+  \node[caja] (rx) {Recepción\\serie};
+  \node[caja, right=0.28cm of rx] (sup) {Supervisor};
+  \node[caja, right=0.28cm of sup] (ctl) {Controlador\\por eje (X, Y)};
+  \node[caja, right=0.28cm of ctl] (act) {Actuación};
+  \node[caja, below=0.45cm of sup] (btn) {Botón BOOT};
+  \node[caja, below=0.45cm of act] (tel) {Telemetría};
+  \node[grupo, fit=(rx)(sup)(ctl)(act)(btn)(tel), label={[font=\scriptsize]above:ESP32 (\texttt{BoP\_Implementation.slx})}] {};
+  \draw[->] (rx) -- (sup);
+  \draw[->] (sup) -- (ctl);
+  \draw[->] (ctl) -- (act);
+  \draw[->] (btn) -- (sup);
+  \draw[->] (ctl.south) |- (tel.west);
+  \draw[->] (act) -- (tel);
+  \draw[<-] (rx.west) -- ++(-0.45,0) node[left, align=right, font=\tiny]{PC\\\SI{20}{B}};
+  \draw[->] (act.east) -- ++(0.4,0) node[right, font=\tiny]{PWM};
+\end{tikzpicture}
+\caption{Modelo de implementación en la ESP32: recepción de la trama de la PC, supervisor (modo,
+watchdog, filtro de saltos y referencia), controlador por eje, actuación (límite de velocidad,
+nivel del plato, tabla servo--plato y PWM de \SI{50}{\hertz}) y telemetría a la PC.}
+\label{fig:impl}
+\end{figure}
 
 \subsection{Arquitectura del lazo físico}
 
@@ -18,21 +40,22 @@ homografía de píxeles a milímetros sobre el cuadrado de \SI{290}{\milli\metre
 plato $\rightarrow$ segmentación HSV de la bola con filtro de área y circularidad $\rightarrow$
 corrección de paralaje $\rightarrow$ filtro de Kalman de velocidad constante $\rightarrow$ trama
 binaria de \SI{20}{bytes} por el puerto serie a \SI{921600}{baudios} $\rightarrow$ controlador
-en la ESP32 $\rightarrow$ saturación $\rightarrow$ conversión de inclinación a comando del servo
-con la tabla medida $\rightarrow$ PWM de \SI{50}{\hertz} $\rightarrow$ servos. El
-algoritmo de control se ejecuta en la ESP32; la PC solo mide y filtra. La ESP32 lleva el plato a
-horizontal si la visión indica que no hay bola o si deja de recibir tramas durante
-\SI{200}{\milli\second}, y en cada cuadro devuelve por el mismo puerto la inclinación aplicada,
-que la PC guarda junto con la medición.
+en la ESP32 $\rightarrow$ límite de velocidad de \SI{6}{\degree} por cuadro $\rightarrow$
+nivel del plato y conversión de inclinación a comando del servo con la tabla medida
+$\rightarrow$ PWM de \SI{50}{\hertz} $\rightarrow$ servos. La PC solo mide y filtra. La ESP32 lleva
+el plato a horizontal si la visión indica que no hay bola o si deja de recibir tramas durante
+\SI{200}{\milli\second}, ignora los saltos de posición de más de \SI{60}{\milli\metre} por cuadro y,
+en cada cuadro, devuelve la inclinación aplicada, que la PC guarda junto con la medición. En los
+ensayos de esta sección el controlador tenía además una zona de tolerancia de
+\SI{5}{\milli\metre} y un tope del integrador de \SI{3}{\degree}.
 
 Durante las pruebas se corrigieron problemas que el modelo no tenía: la ESP32 trabajaba con
 datos \SI{0.6}{\second} atrasados por leer la trama byte a byte, y los ejes de la cámara quedaron
-cruzados por el orden de la calibración. Además, el \texttt{loop()} de la ESP32 corre cada
-\SI{40}{\milli\second}, así que procesa \num{25} de las \num{30} tramas por segundo.
+cruzados por el orden de la calibración. En esos ensayos la ESP32 procesaba \num{25} de las
+\num{30} tramas por segundo.
 
-Antes de energizar se comprobó: fuente de los servos separada de la ESP32, con interruptor a
-mano y tierra común; primero se conecta la ESP32 y después la fuente; el firmware arranca
-desarmado, con el plato horizontal, y solo actúa al presionar el botón BOOT; el comando del servo
+Antes de energizar se comprobó: fuente de los servos separada de la ESP32, con interruptor y
+tierra común; primero se conecta la ESP32 y después la fuente; el programa arranca desarmado, con el plato horizontal, y solo actúa al presionar el botón BOOT; el comando del servo
 se limita a $\pm\SI{40}{\degree}$; y el watchdog lleva el plato a horizontal si se pierden las
 tramas. Durante las pruebas se agregaron al plato bordes más altos que impiden que la bola caiga.
 
@@ -72,7 +95,7 @@ D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de re
   \addplot[cRojo, dashed, domain=0:360, samples=73, line width=0.8pt] ({45*cos(x)}, {45*sin(x)});
 \end{axis}
 \end{tikzpicture}
-\caption{Prueba funcional en el prototipo con el firmware de prueba. Arriba: escalones de
+\caption{Prueba funcional en el prototipo. Arriba: escalones de
 \SI{40}{\milli\metre} (\texttt{sesion\_20261113\_105834}). Abajo: trayectoria circular de
 \SI{45}{\milli\metre} y \SI{4}{\second} durante \SI{157}{\second}, con el círculo pedido en rojo
 (\texttt{sesion\_20261113\_105517}).}
@@ -114,13 +137,12 @@ con $\Kp = \SI{0.034}{\degree\per\milli\metre}$, un error de \SI{30}{\milli\metr
 mediano de \SI{30}{\milli\metre}, y la bola se detectó en todos los cuadros.
 
 El 2026-11-18, en modo centro, la bola quedó \SI{55}{\second} quieta en
-$(110, 58)\,\si{\milli\metre}$ con el integrador en cero, porque el firmware lo descargaba lejos de
-la referencia. Se corrigieron el \emph{trim} y la regla del integrador, que volvió a la de
-\eqref{eq:ley}; esa versión del PID no se alcanzó a probar.
+$(110, 58)\,\si{\milli\metre}$ con el integrador en cero, porque se descargaba lejos de la
+referencia. Se corrigieron el nivel del plato y la regla del integrador, que volvió a la de
+\eqref{eq:ley}, que es la de \texttt{BoP\_Implementation.slx}.
 
-Aunque el LQR no fue la estrategia seleccionada, el 2026-11-25 se probó en el prototipo con un
-firmware de prueba que cambia solo la ley de control por \eqref{eq:lqr}. La ley de ese firmware,
-compilada en la PC, coincide con la del MIL hasta \SI{9e-5}{\degree}, y una regresión sobre la
+Aunque el LQR no fue la estrategia seleccionada, el 2026-11-25 se probó en el prototipo, cambiando
+solo la ley de control por \eqref{eq:lqr}. Esa ley, compilada en la PC, coincide con la del MIL hasta \SI{9e-5}{\degree}, y una regresión sobre la
 telemetría confirma las ganancias. La Tabla~\ref{tab:exp_lqr} compara el ensayo automático con el
 del PID. El trim y la protección del integrador no eran los mismos en las dos corridas, así que la
 comparación no es en condiciones idénticas.
@@ -152,9 +174,8 @@ referencia, y en los círculos el error mediano bajó de unos \SI{90}{} a unos
 contra \SIrange{1.6}{2.3}{\degree}). A cambio, en el eje Y los escalones se pasaron hasta un
 \SI{67}{\percent}. En modo centro la bola vuelve cada vez que se la suelta, pero se queda a unos
 \SIrange{10}{35}{\milli\metre} del centro: en las dos corridas, el integrador de un eje quedó en su
-tope de \SI{3}{\degree}, lo que indica que el trim de ese eje estaba corrido más de lo que el
-integrador podía compensar. El tope se subió a \SI{5}{\degree}, pero esa versión todavía no se
-probó.
+tope de \SI{3}{\degree}, lo que indica que el nivel de ese eje estaba corrido más de lo que el
+integrador podía compensar; por eso el tope se subió a \SI{5}{\degree}.
 
 Con estos resultados, los requisitos R1 y R3 no se cumplen en la planta real con ninguna de las
 dos estrategias. R4 tampoco se

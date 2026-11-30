@@ -14,7 +14,7 @@ Estas diferencias explican el desempeño de la Sección~VI. Con una ganancia de 
 menor, el lazo queda cerca del margen de ganancia inferior de \SI{-12.6}{\deci\bel}
 (Tabla~\ref{tab:controlador}). Con el modelo nominal y un retardo total estimado de
 \SI{0.44}{\second} (unos \SI{0.04}{\second} de la cámara, \SI{0.07}{\second} por el
-\texttt{loop()} de la ESP32 y \SI{0.33}{\second} de la orden a la bola), el controlador original
+ciclo de la ESP32 y \SI{0.33}{\second} de la orden a la bola), el controlador original
 tiene un margen de fase de solo \SI{12}{\degree} para $c_{\mathrm{ef}} = 0{,}2$ si se considera
 solo la parte PD, y negativo, \SI{-15}{\degree}, si la integral se trata como un término lineal
 siempre activo\footnote{Cálculo con \texttt{informe/scripts/margenes\_retardo.py}, sobre
@@ -41,10 +41,10 @@ Con los datos de hoy, el LQR es el candidato para la siguiente iteración: habr�
 SIL y PIL y rediseñarlo con el modelo nominal. Además,
 con un retardo de \SI{0.44}{\second} el requisito R1 de \SI{3}{\second} no se puede cumplir con márgenes
 de estabilidad aceptables: hay que aceptar un requisito menos exigente o reducir el retardo, con menos
-holgura mecánica y un \texttt{loop()} más rápido en la ESP32.
+holgura mecánica y un ciclo más rápido en la ESP32.
 
-La implementación agregó otras diferencias que el MIL no tenía: el \texttt{loop()} de la ESP32
-procesa unas \num{25} de las \num{30} tramas por segundo, la zona de tolerancia de
+La implementación agregó otras diferencias que el MIL no tenía: la ESP32 procesaba unas
+\num{25} de las \num{30} tramas por segundo, la zona de tolerancia de
 \SI{5}{\milli\metre} permite un error mayor que los \SI{3}{\milli\metre} de R3, el nivel del plato
 cambió con los ajustes del mecanismo y los choques con el borde actuaron como perturbaciones. La
 latencia y el ruido de la visión, en cambio, fueron menores que los supuestos.
