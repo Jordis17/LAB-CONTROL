@@ -22,7 +22,7 @@
 %   A2_comparacion_A01_rapida.csv, A2_comparacion_A01_lenta.csv,
 %   A2_comparacion_A10_rapida.csv, A2_comparacion_A10_lenta.csv,
 %   A2_comparacion_2ejes.csv, A2_barrido_amplitud.csv
-% El orden de columnas de cada CSV esta en orden_csv.md.
+% Cada CSV tiene una fila de encabezado con el nombre de cada columna.
 
 clearvars; close all; clc;
 

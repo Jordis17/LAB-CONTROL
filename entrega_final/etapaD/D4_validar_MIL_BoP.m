@@ -21,7 +21,7 @@
 % Requisitos: los tres modelos BoP_MIL_*.slx en etapaD.
 % Uso: en MATLAB, con etapaD como carpeta actual:  >> D4_validar_MIL_BoP
 % Salidas (resultados/): D4_consola.txt, D4_metricas.csv, D4_resultados.mat,
-%   D4_<modelo>_<ensayo>_<rama>.csv (series por cuadro). Columnas en orden_csv.md.
+%   D4_<modelo>_<ensayo>_<rama>.csv (series por cuadro). Cada CSV tiene fila de encabezado.
 
 clearvars; close all; clc;
 

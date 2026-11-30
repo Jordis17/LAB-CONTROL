@@ -23,7 +23,7 @@
 %
 % Requisito previo: etapaC/resultados/C1_controlador.mat (correr C1 antes).
 % Salidas (resultados/): D1_consola.txt, D1_resultados.mat, D1_metricas.csv,
-%   D_caso_<nombre>.csv (series por cuadro). Orden de columnas en etapaD/orden_csv.md.
+%   D_caso_<nombre>.csv (series por cuadro). Cada CSV tiene fila de encabezado.
 
 clearvars; close all; clc;
 

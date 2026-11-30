@@ -9,7 +9,7 @@ function P = A0_parametros_BoP(imprimir)
 %
 % Cada parametro tiene un estado:
 %   MEDIDO       medido sobre el prototipo
-%   DISENO       cota del diseno mecanico (docs/mecanica-decisiones-y-medidas.md)
+%   DISENO       cota del diseno mecanico
 %   PROVISIONAL  sale del diseno o de una cuenta; hay que medirlo
 %   HOJA_DATOS   hoja de datos del fabricante
 %   ESTIMADO     estimacion a priori, NO es una medicion
@@ -17,9 +17,7 @@ function P = A0_parametros_BoP(imprimir)
 %
 % Si cambia un valor medido, se cambia AQUI y se vuelven a correr A1 y A2.
 %
-% Fuente de la geometria (2026-11-03): artefacto "Ensamble Ball on Plate"
-% (claude.ai/artifact/6PcHmV5aB5q97c3f2V5pK1) y docs/mecanica-decisiones-y-medidas.md.
-% El prototipo no esta disponible por ahora: todo lo geometrico es de DISENO.
+% La geometria sale del diseno mecanico del prototipo (2026-11-03).
 
 if nargin < 1
     imprimir = false;

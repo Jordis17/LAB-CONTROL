@@ -13,7 +13,7 @@
 % Requisitos previos: etapaC/resultados/C1_controlador.mat y C2_controlador_LQR.mat.
 % Salidas (resultados/): D2_consola.txt, D2_resultados.mat, D2_comparacion.csv,
 %   D_caso_LQR_<nombre>.csv (mismo formato que D1; I_x_deg es el aporte del
-%   integrador -Kz*z). Orden de columnas en etapaD/orden_csv.md.
+%   integrador -Kz*z). Cada CSV tiene fila de encabezado.
 
 clearvars; close all; clc;
 

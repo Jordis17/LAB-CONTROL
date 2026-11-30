@@ -14,7 +14,7 @@
 % Salidas (carpeta resultados/):
 %   A1_consola.txt, A1_cinematica_servo_plato.csv, A1_acople_mecanismo.csv,
 %   A1_verificacion_parabola.csv, A1_error_camara.csv, A1_resultados.mat
-% El orden de columnas de cada CSV esta en orden_csv.md.
+% Cada CSV tiene una fila de encabezado con el nombre de cada columna.
 %
 % Uso: en MATLAB, con la carpeta etapaA como carpeta actual,
 %   >> A1_modelo_no_lineal_BoP
