@@ -2,7 +2,7 @@ ETAPA E - E4_Code_preparation_BoP   (2026-11-30 16:03:51)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 Construyendo BoP_Code_preparation
   rama Lazo_Controller_BoP tipo REF, saturado (actuador medido), con AW
-  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaE\BoP_Code_preparation.slx
+  guardado: ...\LAB-CONTROL\etapaE\BoP_Code_preparation.slx
 
 === Ensayo "requisitos": BoP_Code_preparation contra BoP_MIL_PID/Lazo_PID_conAW ===
   Senal    muestras       max|dif|           RMSE   igualdad

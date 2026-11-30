@@ -1,6 +1,6 @@
 ETAPA H - H0_build_Implementation_BoP   (2026-11-30 16:37:26)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
-AVISO: la ruta tiene espacios (C:\Claude\LAB CONTROL\LAB-CONTROL\etapaH). Si la compilacion para la ESP32 falla por rutas, copien el repositorio a una ruta sin espacios.
+AVISO: la ruta tiene espacios (...\LAB-CONTROL\etapaH). Si la compilacion para la ESP32 falla por rutas, copien el repositorio a una ruta sin espacios.
 Ts_base = Ts_impl = 0.003333 s; watchdog 60 pasos (200 ms); slew 6 deg/cuadro; trim [1.5 0.4] deg
 
 Copia: etapaE/Controller_BoP.slx -> etapaH/Controller_implementacion.slx
@@ -9,7 +9,7 @@ Variantes de ESP32-WROOM que ofrece el paquete:
   - ESP32-WROOM-DevKitV1(30 pin)
   - ESP32-WROOM-DevKitV1(36 pin)
 ESP32.ESP32_board = "ESP32-WROOM-DevKitC(38 pin)"
-  placa ESP32-WROOM (Arduino Compatible), periodo Ts_impl, guardado C:\Claude\LAB CONTROL\LAB-CONTROL\etapaH\Controller_implementacion.slx
+  placa ESP32-WROOM (Arduino Compatible), periodo Ts_impl, guardado ...\LAB-CONTROL\etapaH\Controller_implementacion.slx
 
 Construyendo BoP_Implementation
 Variantes de ESP32-WROOM que ofrece el paquete:
@@ -17,7 +17,7 @@ Variantes de ESP32-WROOM que ofrece el paquete:
   - ESP32-WROOM-DevKitV1(30 pin)
   - ESP32-WROOM-DevKitV1(36 pin)
 ESP32.ESP32_board = "ESP32-WROOM-DevKitC(38 pin)"
-  placa ESP32-WROOM (Arduino Compatible), guardado C:\Claude\LAB CONTROL\LAB-CONTROL\etapaH\BoP_Implementation.slx
+  placa ESP32-WROOM (Arduino Compatible), guardado ...\LAB-CONTROL\etapaH\BoP_Implementation.slx
 
 Actualizacion del diagrama (Ctrl+D): OK
 

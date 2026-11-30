@@ -84,5 +84,5 @@ Metricas sobre x_hat en los instantes de captura (definiciones de C0, igual que 
   (slx = modelo de Simulink, scr = MIL por script; dxh y dth: diferencias cuadro a cuadro de x_hat y
    th_cmd en los mismos instantes de captura)
 
-Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\resultados
+Resultados en ...\LAB-CONTROL\etapaD\resultados
 FIN D4

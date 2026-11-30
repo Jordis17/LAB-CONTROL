@@ -10,18 +10,18 @@ BoP_MIL_PID
   rama Lazo_PID_ideal   tipo PID, sin saturacion (actuador ideal), con AW
   rama Lazo_PID_sinAW   tipo PID, saturado (actuador medido), sin AW
   rama Lazo_PID_conAW   tipo PID, saturado (actuador medido), con AW
-  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\BoP_MIL_PID.slx
+  guardado: ...\LAB-CONTROL\etapaD\BoP_MIL_PID.slx
 
 BoP_MIL_LQR
   rama Lazo_LQR_ideal   tipo LQR, sin saturacion (actuador ideal), con AW
   rama Lazo_LQR_sinAW   tipo LQR, saturado (actuador medido), sin AW
   rama Lazo_LQR_conAW   tipo LQR, saturado (actuador medido), con AW
-  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\BoP_MIL_LQR.slx
+  guardado: ...\LAB-CONTROL\etapaD\BoP_MIL_LQR.slx
 
 BoP_MIL_PID_LQR
   rama Lazo_PID         tipo PID, saturado (actuador medido), con AW
   rama Lazo_LQR         tipo LQR, saturado (actuador medido), con AW
-  guardado: C:\Claude\LAB CONTROL\LAB-CONTROL\etapaD\BoP_MIL_PID_LQR.slx
+  guardado: ...\LAB-CONTROL\etapaD\BoP_MIL_PID_LQR.slx
 
 Configuracion: ode4, paso fijo 1/3000 s (Ts/100, T_pwm/60), un solo task.
 Siguiente: D4_validar_MIL_BoP
