@@ -45,7 +45,7 @@ tiene 8 páginas. Antes de entregar, en `preambulo.tex` cambiar `\mostrarpendien
 | a) Informe escrito | ✅ casi listo | `informe/informe.pdf`, 10 páginas, IEEE dos columnas, sin pendientes visibles. **Falta**: nombres completos y carnés de Anthony y Yonaikel |
 | b) Prototipo funcionando | ✅ con observaciones | Los dos controladores corrieron en el plato (PID 2026-11-13, LQR 2026-11-25), en un mismo firmware (`bop_controlador_pid_lqr`, BOOT elige). Ninguno cumple todos los requisitos en la planta real (sección VI) |
 | Dos estrategias de control distintas con MBD | ✅ | PID con integración condicional (asignación de polos, C1) y LQR con acción integral (Riccati, C2) |
-| Las dos validadas hasta MIL | ✅ | D1 (PID) y D2 (PID y LQR en condiciones idénticas), los dos en MATLAB R2026a (2026-11-30). Falta subir los CSV y `.mat` de D2 para reemplazar la curva de Octave de la figura del MIL |
+| Las dos validadas hasta MIL | ✅ | D1 (PID) y D2 (PID y LQR en condiciones idénticas), los dos en MATLAB R2026a (2026-11-30), con todos sus resultados en el repo |
 | Una estrategia hasta la implementación física | ✅ | PID: código (E), SIL (F) y PIL (G) con igualdad exacta, y prototipo. En el plato corre firmware escrito a mano con la misma ley (el informe lo dice) |
 | Formato (el del Proyecto 1: IEEE, 8–10 páginas, sin anexos) | ✅ | 10 páginas; todas las figuras, tablas y ecuaciones citadas en el texto |
 

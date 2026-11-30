@@ -873,3 +873,6 @@ se movía la bola con la mano.
   - El texto ya no dice que el PID sea más rápido. La selección se justifica por el esfuerzo del
     actuador y el temblor, frente a la holgura del mecanismo, más la simplicidad.
   - La curva del LQR de la figura del MIL sigue siendo la de Octave (falta el CSV de MATLAB).
+- (2026-11-30) El equipo subió los resultados completos de C2 y D2 (commit `7b74948`). La
+  figura del MIL del informe usa ahora la curva del LQR de MATLAB (θmax 8,82°, igual que la
+  consola).

@@ -74,3 +74,5 @@ Overleaf). Si se vuelve a correr un script, hay que copiar de nuevo su CSV.
 5. Captura de `Controller_BoP.slx`, diagrama PIL, foto del prototipo.
 6. Resumen, discusión y conclusiones finales. Revisar la extensión (el informe del Proyecto 1
    tenía un límite de 8 a 10 páginas; hoy la plantilla tiene 8 con los recuadros).
+
+`D_caso_LQR_L1_requisitos.csv` (figura del MIL) es la copia de `etapaD/resultados/` de la corrida en MATLAB del 2026-11-30.
