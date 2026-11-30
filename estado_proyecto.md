@@ -876,3 +876,5 @@ se movía la bola con la mano.
 - (2026-11-30) El equipo subió los resultados completos de C2 y D2 (commit `7b74948`). La
   figura del MIL del informe usa ahora la curva del LQR de MATLAB (θmax 8,82°, igual que la
   consola).
+- (2026-11-30) Autores completos en el informe: Anthony Villalta Ramírez (2022133951) y Yonaikel
+  Tencio Valverde (2021057737). El informe queda sin pendientes.

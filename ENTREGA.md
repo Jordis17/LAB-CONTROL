@@ -41,8 +41,8 @@ tiene 8 páginas. Antes de entregar, en `preambulo.tex` cambiar `\mostrarpendien
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Grupo de 4 | ✅ | Abner López, Jordi Segura, Anthony Villalta Rojas (2022133951), Yonaikel Tencio (carné pendiente) |
-| a) Informe escrito | ✅ casi listo | `informe/informe.pdf`, 10 páginas, IEEE dos columnas, sin pendientes visibles. **Falta**: nombres completos y carnés de Anthony y Yonaikel |
+| Grupo de 4 | ✅ | Abner López, Jordi Segura, Anthony Villalta Ramírez (2022133951), Yonaikel Tencio Valverde (2021057737) |
+| a) Informe escrito | ✅ casi listo | `informe/informe.pdf`, 10 páginas, IEEE dos columnas, sin pendientes visibles. completo |
 | b) Prototipo funcionando | ✅ con observaciones | Los dos controladores corrieron en el plato (PID 2026-11-13, LQR 2026-11-25), en un mismo firmware (`bop_controlador_pid_lqr`, BOOT elige). Ninguno cumple todos los requisitos en la planta real (sección VI) |
 | Dos estrategias de control distintas con MBD | ✅ | PID con integración condicional (asignación de polos, C1) y LQR con acción integral (Riccati, C2) |
 | Las dos validadas hasta MIL | ✅ | D1 (PID) y D2 (PID y LQR en condiciones idénticas), los dos en MATLAB R2026a (2026-11-30), con todos sus resultados en el repo |
