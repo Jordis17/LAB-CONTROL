@@ -45,9 +45,12 @@ nivel del plato y conversión de inclinación a comando del servo con la tabla m
 $\rightarrow$ PWM de \SI{50}{\hertz} $\rightarrow$ servos. La PC solo mide y filtra. La ESP32 lleva
 el plato a horizontal si la visión indica que no hay bola o si deja de recibir tramas durante
 \SI{200}{\milli\second}, ignora los saltos de posición de más de \SI{60}{\milli\metre} por cuadro y,
-en cada cuadro, devuelve la inclinación aplicada, que la PC guarda junto con la medición. En los
-ensayos de esta sección el controlador tenía además una zona de tolerancia de
-\SI{5}{\milli\metre} y un tope del integrador de \SI{3}{\degree}.
+en cada cuadro, devuelve la inclinación aplicada, que la PC guarda junto con la medición. Los ensayos de
+esta sección se hicieron con el programa de la ESP32 usado durante el desarrollo. Con las mismas
+entradas, su ley difiere de la del modelo verificado en \SI{6e-7}{\degree} como máximo, que es
+el redondeo de calcular en precisión simple. Durante las pruebas se le agregaron una zona de
+tolerancia de \SI{5}{\milli\metre} y un tope del integrador de \SI{3}{\degree} para compensar
+la holgura del mecanismo.
 
 Durante las pruebas se corrigieron problemas que el modelo no tenía: la ESP32 trabajaba con
 datos \SI{0.6}{\second} atrasados por leer la trama byte a byte, y los ejes de la cámara quedaron
