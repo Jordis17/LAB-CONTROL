@@ -126,3 +126,18 @@ división entera sin definir. `E3_config_hardware_BoP.m` fija en `Controller_BoP
 advertencias 2 y 3 del Advisor) y `PortableWordSizes = on` (para que el mismo código compile en
 la PC). **No cambia el algoritmo.** Como el modelo de referencia cambia de versión, después de
 E3 se repiten E1 y E2. E0 ya incluye estos valores para futuras reconstrucciones.
+
+## E4 — Modelo de preparación para código (`BoP_Code_preparation.slx`), agregado el 2026-11-30
+
+Equivale al `A9_Code_preparation.slx` del Proyecto 1. Tiene el lazo del caso que sigue a la
+generación de código (PID saturado con anti-windup) y la misma planta del MIL de Simulink
+(`etapaD/BoP_MIL_PID.slx`). La diferencia es que el controlador va en un bloque **Model** que
+referencia `Controller_BoP.slx` en modo Normal. `Controller_BoP.slx` no se modifica.
+
+**Comprobación.** Con el mismo ensayo, este modelo debe dar exactamente lo mismo que la rama
+`Lazo_PID_conAW` del MIL, cuadro a cuadro, en `th_cmd`, `I`, `x_hat` y `saturado`. El criterio
+es el de E1: max|dif| ≤ 1e-12 en las señales continuas y cero diferencias en `saturado`. Es la
+versión en lazo cerrado de E1.
+
+**Correr después de `etapaD/D3_build_MIL_BoP`** (desde `etapaE`): `E4_Code_preparation_BoP`.
+Devolver `resultados/E4_consola.txt`, `E4_equivalencia.csv` y `BoP_Code_preparation.slx`.

@@ -21,3 +21,14 @@ referencia menor a 5 mm, tr, ts y Mp quedan en NaN.
 | `D_caso_LQR_<nombre>.csv` | Igual que `D_caso_<nombre>.csv`; `I_x_deg`, `I_y_deg` es el aporte del integrador del LQR (−Kz·z) |
 
 Casos LQR: `L1_requisitos`, `L2_sin_saturacion`, `L2_sat_sin_AW`, `L2_sat_con_AW`, `L3_desnivel`, `L4_dos_ejes`.
+
+## MIL en Simulink (D4)
+
+| Archivo | Columnas |
+|---|---|
+| `D4_<modelo>_<ensayo>_<rama>.csv` (una fila por cuadro, eje X) | `t_cap_s` captura (reloj del script) · `r_mm` · `xh_mm` · `vh_mm_s` · `thcmd_deg` · `u_deg` (sin saturar; en la rama REF es igual a thcmd) · `I_deg` (aporte del integrador) · `saturado` (0/1) · `x_plato_mm` (del modelo, interpolado a t_cap) · `xh_script_mm` (x_hat del MIL por script en el mismo ensayo y rama) |
+| `D4_metricas.csv` | `modelo` · `ensayo` · `rama` · `tr_s` · `ts_s` · `Mp_pct` · `ess_mm` · `max_abs_xhat_mm` · `max_abs_x_plato_mm` · `thcmd_min_deg` · `thcmd_max_deg` · `t_saturado_s` · `script_tr_s` · `script_ts_s` · `script_Mp_pct` · `script_ess_mm` · `script_max_abs_x_plato_mm` · `max_abs_dif_xhat_mm` · `rmse_dif_xhat_mm` · `max_abs_dif_thcmd_deg` · `n_cuadros` |
+
+Modelos: `BoP_MIL_PID`, `BoP_MIL_LQR`, `BoP_MIL_PID_LQR`. Ensayos: `requisitos`, `empujon`,
+`desnivel`. Ramas: `PID_ideal`, `PID_sinAW`, `PID_conAW`, `LQR_ideal`, `LQR_sinAW`,
+`LQR_conAW`, `PID`, `LQR`.

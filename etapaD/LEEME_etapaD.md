@@ -169,3 +169,62 @@ mitad del temblor del plato (importante con 1–2° de holgura). Además corrige
 antes y es más simple: 3 ganancias y 2 variables internas, contra 7 y 5 del LQR.
 El LQR tolera mejor el retardo: es el candidato natural para un rediseño con el modelo
 identificado.
+
+## MIL en Simulink (D3, D4), agregado el 2026-11-30
+
+El profesor pidió que las simulaciones sigan el proceso del Proyecto 1. Allí el MIL fue un
+modelo de Simulink (`A8_TCLab_MIL_SIMC.slx`, con tres ramas en paralelo, y
+`A9_TCLab_MIL_CSD.slx`, que compara las dos estrategias). D1 y D2 son el MIL por script.
+D3 y D4 agregan los modelos de Simulink equivalentes:
+
+| Modelo | Equivale a | Ramas (cada una con su propia planta) |
+|---|---|---|
+| `BoP_MIL_PID.slx` | `A8_TCLab_MIL_SIMC.slx` | `Lazo_PID_ideal` (sin saturación), `Lazo_PID_sinAW`, `Lazo_PID_conAW` |
+| `BoP_MIL_LQR.slx` | ídem, segunda estrategia | `Lazo_LQR_ideal`, `Lazo_LQR_sinAW`, `Lazo_LQR_conAW` |
+| `BoP_MIL_PID_LQR.slx` | `A9_TCLab_MIL_CSD.slx` | `Lazo_PID`, `Lazo_LQR` (los dos saturados con AW) |
+
+**Qué hay en cada rama** (subsistema `Lazo_*`):
+
+```
+Controlador -> Firmware_ik -> PWM_50Hz -> Servo -> Int_vel_servo -> Int_pos_servo -> Mecanismo
+     ^                                                                                  |
+     |                                                                   Desnivel -> Suma_desnivel
+     |                                                                                  v
+  Kalman <- Suma_ruido <- Llegada_ESP32 <- Retardo_medicion <- Camara <- Int_pos_bola <- Bola
+```
+
+**Las fuentes son las mismas que las del script.** Los bloques llaman a las funciones de las
+etapas A y C: `bop_aceleracion`, `bop_medicion`, `bop_ley_control` y `bop_ley_lqr`. La tabla
+servo–plato medida se convierte a polinomios con `pchip`, igual que en `bop_actuador`.
+
+**Parámetros.** Salen de `funciones_simulink/mil_param_BoP.m`, que D3 genera desde C1, C2 y A0.
+El ensayo va en la variable `mil` del workspace, que arma `mil_ensayo_BoP('requisitos' |
+'empujon' | 'desnivel')`.
+
+**Configuración numérica.** ode4 con paso fijo de 1/3000 s y un solo task. Las mismas
+condiciones iniciales, referencia, retardo y secuencia de ruido (`rng(1,'twister')`) que D1 y D2.
+
+**Qué correr en MATLAB (desde `etapaD`):**
+1. `D3_build_MIL_BoP`: arma los tres `.slx`. No sobrescribe modelos que ya existan.
+2. `D4_validar_MIL_BoP`: simula los ensayos de requisitos y empujón en los modelos de tres
+   ramas, y los de requisitos y desnivel en el comparativo. Calcula las métricas con
+   `bop_metricas_respuesta` y verifica R1–R4. Al final compara cada rama con
+   `bop_mil_simular` en las mismas condiciones, cuadro a cuadro.
+3. Para el informe: abrir cada modelo y exportar la figura del nivel superior y la de un
+   subsistema `Lazo_*` (en Simulink: *Print → Print to File* o *Export to → Image*), por ejemplo
+   `informe/figuras/BoP_MIL_PID_slx.png` y `informe/figuras/Lazo_PID_slx.png`.
+
+Devolver `resultados/D3_consola.txt`, `D4_consola.txt`, `D4_metricas.csv` y los
+`D4_*.csv`, los tres `.slx`, `funciones_simulink/mil_param_BoP.m` y las imágenes.
+
+**Qué se espera de la parte 4 (Simulink contra el script).** Diferencias pequeñas, pero no
+cero. Las dos implementaciones usan la misma planta y la misma ley de control, pero difieren en:
+- el integrador: ode4 con paso de 1/3000 s en Simulink, RK4 con paso de Ts/33 en el script;
+- el manejo de eventos: el script redondea al paso de 1 ms;
+- el origen de la rejilla de cuadros: corrido 1,7 ms (`mil_ensayo_BoP`).
+
+Una diferencia grande en x̂ o en θ_cmd indicaría un error de armado del modelo, y hay que
+revisarla antes de usar los números.
+
+**Verificación previa (Octave, sin Simulink):** se emuló el modelo con la misma cadena y el
+mismo reloj, y se comparó con `bop_mil_simular` (ver `verificacion_octave/D4_emulacion.txt`).
