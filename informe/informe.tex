@@ -27,7 +27,7 @@ estable en lazo abierto. Se diseñaron dos estrategias: un PID con integración 
 sintonizado por asignación de polos, y un LQR con acción integral que compensa el retardo con
 las entradas pasadas. En simulación \emph{Model-in-the-Loop} en Simulink las dos cumplieron los requisitos; el
 PID, con un tiempo de establecimiento de \SI{1.30}{\second} y un sobreimpulso de
-\SI{4.4}{\percent}, se seleccionó porque usa menos de la mitad de la inclinación. El código generado con Embedded Coder reprodujo exactamente el modelo en
+\SI{4.4}{\percent}, se seleccionó porque usa menos de la mitad de la inclinación y es más simple de construir. El código generado con Embedded Coder reprodujo exactamente el modelo en
 \emph{Software-in-the-Loop} y en \emph{Processor-in-the-Loop} sobre una ESP32, con igualdad en las
 \num{271} muestras comparadas. La identificación en lazo cerrado sobre el prototipo dio una
 ganancia efectiva de rodadura de \numrange{0.12}{0.28}, frente a \num{0.714} del modelo, un

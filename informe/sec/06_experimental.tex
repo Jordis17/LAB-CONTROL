@@ -52,7 +52,7 @@ el redondeo de calcular en precisión simple. Durante las pruebas se le agregaro
 tolerancia de \SI{5}{\milli\metre} y un tope del integrador de \SI{3}{\degree} para compensar
 la holgura del mecanismo.
 
-Durante las pruebas se corrigieron problemas que el modelo no tenía: la ESP32 trabajaba con
+También se corrigieron problemas que el modelo no tenía: la ESP32 trabajaba con
 datos \SI{0.6}{\second} atrasados por leer la trama byte a byte, y los ejes de la cámara quedaron
 cruzados por el orden de la calibración. En esos ensayos la ESP32 procesaba \num{25} de las
 \num{30} tramas por segundo.
@@ -77,8 +77,8 @@ D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de re
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=1 by 2, vertical sep=0.5cm}, estilo, height=2.6cm,
                   xmin=0, xmax=30]
-\nextgroupplot[ylabel={$x$ (\si{\milli\metre})}, xticklabels={}, legend pos=north east,
-               legend columns=2]
+\nextgroupplot[ylabel={$x$ (\si{\milli\metre})}, xticklabels={}, legend columns=2,
+               legend style={at={(0.5,1.03)}, anchor=south}]
   \addplot[cAzul] table[col sep=comma, x=t_s, y=x_mm] {\G/exp_20261113_105834.csv};
   \addplot[cGris, densely dashed] table[col sep=comma, x=t_s, y=rx_mm] {\G/exp_20261113_105834.csv};
   \legend{Medida, Referencia}
