@@ -66,7 +66,7 @@ Pendiente servo $\rightarrow$ plato (diseño) & \SI{0.343}{\degree\per\degree} \
 El doble polo en el origen de \eqref{eq:lineal} y \eqref{eq:linealm} tiene tres consecuencias que salen del modelo. Primero, la planta no
 es estable en lazo abierto: con \SI{2}{\degree} de inclinación la bola llega a la pared en
 aproximadamente \SI{1.0}{\second}, de modo que un ensayo escalón en lazo abierto no es posible.
-Segundo, el método SIMC usado en el Proyecto~1 no aplica, porque supone una planta estable de
+Segundo, las reglas SIMC no aplican, porque supone una planta estable de
 primer orden con tiempo muerto \cite{skogestad2003}. Tercero, un PI no puede estabilizar un doble
 integrador: hace falta acción derivativa o realimentación de velocidad.
 
@@ -74,8 +74,8 @@ Para cuantificar el error de la aproximación lineal no se pueden usar escalones
 no tiene equilibrio estable. Se aplicó un triplete de inclinación ($+A$, $-A$, $+A$) que, en el
 modelo lineal, deja la bola en reposo en el punto de partida, con transiciones rápidas (el plato
 a la velocidad máxima del servo, unos \SI{206}{\degree\per\second}) y lentas. La
-Fig.~\ref{fig:barrido} muestra el error de trayectoria en función de la amplitud. Con el criterio
-fijado por el equipo, un error menor al \SI{5}{\percent} de $\max|x|$, el modelo lineal vale
+Fig.~\ref{fig:barrido} muestra el error de trayectoria en función de la amplitud. Con el criterio de
+un error menor al \SI{5}{\percent} de $\max|x|$, el modelo lineal vale
 hasta $A = \SI{3}{\degree}$ con transiciones lentas, pero solo hasta \SI{0.5}{\degree} con
 transiciones rápidas. El término dominante no es el seno, que a \SI{13}{\degree} equivale a solo
 \SI{0.11}{\degree} de error de inclinación, sino el centrífugo $x\,\dot\theta^{2}$, que crece con

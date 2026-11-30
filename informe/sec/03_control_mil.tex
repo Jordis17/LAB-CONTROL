@@ -10,7 +10,7 @@ entre el modelo de diseño y el nominal de la Sección~II-D se analiza en la Sec
 \subsection{Estrategia 1: PID con integración condicional}
 
 Cada eje es un doble integrador con retardo, así que la estructura se eligió a partir de esa
-dinámica y no del Proyecto~1. La acción derivativa es obligatoria para tener margen de fase. En
+dinámica. La acción derivativa es obligatoria para tener margen de fase. En
 vez de derivar la posición medida, el controlador usa la velocidad $\vh$ que ya estima el filtro
 de Kalman de la PC, con lo que no se agrega otro filtro ni más atraso. La acción integral hace
 falta para corregir sesgos como el desnivel del plato o el neutro de los servos: sin ella, cada
@@ -174,8 +174,8 @@ El MIL simula la cadena completa con el modelo no lineal de la bola: la cámara 
 cada $\Ts$ con ruido de \SI{1}{\milli\metre}, el dato llega a la ESP32 con el retardo, pasa por el
 Kalman y el controlador, la inclinación se convierte en comando con la tabla servo--plato medida,
 y el servo, de segundo orden con $\omega_n = \SI{50}{\radian\per\second}$, velocidad de
-\SI{600}{\degree\per\second} y carrera de $\pm\SI{45}{\degree}$, mueve el plato. Como en el
-Proyecto~1, el MIL se armó en Simulink. \texttt{BoP\_MIL\_PID.slx} y \texttt{BoP\_MIL\_LQR.slx}
+\SI{600}{\degree\per\second} y carrera de $\pm\SI{45}{\degree}$, mueve el plato. El MIL se armó
+en Simulink. \texttt{BoP\_MIL\_PID.slx} y \texttt{BoP\_MIL\_LQR.slx}
 tienen tres ramas en paralelo cada uno: sin saturación, saturado sin anti-windup y saturado con
 anti-windup. \texttt{BoP\_MIL\_PID\_LQR.slx} compara las dos estrategias. Cada rama tiene su propia
 copia de la planta (Fig.~\ref{fig:mil_slx}), y todas comparten la referencia, la secuencia de

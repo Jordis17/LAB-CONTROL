@@ -17,17 +17,15 @@ equilibrio estable: sin control, cualquier inclinación lleva la bola al borde e
 segundo. Además, el periodo de muestreo no es libre, porque lo fija la cámara a
 \SI{30}{fps}, y la cadena de medición agrega un retardo que es tiempo muerto dentro del lazo.
 
-El enunciado del proyecto pide aplicar el flujo de diseño basado en modelos con dos
-estrategias de control distintas, validar ambas hasta la simulación \emph{Model-in-the-Loop} y
-llevar una de ellas hasta la implementación física. No fija requisitos numéricos, así que los de
-la Tabla~\ref{tab:requisitos} los fijó el equipo como una decisión de ingeniería, a partir de la
-planta: con un sobreimpulso del \SI{20}{\percent} desde \SI{100}{\milli\metre}, la bola sigue a
+Se diseñaron dos estrategias de control distintas, ambas validadas hasta la simulación
+\emph{Model-in-the-Loop}, y una de ellas se llevó hasta la implementación física. Los requisitos
+de la Tabla~\ref{tab:requisitos} salen de la planta: con un sobreimpulso del \SI{20}{\percent} desde \SI{100}{\milli\metre}, la bola sigue a
 más de \SI{100}{\milli\metre} del borde; \SI{3}{\milli\metre} de error es más de veinte veces el
 ruido medido de la cámara (Tabla~\ref{tab:caracterizacion}); R4 es el área útil del plato; y los márgenes
 son los usuales.
 
 \begin{table}[!t]
-\caption{Requisitos de desempeño fijados por el equipo. Ensayo: bola quieta a
+\caption{Requisitos de desempeño. Ensayo: bola quieta a
 \SI{100}{\milli\metre} del centro en un eje y referencia en 0.}
 \label{tab:requisitos}
 \centering
@@ -52,16 +50,14 @@ experimento: $t_s$ es el último instante con $|\xh - r|$ mayor que el \SI{5}{\p
 cambio, $M_p$ el máximo sobrepaso en porcentaje del cambio y $e_{ss}$ el valor absoluto de la
 media del error en el último segundo.
 
-Como en el Proyecto~1, el objetivo no es solo que el controlador funcione en simulación, sino
-recorrer el flujo completo de diseño basado en modelos \cite{mw_hil}:
+El trabajo sigue el flujo de diseño basado en modelos \cite{mw_hil}:
 
 \begin{center}
 modelado $\rightarrow$ identificación $\rightarrow$ diseño $\rightarrow$ MIL $\rightarrow$
 código $\rightarrow$ SIL $\rightarrow$ PIL $\rightarrow$ implementación física.
 \end{center}
 
-El orden real del trabajo no fue estrictamente ese. Para avanzar mientras se terminaba el
-prototipo, el diseño, el MIL, la generación de código, el SIL y el PIL se hicieron primero con el
-modelo físico, y la identificación con el prototipo se hizo después. Por eso la
-Sección~II presenta el modelo identificado, pero los controladores de la Sección~III se
-diseñaron con el modelo físico; la Sección~VII analiza esa diferencia.
+El diseño, el MIL, la generación de código, el SIL y el PIL se hicieron con el modelo físico,
+antes de terminar el prototipo, y la identificación se hizo después. Por eso la Sección~II
+presenta el modelo identificado, pero los controladores de la Sección~III se diseñaron con el
+modelo físico; la Sección~VII analiza esa diferencia.

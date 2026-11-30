@@ -48,8 +48,8 @@ como $\thc \ne u$.
 
 Antes de generar código se comprobó que el modelo reproduce el MIL: en cinco ensayos, incluido
 uno con saturación, la diferencia entre el modelo y la ley usada en el MIL fue exactamente cero
-en $\thc$, $I$ y \texttt{saturado}. Además, como el \texttt{A9\_Code\_preparation.slx} del
-Proyecto~1, en \texttt{BoP\_Code\_preparation.slx} se cerró el lazo del MIL de Simulink con
+en $\thc$, $I$ y \texttt{saturado}. Además, en
+\texttt{BoP\_Code\_preparation.slx} se cerró el lazo del MIL de Simulink con
 \texttt{Controller\_BoP.slx} como bloque \texttt{Model}: en los ensayos de requisitos y de
 empujón dio exactamente lo mismo que la rama con anti-windup del MIL (diferencia cero en $\thc$,
 $I$, $\xh$ y \texttt{saturado} en 196 y 181 cuadros). Después se inspeccionó el código generado. La

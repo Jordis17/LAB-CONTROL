@@ -6,9 +6,9 @@ placa de desarrollo de 38 pines), la misma que ejecuta el controlador en el prot
 
 El \emph{Simulink Support Package for Arduino Hardware} de R2026a programa la ESP32, pero no
 habilita PIL para ella \cite{mw_arduino}: la clase de la placa declara
-\texttt{IsPilSupported = 0}, y al registrar a mano una conexión PIL, la clase interna del paquete
-falla porque espera datos que solo existen para las placas soportadas. Por eso se usó una
-alternativa de ingeniería: un PIL propio con la misma arquitectura que el de Simulink. En la ESP32 corre exactamente el código C de la Etapa~E, el mismo
+\texttt{IsPilSupported = 0}, y una conexión PIL registrada por separado falla porque la clase
+interna del paquete espera datos que solo existen para las placas soportadas. Por eso se armó un
+PIL propio con la misma arquitectura que el de Simulink. En la ESP32 corre exactamente el código C de la Etapa~E, el mismo
 verificado en SIL (se comprueba que la copia sea idéntica byte a byte), compilado con la
 cadena Xtensa del paquete, con dos instancias, una por eje. Un sketch hace solo de puente serie:
 recibe $r$, $\xh$, $\vh$ y \texttt{habilitado} como \texttt{double} de \SI{8}{bytes}, llama a

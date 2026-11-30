@@ -916,3 +916,27 @@ El informe pasó a 11 páginas; el profesor no fijó un límite.
 
 **No hecho:** no hay modelo de Simulink para la implementación (equivalente a
 `TCLab_Implementation.slx`). En el plato corre el firmware escrito a mano.
+
+## 2026-11-30 — Etapa H en Simulink (H0) y limpieza del informe
+
+**Por qué.** El equipo pidió el equivalente a `TCLab_Implementation.slx`.
+
+**Modelos** (los arma `etapaH/H0_build_Implementation_BoP`):
+- `etapaH/Controller_implementacion.slx`: copia de `Controller_BoP`. Cambian solo la placa y
+  `Ts_impl` = 1/300 s.
+- `etapaH/BoP_Implementation.slx`: recepción, supervisor, controlador por eje en subsistemas
+  habilitados, actuación y telemetría 0xBC.
+
+**Entradas y salidas** en `etapaH/bop_io/bop_io.cpp`: serie a 921600 baudios, LEDC de 16 bits a
+50 Hz, botón y LED.
+
+**Lógica** probada en Octave (`etapaH/verificacion_octave/H_probar_logica_salida.txt`): tramas
+partidas o con basura, pulso en reposo de 1565,0/1558,0 µs (igual al firmware), modos, watchdog,
+saltos, ensayo y telemetría leída con el parser de `transmitter.py`.
+
+**Pendiente:** correr H0 en MATLAB, cargarlo en la ESP32 y hacer los ensayos (centro y 3 ensayos
+de escalones). Después hay que reescribir la Sección VI y el cierre de las conclusiones con esos
+logs.
+
+**Informe.** Se quitaron las menciones al enunciado, al Proyecto 1 y al equipo, y las
+aclaraciones de ese tipo (pedido del equipo).

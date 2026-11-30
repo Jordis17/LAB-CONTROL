@@ -1,0 +1,20 @@
+trozo 1: sin trama completa (malas 0)
+trozo 2: trama estado 1 v = [12.5 -30.25 100 -5.5], descartadas 0, malas 0
+trozo 3: trama estado 0 v = [7 8 0 0], descartadas 1, malas 2
+th = 0: us = [1565.01 1557.97]
+pide [9 -9] deg desde 0: th_out = [6 -6] (slew 6)
+modo tras 1 pulsacion: 1
+hab en 5 tramas: [0 1 1 1 1] (la primera reinicia)
+salto de 79 mm: ejecutar 0 ignorado 1
+61 pasos sin tramas: sin_tramas 1
+modo tras 2a pulsacion: 3
+  t =  1.0 s: r = [0 0], fase 1, modo 3
+  t =  6.0 s: r = [40 0], fase 2, modo 3
+  t = 10.0 s: r = [-40 0], fase 2, modo 3
+  t = 14.0 s: r = [0 40], fase 2, modo 3
+  t = 18.0 s: r = [0 -40], fase 2, modo 3
+  t = 23.0 s: r = [0 0], fase 2, modo 3
+  t = 27.0 s: r = [0 0], fase 6, modo 3
+  t = 30.5 s: r = [0 0], fase 0, modo 1
+telemetria: 57 bytes
+parser de main_vision: {'modo': 3, 'banderas': 37, 'n': 1234, 't_ms': 56789, 'thx': 1.0, 'thy': -2.0, 'leyx': 3.0, 'leyy': -4.0, 'Ix': 0.5, 'Iy': -0.25, 'rx': 40.0, 'ry': 0.0, 'x_rx': 12.5, 'descartadas': 2, 'malas': 7, 'loop_us': 0}
