@@ -126,7 +126,7 @@ $Q = \mathrm{diag}(1/e_{\max}^{2},\ 1/v_{\max}^{2},\ 0,\dots,0,\ q_z)$ y $R = 1/
 con $e_{\max} = \SI{100}{\milli\metre}$, $v_{\max} = \SI{300}{\milli\metre\per\second}$,
 $\theta_{\max} = \SI{5}{\degree}$ y $q_z = \num{1e-4}$. Los pesos se escogieron recorriendo una
 grilla de 24 combinaciones y probando las mejores en el simulador MIL, en Octave. Con una integral más débil
-($q_z = \num{1e-5}$) los márgenes eran mejores, pero la bola se pasaba un \SI{19}{\percent} y no
+($q_z = \num{1e-5}$) los márgenes eran mejores, pero el sobreimpulso era del \SI{19}{\percent} y la bola no
 se establecía en \SI{6}{\second}. Con una más fuerte, el margen de fase bajaba de \SI{40}{\degree}.
 Como en el PID, el error que entra al integrador se recorta, aquí a $\pm\SI{5}{\milli\metre}$, y el
 integrador se congela con la salida saturada. La ley queda
@@ -328,7 +328,7 @@ Requisitos: $t_s$ / $M_p$ & \SI{1.30}{\second} / \SI{4.4}{\percent} & \SI{1.00}{
 Requisitos: $e_{ss}$ / $\max|\thc|$ & \SI{0.18}{\milli\metre} / \SI{3.8}{\degree} & \SI{0.40}{\milli\metre} / \SI{8.8}{\degree} \\
 Temblor del plato en reposo (desv.) & \SI{0.28}{\degree} & \SI{0.52}{\degree} \\
 Retardo de \SI{120}{\milli\second}: $t_s$ & \SI{3.03}{\second} & \SI{1.27}{\second} \\
-Desnivel de \SI{1}{\degree}: $\max|x|$ / $e_{ss}$ & \SI{29.0}{} / \SI{0.27}{\milli\metre} & \SI{21.0}{} / \SI{0.19}{\milli\metre} \\
+Desnivel de \SI{1}{\degree}: $\max|\xh|$ / $e_{ss}$ & \SI{29.0}{} / \SI{0.27}{\milli\metre} & \SI{21.0}{} / \SI{0.19}{\milli\metre} \\
 Desnivel: vuelve a menos de \SI{3}{\milli\metre} & \SI{7.4}{\second} & \SI{8.3}{\second} \\
 Empujón: $\max|x|$ / tiempo saturado & \SI{133}{\milli\metre} / \SI{0.3}{\second} & \SI{133}{\milli\metre} / \SI{0.4}{\second} \\
 Ruido de \SI{2}{\milli\metre} & no se establece & no se establece \\

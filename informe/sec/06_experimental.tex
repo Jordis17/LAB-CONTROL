@@ -93,21 +93,21 @@ D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de re
 \begin{axis}[estilo, width=0.44\columnwidth, height=0.44\columnwidth, axis equal image,
              xmin=-127, xmax=127, ymin=-127, ymax=127,
              xlabel={$x$ (\si{\milli\metre})}, ylabel={$y$ (\si{\milli\metre})}]
-  \addplot[cAzul, line width=0.3pt, aligera=2,
-           restrict expr to domain={\thisrow{modo}}{2:2}] table[col sep=comma, x=x_mm, y=y_mm] {\G/exp_20261113_105517.csv};
+  \addplot[cAzul, line width=0.6pt, aligera=2,
+           restrict expr to domain={\thisrow{t_s}}{148:160}] table[col sep=comma, x=x_mm, y=y_mm] {\G/exp_20261113_105517.csv};
   \addplot[cRojo, dashed, domain=0:360, samples=73, line width=0.8pt] ({45*cos(x)}, {45*sin(x)});
 \end{axis}
 \end{tikzpicture}
 \caption{Prueba funcional en el prototipo. Arriba: escalones de
 \SI{40}{\milli\metre} (\texttt{sesion\_20261113\_105834}). Abajo: trayectoria circular de
-\SI{45}{\milli\metre} y \SI{4}{\second} durante \SI{157}{\second}, con el círculo pedido en rojo
+\SI{45}{\milli\metre} y \SI{4}{\second}, últimas tres vueltas de \SI{157}{\second}, con el círculo pedido en rojo
 (\texttt{sesion\_20261113\_105517}).}
 \label{fig:exp}
 \end{figure}
 
 \begin{table}[!t]
 \caption{Escalones en el prototipo (\texttt{sesion\_20261113\_105834}, tramos de
-\SI{4.8}{\second}) y en MIL (D4). $\Delta$: cambio pedido desde la posición inicial; $e_f$: error
+\SI{4.8}{\second}) y en MIL (D4). $\Delta$: cambio pedido desde la posición inicial; $e_{ss}$: error
 medio en el último segundo del tramo. Fuente: \texttt{informe/scripts/preparar\_datos.py} y
 \texttt{etapaD/resultados/D1\_metricas.csv}.}
 \label{tab:exp}
@@ -116,7 +116,7 @@ medio en el último segundo del tramo. Fuente: \texttt{informe/scripts/preparar\
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrcrrr@{}}
 \toprule
-\textbf{Ensayo} & \textbf{Referencia} & $\Delta$ & $t_s$ & $M_p$ & $e_f$ & $\max|\thc|$ \\
+\textbf{Ensayo} & \textbf{Referencia} & $\Delta$ & $t_s$ & $M_p$ & $e_{ss}$ & $\max|\thc|$ \\
  & (\si{\milli\metre}) & (\si{\milli\metre}) & (\si{\second}) & (\si{\percent}) & (\si{\milli\metre}) & (\si{\degree}) \\
 \midrule
 Prototipo, X & $0 \rightarrow 40$     & 40,7  & $> 4{,}7$ & 0 & 23,2 & 2,9 \\
@@ -135,10 +135,9 @@ MIL D4, Y & $0 \rightarrow 50$        & 48,5  & 4,20 & 16,7 & 3,0 & 1,9 \\
 Con el PID, ningún escalón se estableció dentro del tramo, y el error final fue de
 \SIrange{9}{80}{\milli\metre}, contra \SIrange{1.5}{3.0}{\milli\metre} en el MIL, sin
 sobreimpulso. La bola avanza hacia la referencia y se detiene antes de llegar: en X quedó cerca
-de \SI{20}{\milli\metre} cuando se pedían \SI{40}{\milli\metre}. Con
-$\Kp = \SI{0.034}{\degree\per\milli\metre}$, un error de \SI{30}{\milli\metre} pide apenas
-\SI{1}{\degree}, que es del orden de la zona muerta del mecanismo, así que cerca de la
-referencia la inclinación pedida casi no llega al plato. El integrador, que debería eliminar ese
+de \SI{20}{\milli\metre} cuando se pedían \SI{40}{\milli\metre}. Cerca de la referencia,
+la inclinación que pide el proporcional es del orden de la zona muerta del mecanismo
+(Sección~VII), así que casi no llega al plato. El integrador, que debería eliminar ese
 error, solo acumula con la bola quieta, tenía un tope de \SI{3}{\degree} y sube a lo sumo
 $\Ki\,e_{\mathrm{clip}} \approx \SI{0.7}{\degree\per\second}$, de modo que en los \SI{4}{\second}
 de cada tramo no alcanza a despegar la bola. En Y la bola se quedó cerca de
@@ -175,7 +174,7 @@ comparación no es en condiciones idénticas.
 \textbf{Métrica} & \textbf{PID} & \textbf{LQR} \\
 \midrule
 Escalones: error al final del tramo (\si{\milli\metre}) & 9 -- 80 & 2 -- 27 \\
-Escalones: sobrepaso, eje X / Y (\si{\percent}) & 0 / 0 & 0 -- 4 / 0 -- 67 \\
+Escalones: sobreimpulso, eje X / Y (\si{\percent}) & 0 / 0 & 0 -- 4 / 0 -- 67 \\
 Perturbación: error mediano (\si{\milli\metre}) & 43 & 17 \\
 Círculos de \SI{50}{\milli\metre}: error mediano (\si{\milli\metre}) & 87 -- 95 & 19 -- 24 \\
 Modo centro: distancia mediana al centro (\si{\milli\metre}) & 57 & 18 \\
@@ -186,9 +185,9 @@ Modo centro: distancia mediana al centro (\si{\milli\metre}) & 57 & 18 \\
 El LQR redujo el error en todas las fases del ensayo: los escalones terminaron más cerca de la
 referencia, y en los círculos el error mediano bajó de unos \SI{90}{} a unos
 \SI{20}{\milli\metre}, con inclinaciones del mismo orden (mediana de \SIrange{1.4}{1.7}{\degree},
-contra \SIrange{1.6}{2.3}{\degree}). A cambio, en el eje Y los escalones se pasaron hasta un
-\SI{67}{\percent}. En modo centro la bola vuelve cada vez que se la suelta, pero se queda a unos
-\SIrange{10}{35}{\milli\metre} del centro: en las dos corridas, el integrador de un eje quedó en su
+contra \SIrange{1.6}{2.3}{\degree}). A cambio, en el eje Y los escalones tuvieron un sobreimpulso de
+hasta \SI{67}{\percent}. En modo centro la bola vuelve cada vez que se la suelta, pero se queda a una distancia
+mediana de \SIrange{18}{34}{\milli\metre} del centro: en las dos corridas, el integrador de un eje quedó en su
 tope de \SI{3}{\degree}, lo que indica que el nivel de ese eje estaba corrido más de lo que el
 integrador podía compensar; por eso el tope se subió a \SI{5}{\degree}.
 

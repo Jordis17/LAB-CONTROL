@@ -8,6 +8,7 @@ import csv, math, os, statistics as st
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SAL = os.path.join(RAIZ, 'informe', 'datos_graficas')
+os.makedirs(SAL, exist_ok=True)
 LOGS = os.path.join(RAIZ, 'datos_prototipo', 'etapaB')
 
 
@@ -144,9 +145,10 @@ def metricas_fases(nombre, t_centro_desde=0.0):
     if cen:
         d = [math.hypot(f(x['x']), f(x['y'])) for x in cen]
         ix = [f(x['tel_Ix']) for x in cen]
+        iy = [f(x['tel_Iy']) for x in cen]
         print(f'  modo centro (desde {t_centro_desde:.0f} s, {cen[-1]["ts"] - cen[0]["ts"]:.0f} s): distancia al centro '
               f'mediana {st.median(d):.1f} mm, p90 {q(d, .9):.1f} mm, tiempo a <= 10 mm {100*sum(v <= 10 for v in d)/len(d):.0f} %; '
-              f'integrador X en [{min(ix):.2f}, {max(ix):.2f}] deg')
+              f'integrador X en [{min(ix):.2f}, {max(ix):.2f}] deg, Y en [{min(iy):.2f}, {max(iy):.2f}] deg')
 
 
 if __name__ == '__main__':
