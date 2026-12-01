@@ -1,5 +1,5 @@
 % ============================================================
-%  Preambulo — Informe IEEE (dos columnas) · Proyecto final EL-5409 (Ball on Plate)
+%  Preambulo — Informe IEEE (dos columnas) · EL-5409 (Ball on Plate)
 % ============================================================
 
 \usepackage[T1]{fontenc}
@@ -79,21 +79,6 @@
   xleftmargin=0.6em, aboveskip=4pt, belowskip=2pt
 }
 \lstset{style=estiloC}
-
-% ---------- Marcas de trabajo pendiente ----------
-% Cambie a \mostrarpendientesfalse antes de entregar
-\newif\ifmostrarpendientes
-\mostrarpendientesfalse
-\newcommand{\pendiente}[1]{%
-  \ifmostrarpendientes
-    \par\noindent\fcolorbox{cRojo}{red!4}{%
-      \parbox{0.95\columnwidth}{\scriptsize\color{cRojo}\textbf{PENDIENTE:} #1}}\par\smallskip
-  \fi}
-
-% ---------- Figura pendiente (marco vacio con la descripcion) ----------
-\newcommand{\figpendiente}[2][3.2cm]{%
-  \fbox{\parbox[c][#1][c]{0.92\columnwidth}{\centering\scriptsize\color{cRojo}%
-  \textbf{FIGURA PENDIENTE}\\[2pt]#2}}}
 
 % ---------- Atajos ----------
 \newcommand{\xh}{\hat{x}}
