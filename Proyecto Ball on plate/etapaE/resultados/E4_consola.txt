@@ -1,0 +1,2 @@
+ETAPA E - E4_Code_preparation_BoP   (2026-12-01 21:32:34)
+MATLAB 26.1.0.3312084 (R2026a) Update 4

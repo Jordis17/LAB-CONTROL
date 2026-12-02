@@ -1,0 +1,198 @@
+\section{Implementación experimental}
+
+Para la implementación, el controlador verificado se copió como
+\texttt{Controller\_implementacion.slx}, con la misma ley, los mismos parámetros y el mismo tipo
+de dato. En la copia cambian solo la placa, que es la ESP32, y el periodo de ejecución, porque
+el controlador corre una vez por cada trama recibida. El lazo físico está en
+\texttt{BoP\_Implementation.slx} (Fig.~\ref{fig:impl}), sin modelo de planta.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=stealth,
+  caja/.style={draw, rounded corners=1pt, align=center, minimum height=0.7cm, inner sep=2pt},
+  grupo/.style={draw, dashed, rounded corners=2pt, inner sep=4pt}]
+  \node[caja] (rx) {Recepción\\serie};
+  \node[caja, right=0.28cm of rx] (sup) {Supervisor};
+  \node[caja, right=0.28cm of sup] (ctl) {Controlador\\por eje (X, Y)};
+  \node[caja, right=0.28cm of ctl] (act) {Actuación};
+  \node[caja, below=0.45cm of sup] (btn) {Botón BOOT};
+  \node[caja, below=0.45cm of act] (tel) {Telemetría};
+  \node[grupo, fit=(rx)(sup)(ctl)(act)(btn)(tel), label={[font=\scriptsize]above:ESP32 (\texttt{BoP\_Implementation.slx})}] {};
+  \draw[->] (rx) -- (sup);
+  \draw[->] (sup) -- (ctl);
+  \draw[->] (ctl) -- (act);
+  \draw[->] (btn) -- (sup);
+  \draw[->] (ctl.south) |- (tel.west);
+  \draw[->] (act) -- (tel);
+  \draw[<-] (rx.west) -- ++(-0.45,0) node[left, align=right, font=\tiny]{PC\\\SI{20}{B}};
+  \draw[->] (act.east) -- ++(0.4,0) node[right, font=\tiny]{PWM};
+\end{tikzpicture}
+\caption{Modelo de implementación en la ESP32: recepción de la trama de la PC, supervisor (modo,
+watchdog, filtro de saltos y referencia), controlador por eje, actuación (límite de velocidad,
+nivel del plato, tabla servo--plato y PWM de \SI{50}{\hertz}) y telemetría a la PC.}
+\label{fig:impl}
+\end{figure}
+
+\subsection{Arquitectura del lazo físico}
+
+La cadena completa es: captura de la cámara a \SI{30}{fps} en la PC con Linux $\rightarrow$
+homografía de píxeles a milímetros sobre el cuadrado de \SI{290}{\milli\metre} de las marcas del
+plato $\rightarrow$ segmentación HSV de la bola con filtro de área y circularidad $\rightarrow$
+corrección de paralaje $\rightarrow$ filtro de Kalman de velocidad constante $\rightarrow$ trama
+binaria de \SI{20}{bytes} por el puerto serie a \SI{921600}{baudios} $\rightarrow$ controlador
+en la ESP32 $\rightarrow$ límite de velocidad de \SI{6}{\degree} por cuadro $\rightarrow$
+nivel del plato y conversión de inclinación a comando del servo con la tabla medida
+$\rightarrow$ PWM de \SI{50}{\hertz} $\rightarrow$ servos. La PC solo mide y filtra. La ESP32 lleva
+el plato a horizontal si la visión indica que no hay bola o si deja de recibir tramas durante
+\SI{200}{\milli\second}, ignora los saltos de posición de más de \SI{60}{\milli\metre} por cuadro y,
+en cada cuadro, devuelve la inclinación aplicada, que la PC guarda junto con la medición. Los ensayos de
+esta sección se hicieron con el programa de la ESP32 usado durante el desarrollo. Con las mismas
+entradas, su ley difiere de la del modelo verificado en \SI{6e-7}{\degree} como máximo, que es
+el redondeo de calcular en precisión simple. Durante las pruebas se le agregaron una zona de
+tolerancia de \SI{5}{\milli\metre} y un tope del integrador de \SI{3}{\degree} para compensar
+la holgura del mecanismo.
+
+También se corrigieron problemas que el modelo no tenía: la ESP32 trabajaba con
+datos \SI{0.6}{\second} atrasados por leer la trama byte a byte, y los ejes de la cámara quedaron
+cruzados por el orden de la calibración. En esos ensayos la ESP32 procesaba \num{25} de las
+\num{30} tramas por segundo.
+
+Antes de energizar se comprobó: fuente de los servos separada de la ESP32, con interruptor y
+tierra común; primero se conecta la ESP32 y después la fuente; el programa arranca desarmado, con el plato horizontal, y solo actúa al presionar el botón BOOT; el comando del servo
+se limita a $\pm\SI{40}{\degree}$; y el watchdog lleva el plato a horizontal si se pierden las
+tramas. Durante las pruebas se agregaron al plato bordes más altos que impiden que la bola caiga.
+
+\subsection{Resultados experimentales}
+
+La Fig.~\ref{fig:exp} muestra los escalones de referencia de \SI{40}{\milli\metre} del ensayo
+automático y una trayectoria circular de \SI{45}{\milli\metre} de radio y periodo de
+\SI{4}{\second}, las dos con la pelota de ping pong y el controlador de la Sección~III. La
+Tabla~\ref{tab:exp} resume las métricas de los escalones, calculadas desde el CSV con las
+definiciones de la Sección~I, junto con las del MIL para escalones de \SI{50}{\milli\metre} (caso
+D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de requisitos de
+\SI{100}{\milli\metre}, pero sirve para comparar el orden de magnitud.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=0.5cm}, estilo, height=2.6cm,
+                  xmin=0, xmax=30]
+\nextgroupplot[ylabel={$x$ (\si{\milli\metre})}, xticklabels={}, legend columns=2,
+               legend style={at={(0.5,1.03)}, anchor=south}]
+  \addplot[cAzul] table[col sep=comma, x=t_s, y=x_mm] {\G/exp_20261113_105834.csv};
+  \addplot[cGris, densely dashed] table[col sep=comma, x=t_s, y=rx_mm] {\G/exp_20261113_105834.csv};
+  \legend{Medida, Referencia}
+\nextgroupplot[ylabel={$y$ (\si{\milli\metre})}, xlabel={Tiempo (\si{\second})}]
+  \addplot[cNaranja] table[col sep=comma, x=t_s, y=y_mm] {\G/exp_20261113_105834.csv};
+  \addplot[cGris, densely dashed] table[col sep=comma, x=t_s, y=ry_mm] {\G/exp_20261113_105834.csv};
+\end{groupplot}
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{tikzpicture}
+\begin{axis}[estilo, width=0.44\columnwidth, height=0.44\columnwidth, axis equal image,
+             xmin=-127, xmax=127, ymin=-127, ymax=127,
+             xlabel={$x$ (\si{\milli\metre})}, ylabel={$y$ (\si{\milli\metre})}]
+  \addplot[cAzul, line width=0.6pt, aligera=2,
+           restrict expr to domain={\thisrow{t_s}}{148:160}] table[col sep=comma, x=x_mm, y=y_mm] {\G/exp_20261113_105517.csv};
+  \addplot[cRojo, dashed, domain=0:360, samples=73, line width=0.8pt] ({45*cos(x)}, {45*sin(x)});
+\end{axis}
+\end{tikzpicture}
+\caption{Prueba funcional en el prototipo. Arriba: escalones de
+\SI{40}{\milli\metre} (\texttt{sesion\_20261113\_105834}). Abajo: trayectoria circular de
+\SI{45}{\milli\metre} y \SI{4}{\second}, últimas tres vueltas de \SI{157}{\second}, con el círculo pedido en rojo
+(\texttt{sesion\_20261113\_105517}).}
+\label{fig:exp}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Escalones en el prototipo (\texttt{sesion\_20261113\_105834}, tramos de
+\SI{4.8}{\second}) y en MIL (D4). $\Delta$: cambio pedido desde la posición inicial; $e_{ss}$: error
+medio en el último segundo del tramo. Fuente: \texttt{informe/scripts/preparar\_datos.py} y
+\texttt{etapaD/resultados/D1\_metricas.csv}.}
+\label{tab:exp}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrcrrr@{}}
+\toprule
+\textbf{Ensayo} & \textbf{Referencia} & $\Delta$ & $t_s$ & $M_p$ & $e_{ss}$ & $\max|\thc|$ \\
+ & (\si{\milli\metre}) & (\si{\milli\metre}) & (\si{\second}) & (\si{\percent}) & (\si{\milli\metre}) & (\si{\degree}) \\
+\midrule
+Prototipo, X & $0 \rightarrow 40$     & 40,7  & $> 4{,}7$ & 0 & 23,2 & 2,9 \\
+Prototipo, X & $40 \rightarrow -40$   & -57,1 & $> 4{,}8$ & 0 & 27,8 & 1,9 \\
+Prototipo, X & $-40 \rightarrow 0$    & 12,4  & $> 4{,}8$ & 0 & 9,3  & 1,3 \\
+Prototipo, Y & $0 \rightarrow 40$     & 83,5  & $> 4{,}8$ & 0 & 80,5 & 2,0 \\
+Prototipo, Y & $40 \rightarrow -40$   & 0,5   & $> 4{,}8$ & 0 & 38,6 & 1,6 \\
+Prototipo, Y & $-40 \rightarrow 0$    & 76,7  & $> 4{,}8$ & 0 & 31,8 & 2,0 \\
+\midrule
+MIL D4, X & $0 \rightarrow 50$        & 51,3  & 4,00 & 14,1 & 1,5 & 2,1 \\
+MIL D4, Y & $0 \rightarrow 50$        & 48,5  & 4,20 & 16,7 & 3,0 & 1,9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con el PID, ningún escalón se estableció dentro del tramo, y el error final fue de
+\SIrange{9}{80}{\milli\metre}, contra \SIrange{1.5}{3.0}{\milli\metre} en el MIL, sin
+sobreimpulso. La bola avanza hacia la referencia y se detiene antes de llegar: en X quedó cerca
+de \SI{20}{\milli\metre} cuando se pedían \SI{40}{\milli\metre}. Cerca de la referencia,
+la inclinación que pide el proporcional es del orden de la zona muerta del mecanismo
+(Sección~VII), así que casi no llega al plato. El integrador, que debería eliminar ese
+error, solo acumula con la bola quieta, tenía un tope de \SI{3}{\degree} y sube a lo sumo
+$\Ki\,e_{\mathrm{clip}} \approx \SI{0.7}{\degree\per\second}$, de modo que en los \SI{4}{\second}
+de cada tramo no alcanza a despegar la bola. En Y la bola se quedó cerca de
+$-\SI{50}{\milli\metre}$ durante casi todo el ensayo, también con la referencia en cero: ese eje
+tiene la mayor holgura (hasta \SI{2.4}{\degree}, Tabla~\ref{tab:caracterizacion}), y el nivel del
+plato usado ese día estaba corrido, lo que se corrigió después. A esto se suma que la planta real
+responde con una ganancia unas cuatro veces menor que la del diseño y con unos
+\SI{0.3}{\second} de retardo (Sección~II-C), lo que la Sección~VII analiza con los márgenes del
+lazo. En el círculo de \SI{45}{\milli\metre}, la órbita quedó centrada en
+$(6, -4)\,\si{\milli\metre}$, con un error mediano de \SI{30}{\milli\metre}, y la bola se detectó
+en todos los cuadros.
+
+El 2026-11-18, en modo centro, la bola quedó \SI{55}{\second} quieta en
+$(110, 58)\,\si{\milli\metre}$ con el integrador en cero, porque se descargaba lejos de la
+referencia. Se corrigieron el nivel del plato y la regla del integrador, que volvió a la de
+\eqref{eq:ley}, que es la de \texttt{BoP\_Implementation.slx}.
+
+Aunque el LQR no fue la estrategia seleccionada, el 2026-11-25 se probó en el prototipo, cambiando
+solo la ley de control por \eqref{eq:lqr}. Esa ley, compilada en la PC, coincide con la del MIL hasta \SI{9e-5}{\degree}, y una regresión sobre la
+telemetría confirma las ganancias. La Tabla~\ref{tab:exp_lqr} compara el ensayo automático con el
+del PID. El trim y la protección del integrador no eran los mismos en las dos corridas, así que la
+comparación no es en condiciones idénticas.
+
+\begin{table}[!t]
+\caption{Ensayo automático en el prototipo con las dos estrategias. PID:
+\texttt{sesion\_20261113\_105834}; LQR: \texttt{sesion\_20261125\_100025}. Fuente:
+\texttt{informe/scripts/preparar\_datos.py}.}
+\label{tab:exp_lqr}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Métrica} & \textbf{PID} & \textbf{LQR} \\
+\midrule
+Escalones: error al final del tramo (\si{\milli\metre}) & 9 -- 80 & 2 -- 27 \\
+Escalones: sobreimpulso, eje X / Y (\si{\percent}) & 0 / 0 & 0 -- 4 / 0 -- 67 \\
+Perturbación: error mediano (\si{\milli\metre}) & 43 & 17 \\
+Círculos de \SI{50}{\milli\metre}: error mediano (\si{\milli\metre}) & 87 -- 95 & 19 -- 24 \\
+Modo centro: distancia mediana al centro (\si{\milli\metre}) & 57 & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El LQR redujo el error en todas las fases del ensayo: los escalones terminaron más cerca de la
+referencia, y en los círculos el error mediano bajó de unos \SI{90}{} a unos
+\SI{20}{\milli\metre}, con inclinaciones del mismo orden (mediana de \SIrange{1.4}{1.7}{\degree},
+contra \SIrange{1.6}{2.3}{\degree}). A cambio, en el eje Y los escalones tuvieron un sobreimpulso de
+hasta \SI{67}{\percent}. En modo centro la bola vuelve cada vez que se la suelta, pero se queda a una distancia
+mediana de \SIrange{18}{34}{\milli\metre} del centro: en las dos corridas, el integrador de un eje quedó en su
+tope de \SI{3}{\degree}, lo que indica que el nivel de ese eje estaba corrido más de lo que el
+integrador podía compensar; por eso el tope se subió a \SI{5}{\degree}.
+
+Con estos resultados, los requisitos R1 y R3 no se cumplen en la planta real con ninguna de las
+dos estrategias. R4 tampoco se
+cumplió siempre: en el log del 2026-11-18 la bola llegó al borde en $x \approx \SI{127}{\milli\metre}$,
+y en las pruebas con la bola de PLA llegó a él decenas de veces. Fueron los bordes del plato los
+que evitaron que cayera.

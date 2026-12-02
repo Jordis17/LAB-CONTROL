@@ -1,0 +1,57 @@
+% Informe final EL-5409 (Ball on Plate). IEEEtran, compilar con: latexmk -pdf informe.tex
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+
+\input{preambulo}
+
+\begin{document}
+
+\title{Diseño basado en modelos de controladores PID y LQR\\
+para una planta \emph{Ball on Plate} de dos grados de libertad}
+
+\author{%
+\IEEEauthorblockN{Abner López Méndez, 2022273075 \qquad Jordi Segura Chinchilla, 2022240646\\
+Anthony Villalta Ramírez, 2022133951 \qquad Yonaikel Tencio Valverde, 2021057737}%
+\IEEEauthorblockA{Escuela de Ingeniería Electrónica, Tecnológico de Costa Rica\\
+EL-5409 --- Laboratorio de Control Automático, II Semestre 2026\\
+Profesor: Ing. Juan Luis Guerrero Fernández, PhD}}
+
+\maketitle
+
+\begin{abstract}
+Se documenta el desarrollo de un controlador de posición para una planta \emph{Ball on Plate} de
+dos grados de libertad, en la que dos servos inclinan el plato y una cámara cenital mide la
+posición de la bola. Siguiendo un flujo de diseño basado en modelos, se obtuvo un modelo no
+lineal por el método de Lagrange cuya linealización es, por eje, un doble integrador que no es
+estable en lazo abierto. Se diseñaron dos estrategias: un PID con integración condicional,
+sintonizado por asignación de polos, y un LQR con acción integral que compensa el retardo con
+las entradas pasadas. En simulación \emph{Model-in-the-Loop} en Simulink las dos cumplieron los requisitos; el
+PID, con un tiempo de establecimiento de \SI{1.30}{\second} y un sobreimpulso de
+\SI{4.4}{\percent}, se seleccionó porque usa menos de la mitad de la inclinación y es más simple de construir. El código generado con Embedded Coder reprodujo exactamente el modelo en
+\emph{Software-in-the-Loop} y en \emph{Processor-in-the-Loop} sobre una ESP32, con igualdad en las
+\num{271} muestras comparadas. La identificación en lazo cerrado sobre el prototipo dio una
+ganancia efectiva de rodadura de \numrange{0.12}{0.28}, frente a \num{0.714} del modelo, un
+retardo de unos \SI{0.3}{\second} y una zona muerta cercana a \SI{1}{\degree}, atribuidos a la
+holgura del mecanismo. En la planta real, con el PID, la bola siguió un círculo de \SI{45}{\milli\metre} con un error
+mediano de \SI{30}{\milli\metre}, pero los escalones no se establecieron. El LQR, probado después
+en el prototipo, redujo el error de los círculos a unos \SI{20}{\milli\metre}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ball on plate, diseño basado en modelos, doble integrador, LQR, identificación en lazo cerrado,
+integración condicional, SIL, PIL, ESP32, Embedded Coder.
+\end{IEEEkeywords}
+
+\input{sec/01_introduccion}
+\input{sec/02_modelado}
+\input{sec/03_control_mil}
+\input{sec/04_codigo_sil}
+\input{sec/05_pil}
+\input{sec/06_experimental}
+\input{sec/07_discusion}
+\input{sec/08_conclusiones}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

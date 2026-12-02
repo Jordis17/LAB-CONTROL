@@ -1,0 +1,157 @@
+
+===========================================================
+ Corrida de verificacion  01-Dec-2026 21:22:50
+ Proyecto   : C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate
+ Referencia : C:\Claude\LAB CONTROL\LAB-CONTROL
+ Grupos     : basico, simulink, codigo
+===========================================================
+
+
+-----------------------------------------------------------
+[1/12] A1_modelo_no_lineal_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> A1_modelo_no_lineal_BoP: corrio sin error  (1.8 s)
+
+
+-----------------------------------------------------------
+[2/12] A2_linealizar_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> A2_linealizar_BoP: corrio sin error  (37.2 s)
+
+
+-----------------------------------------------------------
+[3/12] B3_identificar_lazo_cerrado_BoP   (grupo basico)
+-----------------------------------------------------------
+[Warning: Name is nonexistent or not a directory: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaB\funciones] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\path.m', 89)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\path.m',89,0)">line 89</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\addpath.m', 70)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\addpath.m',70,0)">line 70</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('B3_identificar_lazo_cerrado_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaB\B3_identificar_lazo_cerrado_BoP.m', 52)" style="font-weight:bold">B3_identificar_lazo_cerrado_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaB\B3_identificar_lazo_cerrado_BoP.m',52,0)">line 52</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+
+>> B3_identificar_lazo_cerrado_BoP: corrio sin error  (42.3 s)
+
+
+-----------------------------------------------------------
+[4/12] C1_disenar_controlador_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> C1_disenar_controlador_BoP: corrio sin error  (48.0 s)
+
+
+-----------------------------------------------------------
+[5/12] C2_disenar_LQR_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> C2_disenar_LQR_BoP: corrio sin error  (3.1 s)
+
+
+-----------------------------------------------------------
+[6/12] D1_MIL_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> D1_MIL_BoP: corrio sin error  (133.1 s)
+
+
+-----------------------------------------------------------
+[7/12] D2_MIL_LQR_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> D2_MIL_LQR_BoP: corrio sin error  (165.9 s)
+
+
+-----------------------------------------------------------
+[8/12] D4_validar_MIL_BoP   (grupo simulink)
+-----------------------------------------------------------
+
+>> D4_validar_MIL_BoP: corrio sin error  (122.1 s)
+
+
+-----------------------------------------------------------
+[9/12] E1_verificar_equivalencia_BoP   (grupo simulink)
+-----------------------------------------------------------
+
+>> E1_verificar_equivalencia_BoP: Unable to load model '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' with full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx' because it has the same name as another model that is already loaded and has a different full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx'. Either close the currently open model or rename one of the models and try again.  (30.8 s)
+
+
+-----------------------------------------------------------
+[10/12] E4_Code_preparation_BoP   (grupo simulink)
+-----------------------------------------------------------
+
+>> E4_Code_preparation_BoP: Unable to load model '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' with full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx' because it has the same name as another model that is already loaded and has a different full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx'. Either close the currently open model or rename one of the models and try again.  (0.3 s)
+
+
+-----------------------------------------------------------
+[11/12] E2_generar_codigo_BoP   (grupo codigo)
+-----------------------------------------------------------
+
+>> E2_generar_codigo_BoP: Unable to load model '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' with full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx' because it has the same name as another model that is already loaded and has a different full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx'. Either close the currently open model or rename one of the models and try again.  (0.3 s)
+
+
+-----------------------------------------------------------
+[12/12] F1_comparar_Normal_SIL_BoP   (grupo codigo)
+-----------------------------------------------------------
+
+>> F1_comparar_Normal_SIL_BoP: Unable to load model '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' with full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx' because it has the same name as another model that is already loaded and has a different full path 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx'. Either close the currently open model or rename one of the models and try again.  (0.7 s)
+
+
+===========================================================
+ RESUMEN DE EJECUCION
+===========================================================
+  A1_modelo_no_lineal_BoP      basico        1.8 s   OK
+  A2_linealizar_BoP            basico       37.2 s   OK
+  B3_identificar_lazo_cerrado_BoP basico       42.3 s   OK
+  C1_disenar_controlador_BoP   basico       48.0 s   OK
+  C2_disenar_LQR_BoP           basico        3.1 s   OK
+  D1_MIL_BoP                   basico      133.1 s   OK
+  D2_MIL_LQR_BoP               basico      165.9 s   OK
+  D4_validar_MIL_BoP           simulink    122.1 s   OK
+  E1_verificar_equivalencia_BoP simulink     30.8 s   <<< FALLO
+  E4_Code_preparation_BoP      simulink      0.3 s   <<< FALLO
+  E2_generar_codigo_BoP        codigo        0.3 s   <<< FALLO
+  F1_comparar_Normal_SIL_BoP   codigo        0.7 s   <<< FALLO
+  8 de 12 etapas corrieron sin error
+
+
+===========================================================
+ COMPARACION CONTRA LA REFERENCIA
+===========================================================
+
+-- CSV de metricas (comparacion numerica) --
+  etapaD/resultados/D1_metricas.csv             identico
+  etapaD/resultados/D4_metricas.csv             identico
+  etapaF/resultados/F1_metricas.csv             identico
+  etapaG/resultados/G4_resultados.csv           identico
+  etapaG/resultados/G5_metricas.csv             identico
+
+-- Consolas (texto, ignorando fechas y rutas) --
+  etapaA/resultados/A2_consola.txt              identico
+  etapaB/resultados/B3_consola.txt              *** DIFIERE (primera en linea util 18 de 20/21)
+        ahora : Notas: c es la rodadura EFECTIVA (incluye la ganancia real de la tabla servo->plato).
+        antes : (sin grafica: no hay entorno grafico)
+  etapaC/resultados/C1_consola.txt              identico
+  etapaC/resultados/C2_consola.txt              *** DIFIERE (primera en linea util 6 de 75/75)
+        ahora : 1     0.03333      -2.715      -1.178           0           0           0
+        antes : 1     0.03333      -2.715      -1.178           0           0           0
+  etapaD/resultados/D2_consola.txt              *** DIFIERE (primera en linea util 61 de 61/62)
+        ahora : FIN D2
+        antes : Resultados en ...\LAB-CONTROL\etapaD\resultados
+
+-- Codigo C generado --
+  etapaE/codigo_generado/Controller_BoP.c       identico
+  etapaE/codigo_generado/Controller_BoP.h       identico
+  etapaE/codigo_generado/Controller_BoP_private.h  identico
+  etapaE/codigo_generado/Controller_BoP_types.h  identico
+  etapaE/codigo_generado/ert_main.c             identico
+  etapaE/codigo_generado/rtGetNaN.c             identico
+  etapaE/codigo_generado/rtGetNaN.h             identico
+  etapaE/codigo_generado/rt_defines.h           identico
+  etapaE/codigo_generado/rt_nonfinite.c         identico
+  etapaE/codigo_generado/rt_nonfinite.h         identico
+  etapaE/codigo_generado/rtwtypes.h             *** DIFIERE (primera en linea util 43 de 170/170)
+        ahora : *                       long:  32
+        antes : *                       long:  64
+
+Log guardado en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\corrida_20261201_212250.txt

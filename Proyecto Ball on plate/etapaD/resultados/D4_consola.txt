@@ -1,0 +1,220 @@
+ETAPA D - D4_validar_MIL_BoP   (2026-12-01 21:30:02)
+MATLAB 26.1.0.3312084 (R2026a) Update 4
+Requisitos: ts <= 3.0 s, Mp <= 20 %, ess <= 3.0 mm, |x| <= 127 mm
+Metricas sobre x_hat en los instantes de captura (definiciones de C0, igual que D1 y D2).
+
+=== Parte 1. BoP_MIL_PID, ensayo "requisitos" (x0 = 100 mm, v0 = 0 mm/s, desnivel 0.0 deg, 6.5 s) ===
+[Warning: The file containing block diagram '<a href="matlab:open_system ('BoP_Test_SIL')">BoP_Test_SIL</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\BoP_Test_SIL.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\BoP_Test_SIL.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: The file containing block diagram '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+  simulacion de Simulink: 16.9 s de computo
+  Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
+  sin saturacion       0.80   1.30    4.3     0.14     100.9      102.9   [ -1.85,   3.82]     0.00
+  saturado, sin AW     0.77   1.30    4.4     0.17     100.5      102.5   [ -1.86,   3.78]     0.00
+  saturado, con AW     0.77   1.30    4.4     0.17     100.5      102.5   [ -1.86,   3.78]     0.00
+    Verificacion de requisitos (saturado, con AW):
+      R1 ts  =  1.30 s   <= 3.0 s   -> CUMPLE
+      R2 Mp  =   4.4 %   <= 20 %    -> CUMPLE
+      R3 ess =  0.17 mm  <= 3.0 mm  -> CUMPLE
+      R4 max|x| (plato) = 102.5 mm <= 127 mm -> CUMPLE
+
+=== Parte 1. BoP_MIL_PID, ensayo "empujon" (x0 = 0 mm, v0 = 420 mm/s, desnivel 1.0 deg, 6 s) ===
+[Warning: The file containing block diagram '<a href="matlab:open_system ('BoP_Test_SIL')">BoP_Test_SIL</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\BoP_Test_SIL.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\BoP_Test_SIL.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: The file containing block diagram '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+  simulacion de Simulink: 2.5 s de computo
+  Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
+  sin saturacion        NaN    NaN    NaN     1.48     118.3      127.7   [ -4.67,  12.44]     0.00
+  saturado, sin AW      NaN    NaN    NaN     4.49     125.6      133.4   [ -4.45,  10.00]     0.30
+  saturado, con AW      NaN    NaN    NaN     4.49     125.6      133.4   [ -4.45,  10.00]     0.30
+
+=== Parte 2. BoP_MIL_LQR, ensayo "requisitos" (x0 = 100 mm, v0 = 0 mm/s, desnivel 0.0 deg, 6.5 s) ===
+[Warning: The file containing block diagram '<a href="matlab:open_system ('BoP_Test_SIL')">BoP_Test_SIL</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\BoP_Test_SIL.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\BoP_Test_SIL.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: The file containing block diagram '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+  simulacion de Simulink: 3.9 s de computo
+  Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
+  sin saturacion       0.60   1.00    4.3     0.38     100.9      106.2   [ -2.97,   8.86]     0.00
+  saturado, sin AW     0.60   1.00    4.6     0.38     100.5      105.5   [ -2.98,   8.79]     0.00
+  saturado, con AW     0.60   1.00    4.6     0.38     100.5      105.5   [ -2.98,   8.79]     0.00
+    Verificacion de requisitos (saturado, con AW):
+      R1 ts  =  1.00 s   <= 3.0 s   -> CUMPLE
+      R2 Mp  =   4.6 %   <= 20 %    -> CUMPLE
+      R3 ess =  0.38 mm  <= 3.0 mm  -> CUMPLE
+      R4 max|x| (plato) = 105.5 mm <= 127 mm -> CUMPLE
+
+=== Parte 2. BoP_MIL_LQR, ensayo "empujon" (x0 = 0 mm, v0 = 420 mm/s, desnivel 1.0 deg, 6 s) ===
+[Warning: The file containing block diagram '<a href="matlab:open_system ('BoP_Test_SIL')">BoP_Test_SIL</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\BoP_Test_SIL.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\BoP_Test_SIL.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: The file containing block diagram '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+  simulacion de Simulink: 2.4 s de computo
+  Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
+  sin saturacion        NaN    NaN    NaN    11.74     109.9      121.1   [ -5.57,  18.27]     0.00
+  saturado, sin AW      NaN    NaN    NaN    13.32     125.5      133.3   [ -5.55,  10.00]     0.40
+  saturado, con AW      NaN    NaN    NaN    12.23     125.5      133.3   [ -5.53,  10.00]     0.40
+
+=== Parte 3. BoP_MIL_PID_LQR, ensayo "requisitos" (x0 = 100 mm, v0 = 0 mm/s, desnivel 0.0 deg, 6.5 s) ===
+[Warning: The file containing block diagram '<a href="matlab:open_system ('BoP_Test_SIL')">BoP_Test_SIL</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\BoP_Test_SIL.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\BoP_Test_SIL.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: The file containing block diagram '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+  simulacion de Simulink: 2.3 s de computo
+  Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
+  PID con AW           0.77   1.30    4.4     0.17     100.5      102.5   [ -1.86,   3.78]     0.00
+    Verificacion de requisitos (PID con AW):
+      R1 ts  =  1.30 s   <= 3.0 s   -> CUMPLE
+      R2 Mp  =   4.4 %   <= 20 %    -> CUMPLE
+      R3 ess =  0.17 mm  <= 3.0 mm  -> CUMPLE
+      R4 max|x| (plato) = 102.5 mm <= 127 mm -> CUMPLE
+  LQR con AW           0.60   1.00    4.6     0.38     100.5      105.5   [ -2.98,   8.79]     0.00
+    Verificacion de requisitos (LQR con AW):
+      R1 ts  =  1.00 s   <= 3.0 s   -> CUMPLE
+      R2 Mp  =   4.6 %   <= 20 %    -> CUMPLE
+      R3 ess =  0.38 mm  <= 3.0 mm  -> CUMPLE
+      R4 max|x| (plato) = 105.5 mm <= 127 mm -> CUMPLE
+
+=== Parte 3. BoP_MIL_PID_LQR, ensayo "desnivel" (x0 = 0 mm, v0 = 0 mm/s, desnivel 1.0 deg, 10 s) ===
+[Warning: The file containing block diagram '<a href="matlab:open_system ('BoP_Test_SIL')">BoP_Test_SIL</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\BoP_Test_SIL.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\BoP_Test_SIL.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: The file containing block diagram '<a href="matlab:open_system ('Controller_BoP')">Controller_BoP</a>' is shadowed by a file of the same name higher on the MATLAB path. This can cause
+unexpected behavior. For more information see <a href="matlab:helpview([docroot '/toolbox/simulink/helptargets.map'], 'shadowing')">"Avoiding Problems with Shadowed Files"</a> in the Simulink documentation.
+
+The file containing the block diagram is: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\Controller_BoP.slx.
+The file higher on the MATLAB path is: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaE\Controller_BoP.slx] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('D4_validar_MIL_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m', 81)" style="font-weight:bold">D4_validar_MIL_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\D4_validar_MIL_BoP.m',81,0)">line 81</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',69,0)">line 69</a>)] 
+  simulacion de Simulink: 2.4 s de computo
+  Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
+  PID con AW            NaN    NaN    NaN     0.26      29.0       28.8   [ -2.02,   0.10]     0.00
+  LQR con AW            NaN    NaN    NaN     0.17      21.0       20.2   [ -3.06,   1.57]     0.00
+
+=== Parte 4. Modelo de Simulink contra el MIL por script (bop_mil_simular), mismas condiciones ===
+  Modelo           Ensayo     Rama          ts slx/scr    Mp slx/scr   ess slx/scr    max|x| s/s  max|dxh|mm    RMSE dxh  max|dth|deg
+  PID              requisitos PID_ideal    1.30/1.30      4.3/4.3      0.14/0.15    102.9/102.9        0.093       0.026       0.0117
+  PID              requisitos PID_sinAW    1.30/1.30      4.4/4.4      0.17/0.18    102.5/102.7        0.298       0.086       0.0257
+  PID              requisitos PID_conAW    1.30/1.30      4.4/4.4      0.17/0.18    102.5/102.7        0.298       0.086       0.0257
+  PID              empujon    PID_ideal     NaN/NaN       NaN/NaN      1.48/1.48    127.7/127.1        0.700       0.242       0.0269
+  PID              empujon    PID_sinAW     NaN/NaN       NaN/NaN      4.49/4.49    133.4/133.0        0.699       0.217       0.0238
+  PID              empujon    PID_conAW     NaN/NaN       NaN/NaN      4.49/4.49    133.4/133.0        0.699       0.217       0.0238
+  LQR              requisitos LQR_ideal    1.00/1.00      4.3/4.3      0.38/0.40    106.2/106.1        0.124       0.032       0.0267
+  LQR              requisitos LQR_sinAW    1.00/1.00      4.6/4.6      0.38/0.40    105.5/105.6        0.296       0.079       0.0418
+  LQR              requisitos LQR_conAW    1.00/1.00      4.6/4.6      0.38/0.40    105.5/105.6        0.296       0.079       0.0418
+  LQR              empujon    LQR_ideal     NaN/NaN       NaN/NaN     11.74/11.72   121.1/120.5        0.734       0.242       0.0591
+  LQR              empujon    LQR_sinAW     NaN/NaN       NaN/NaN     13.32/13.31   133.3/132.7        0.699       0.257       0.0567
+  LQR              empujon    LQR_conAW     NaN/NaN       NaN/NaN     12.23/12.22   133.3/132.7        0.699       0.260       0.0567
+  PID_LQR          requisitos PID          1.30/1.30      4.4/4.4      0.17/0.18    102.5/102.7        0.298       0.086       0.0257
+  PID_LQR          requisitos LQR          1.00/1.00      4.6/4.6      0.38/0.40    105.5/105.6        0.296       0.079       0.0418
+  PID_LQR          desnivel   PID           NaN/NaN       NaN/NaN      0.26/0.27     28.8/28.8         0.130       0.035       0.0136
+  PID_LQR          desnivel   LQR           NaN/NaN       NaN/NaN      0.17/0.19     20.2/20.2         0.106       0.040       0.0218
+  (slx = modelo de Simulink, scr = MIL por script; dxh y dth: diferencias cuadro a cuadro de x_hat y
+   th_cmd en los mismos instantes de captura)
+
+Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\resultados
+FIN D4
