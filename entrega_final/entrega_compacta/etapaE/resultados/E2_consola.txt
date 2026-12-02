@@ -1,4 +1,4 @@
-ETAPA E - E2_generar_codigo_BoP   (2026-12-01 20:27:12)
+ETAPA E - E2_generar_codigo_BoP   (2026-12-01 20:37:25)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 Configuracion de generacion:
   SystemTargetFile         ert.tlc
@@ -23,7 +23,7 @@ Configuracion de generacion:
 Build Summary
 
 0 of 1 models built (1 models already up to date)
-Build duration: 0h 0m 5.016s
+Build duration: 0h 0m 5.6493s
 Codigo generado en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP_ert_rtw
 [Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\data' from the MATLAB path for
 this MATLAB session.

@@ -1,4 +1,4 @@
-ETAPA E - E4_Code_preparation_BoP   (2026-12-01 20:27:02)
+ETAPA E - E4_Code_preparation_BoP   (2026-12-01 20:37:09)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Ensayo "requisitos": BoP_Code_preparation contra BoP_MIL_PID/Lazo_PID_conAW ===

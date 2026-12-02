@@ -1,4 +1,4 @@
-ETAPA A - A2_linealizar_BoP   (2026-12-01 20:21:30)
+ETAPA A - A2_linealizar_BoP   (2026-12-01 20:31:32)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Parametros de la planta (A0_parametros_BoP) ===

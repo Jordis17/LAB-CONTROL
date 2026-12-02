@@ -1,10 +1,10 @@
-ETAPA D - D4_validar_MIL_BoP   (2026-12-01 20:25:32)
+ETAPA D - D4_validar_MIL_BoP   (2026-12-01 20:35:23)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 Requisitos: ts <= 3.0 s, Mp <= 20 %, ess <= 3.0 mm, |x| <= 127 mm
 Metricas sobre x_hat en los instantes de captura (definiciones de C0, igual que D1 y D2).
 
 === Parte 1. BoP_MIL_PID, ensayo "requisitos" (x0 = 100 mm, v0 = 0 mm/s, desnivel 0.0 deg, 6.5 s) ===
-  simulacion de Simulink: 11.3 s de computo
+  simulacion de Simulink: 4.2 s de computo
   Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
   sin saturacion       0.80   1.30    4.3     0.14     100.9      102.9   [ -1.85,   3.82]     0.00
   saturado, sin AW     0.77   1.30    4.4     0.17     100.5      102.5   [ -1.86,   3.78]     0.00
@@ -58,7 +58,7 @@ Metricas sobre x_hat en los instantes de captura (definiciones de C0, igual que 
       R4 max|x| (plato) = 105.5 mm <= 127 mm -> CUMPLE
 
 === Parte 3. BoP_MIL_PID_LQR, ensayo "desnivel" (x0 = 0 mm, v0 = 0 mm/s, desnivel 1.0 deg, 10 s) ===
-  simulacion de Simulink: 1.3 s de computo
+  simulacion de Simulink: 2.3 s de computo
   Rama                tr[s]  ts[s]  Mp[%]  ess[mm]   max|xh|  max|x|pl.     th_cmd [deg]  tsat[s]
   PID con AW            NaN    NaN    NaN     0.26      29.0       28.8   [ -2.02,   0.10]     0.00
   LQR con AW            NaN    NaN    NaN     0.17      21.0       20.2   [ -3.06,   1.57]     0.00

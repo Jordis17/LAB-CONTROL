@@ -1,0 +1,20 @@
+ETAPA G - G3_preparar_PIL_ESP32_BoP   (2026-12-01 20:37:48)
+MATLAB 26.1.0.3312084 (R2026a) Update 4
+Codigo copiado de C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado:
+  Controller_BoP.c             6668 bytes  identico: PASS
+  rtGetNaN.c                    997 bytes  identico: PASS
+  rt_nonfinite.c               1546 bytes  identico: PASS
+  Controller_BoP.h             5729 bytes  identico: PASS
+  Controller_BoP_private.h      964 bytes  identico: PASS
+  Controller_BoP_types.h       1009 bytes  identico: PASS
+  rtGetNaN.h                    969 bytes  identico: PASS
+  rt_defines.h                 1836 bytes  identico: PASS
+  rt_nonfinite.h               1214 bytes  identico: PASS
+  rtwtypes.h                   6612 bytes  identico: PASS
+Prototipos:
+  extern void Controller_BoP_initialize(RT_MODEL_Controller_BoP_T *const Controller_BoP_M, real_T *Controller_BoP_U_r_mm, real_T *Controller_BoP_U_x_hat_mm, real_T *Controller_BoP_U_v_hat_mm_s, boolean_T *Controller_BoP_U_habilitado, real_T *Controller_BoP_Y_th_cmd_rad, real_T *Controller_BoP_Y_I_rad, boolean_T *Controller_BoP_Y_saturado);
+  extern void Controller_BoP_step(RT_MODEL_Controller_BoP_T *const Controller_BoP_M, real_T Controller_BoP_U_r_mm, real_T Controller_BoP_U_x_hat_mm, real_T Controller_BoP_U_v_hat_mm_s, boolean_T Controller_BoP_U_habilitado, real_T *Controller_BoP_Y_th_cmd_rad, real_T *Controller_BoP_Y_I_rad, boolean_T *Controller_BoP_Y_saturado);
+
+"C:\ProgramData\MATLAB\SupportPackages\R2026a\3P.instrset\arduinoide.instrset\aCLI\arduino-cli" compile --config-file "C:\ProgramData\MATLAB\SupportPackages\R2026a\3P.instrset\arduinoide.instrset\aCLI\arduino-cli.yaml" --fqbn esp32:esp32:esp32 --build-path "C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaG\build\bop_pil_esp32_bin" "C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaG\pil_esp32\bop_pil_esp32" 2>&1
+El sistema no puede encontrar la ruta especificada.
+

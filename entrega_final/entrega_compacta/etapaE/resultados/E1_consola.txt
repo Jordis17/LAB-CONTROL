@@ -1,4 +1,4 @@
-ETAPA E - E1_verificar_equivalencia_BoP   (2026-12-01 20:26:42)
+ETAPA E - E1_verificar_equivalencia_BoP   (2026-12-01 20:36:36)
 Version: 26.1.0.3312084 (R2026a) Update 4
 Caso D1_requisitos  eje 1: 194 cuadros, saturado en 0, habilitado desde el cuadro 16
 Caso D2_sat_con_AW  eje 1: 179 cuadros, saturado en 9, habilitado desde el cuadro 1
