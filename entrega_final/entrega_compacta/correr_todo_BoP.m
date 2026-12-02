@@ -25,6 +25,10 @@ function correr_todo_BoP(varargin)
 %     simulink  D4 E1 E4                abre modelos .slx
 %     codigo    E2 F1                   Embedded Coder y compilador C
 %     hardware  G3 G4 G5                ESP32 conectada por USB
+%
+%   Nota: cada script de etapa toma el diary para escribir su propio
+%   *_consola.txt, asi que el log del runner se reabre despues de cada etapa.
+%   La salida de cada etapa queda en su consola, no en el log del runner.
 
 opt = struct('grupos', {{'basico','simulink','codigo'}}, 'ref', '', 'comparar', true);
 for k = 1:2:numel(varargin)
@@ -76,9 +80,11 @@ for i = 1:numel(E)
     res(i).nombre = E(i).nombre;
     res(i).grupo  = E(i).grupo;
     res(i).seg    = toc(t0);
+    diary(log); diary on;   % el script de la etapa se quedo con el diary
     fprintf('\n>> %s: %s  (%.1f s)\n', E(i).nombre, res(i).msg, res(i).seg);
 end
 
+diary(log); diary on;
 fprintf('\n\n===========================================================\n');
 fprintf(' RESUMEN DE EJECUCION\n');
 fprintf('===========================================================\n');
