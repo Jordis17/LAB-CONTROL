@@ -1,4 +1,4 @@
-ETAPA C - C1_disenar_controlador_BoP   (2026-12-01 20:32:18)
+ETAPA C - C1_disenar_controlador_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Parametros de la planta (A0_parametros_BoP) ===

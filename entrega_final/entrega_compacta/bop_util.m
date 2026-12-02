@@ -198,16 +198,6 @@ classdef bop_util
         E.max_resto = max(abs(E.resto));    E.th_eq_resto_deg = aeq(E.resto);
         end
 
-        function g_pil_reiniciar(sp)
-        % Reinicia las dos instancias del controlador en la ESP32 (Controller_BoP_ESP32_initialize).
-        flush(sp);
-        write(sp, uint8([165 'R' 'R']), 'uint8');
-        r = read(sp, 7, 'uint8');
-        if numel(r) ~= 7 || r(1) ~= 90 || r(2) ~= 'R'
-            error('G:PIL', 'Respuesta inesperada al reinicio: %s', mat2str(r));
-        end
-        end
-
         function guardar_caso(dirRes, nombre, R)
         %GUARDAR_CASO Serie por cuadro de un caso MIL (dos ejes) en D_caso_<nombre>.csv.
         % x_plato se interpola del registro continuo a los instantes de captura.

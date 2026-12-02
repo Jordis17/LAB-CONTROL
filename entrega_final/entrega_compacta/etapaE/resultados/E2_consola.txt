@@ -1,4 +1,4 @@
-ETAPA E - E2_generar_codigo_BoP   (2026-12-01 20:37:25)
+ETAPA E - E2_generar_codigo_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 Configuracion de generacion:
   SystemTargetFile         ert.tlc

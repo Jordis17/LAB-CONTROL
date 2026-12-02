@@ -34,7 +34,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA C - C1_disenar_controlador_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA C - C1_disenar_controlador_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 P  = A0_parametros_BoP(true);
@@ -208,7 +208,7 @@ fprintf('  del PD y corrige el desnivel.\n');
 %% Guardado
 C.margenes = rmfield(S, {'w','L','P','C','mag_dB','fase_deg'});
 C.P_diseno = P;
-C.fecha = datestr(now,'yyyy-mm-dd HH:MM:SS');
+C.origen = 'C1_disenar_controlador_BoP';
 Ctrl = C; %#ok<NASGU>
 save(fullfile(dirRes,'C1_controlador.mat'), 'Ctrl', 'Rq');
 fprintf('\nControlador guardado en %s (variable Ctrl)\n', fullfile(dirRes,'C1_controlador.mat'));

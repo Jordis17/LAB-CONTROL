@@ -35,7 +35,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA A - A2_linealizar_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA A - A2_linealizar_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 P = A0_parametros_BoP(true);
@@ -284,7 +284,7 @@ A2.barrido = B;  A2.umbral_rel_pct = umbral_rel;
 A2.A_valido_deg = A_valido;   % filas: rapida, lenta; columnas: x, Xm
 A2.centrifugo_th_eq_deg = Tcf;  A2.centrifugo_x_mm = x_tab;  A2.centrifugo_thd_rad_s = thd_tab;
 A2.x_pico_frac = x_pico_frac;  A2.frac_lenta = frac_lenta;
-A2.fecha = datestr(now,'yyyy-mm-dd HH:MM:SS');
+A2.origen = 'A2_linealizar_BoP';
 save(fullfile(dirRes,'A2_modelo_lineal.mat'), 'A2');
 fprintf('\nResultados guardados en %s\n', dirRes);
 fprintf('FIN A2\n');

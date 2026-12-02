@@ -1,4 +1,4 @@
-ETAPA D - D4_validar_MIL_BoP   (2026-12-01 20:35:23)
+ETAPA D - D4_validar_MIL_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 Requisitos: ts <= 3.0 s, Mp <= 20 %, ess <= 3.0 mm, |x| <= 127 mm
 Metricas sobre x_hat en los instantes de captura (definiciones de C0, igual que D1 y D2).

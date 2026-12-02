@@ -27,7 +27,7 @@ if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'G3_consola.txt');
 if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);  limpiezaDiary = onCleanup(@() diary('off'));
-fprintf('ETAPA G - G3_preparar_PIL_ESP32_BoP   (%s)\nMATLAB %s\n', datestr(now,'yyyy-mm-dd HH:MM:SS'), version);
+fprintf('ETAPA G - G3_preparar_PIL_ESP32_BoP\nMATLAB %s\n', version);
 
 %% 1. Copia del codigo verificado en SIL al sketch
 dirCod = fullfile(raiz,'etapaE','codigo_generado');
@@ -64,13 +64,13 @@ fprintf('\n%s\n', cmdC);
 [st, out] = system(cmdC);  fprintf('%s\n', out);
 if st ~= 0 && contains(out, "No module named 'serial'")
     error('G3:pyserial', ['Compilo, pero esptool.py (Python) necesita pyserial para armar la imagen. ' ...
-        'En una terminal: sudo apt install python3-serial   y repitan G3.']);
+        'Instalar pyserial (paquete python3-serial) y repetir G3.']);
 end
-if st ~= 0, error('G3:Compilar', 'arduino-cli compile fallo (codigo %d). Manden la consola completa.', st); end
+if st ~= 0, error('G3:Compilar', 'arduino-cli compile fallo (codigo %d). El detalle queda en la consola.', st); end
 cmdU = sprintf('"%s" upload --config-file "%s" --fqbn %s -p %s --input-dir "%s" "%s" 2>&1', cli, cfg, fqbn, puerto, dirBin, dirSk);
 fprintf('\n%s\n', cmdU);
 [st, out] = system(cmdU);  fprintf('%s\n', out);
-if st ~= 0, error('G3:Grabar', 'arduino-cli upload fallo (codigo %d). Si dice "Connecting...", mantengan BOOT apretado y repitan.', st); end
+if st ~= 0, error('G3:Grabar', 'arduino-cli upload fallo (codigo %d). Si queda en "Connecting...", mantener BOOT presionado y repetir.', st); end
 
 %% 3. Prueba de comunicacion
 s = g_pil_abrir(puerto);

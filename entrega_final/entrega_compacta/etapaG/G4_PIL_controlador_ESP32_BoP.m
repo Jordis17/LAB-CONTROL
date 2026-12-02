@@ -22,7 +22,7 @@ if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'G4_consola.txt');
 if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);  limpiezaDiary = onCleanup(@() diary('off'));
-fprintf('ETAPA G - G4_PIL_controlador_ESP32_BoP   (%s)\nMATLAB %s\n', datestr(now,'yyyy-mm-dd HH:MM:SS'), version);
+fprintf('ETAPA G - G4_PIL_controlador_ESP32_BoP\nMATLAB %s\n', version);
 tol = 1e-12;
 
 % Mismos ensayos que E1
@@ -43,7 +43,7 @@ for k = 1:size(casos,1)
     R = bop_mil_simular(casos{k,2});
     n = numel(R.k_tcap);  t = (0:n-1)'*Ts;
     hab = R.k_tcap >= casos{k,2}.t_espera - 1e-9;
-    bop_util.g_pil_reiniciar(sp);
+    g_pil_reiniciar(sp);
     th = zeros(n,1);  I = zeros(n,1);  sat = false(n,1);  cic = zeros(n,1);
     for i = 1:n
         [th(i), I(i), sat(i), cic(i)] = g_pil_paso(sp, 0, R.k_r(i,1), R.k_xh(i,1), R.k_vh(i,1), hab(i));

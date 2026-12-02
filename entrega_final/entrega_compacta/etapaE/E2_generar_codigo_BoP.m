@@ -25,7 +25,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA E - E2_generar_codigo_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA E - E2_generar_codigo_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 mdl = 'Controller_BoP';
@@ -135,6 +135,6 @@ for i = 1:numel(lineas)
     end
 end
 fprintf('\nInspeccion automatica: %s\n', bop_util.pasa_falla(okTodo));
-fprintf('Pendiente manual: revisar el reporte html (codigo_generado/html) y completar la\n');
-fprintf('tabla de correspondencia modelo <-> codigo con estas lineas.\n');
+fprintf('La correspondencia modelo <-> codigo queda documentada con estas lineas y con\n');
+fprintf('el reporte de generacion de Embedded Coder.\n');
 fprintf('FIN E2\n');

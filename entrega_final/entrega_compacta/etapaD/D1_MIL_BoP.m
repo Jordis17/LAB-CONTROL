@@ -39,7 +39,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA D - D1_MIL_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA D - D1_MIL_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 archivoC = fullfile(raiz,'etapaC','resultados','C1_controlador.mat');
@@ -48,8 +48,8 @@ if ~isfile(archivoC)
 end
 S = load(archivoC);  C = S.Ctrl;  Rq = S.Rq;
 P = A0_parametros_BoP(true);
-fprintf('Controlador (C1, %s): Kp = %.5f deg/mm, Kd = %.5f deg/(mm/s), Ki = %.5f deg/(mm s),\n', ...
-    C.fecha, rad2deg(C.Kp), rad2deg(C.Kd), rad2deg(C.Ki));
+fprintf('Controlador (C1): Kp = %.5f deg/mm, Kd = %.5f deg/(mm/s), Ki = %.5f deg/(mm s),\n', ...
+    rad2deg(C.Kp), rad2deg(C.Kd), rad2deg(C.Ki));
 fprintf('  th_lim = %.1f deg, e_clip = %g mm, v_int = %g mm/s, Nq = %d, Kalman sigma_a = %g, sigma_m = %g\n', ...
     rad2deg(C.th_lim), C.e_clip, C.v_int, C.Nq, C.kalman_sigma_a, C.kalman_sigma_m);
 

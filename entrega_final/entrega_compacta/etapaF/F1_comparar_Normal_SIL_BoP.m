@@ -23,7 +23,7 @@ archivoConsola = fullfile(dirRes,'F1_consola.txt');
 if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
-fprintf('ETAPA F - F1_comparar_Normal_SIL_BoP   (%s)\nMATLAB %s\n', datestr(now,'yyyy-mm-dd HH:MM:SS'), version);
+fprintf('ETAPA F - F1_comparar_Normal_SIL_BoP\nMATLAB %s\n', version);
 
 banco = 'BoP_Test_SIL';
 tol = 1e-12;

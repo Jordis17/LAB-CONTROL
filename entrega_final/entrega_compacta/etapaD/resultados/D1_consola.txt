@@ -1,4 +1,4 @@
-ETAPA D - D1_MIL_BoP   (2026-12-01 20:32:44)
+ETAPA D - D1_MIL_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Parametros de la planta (A0_parametros_BoP) ===
@@ -22,7 +22,7 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   H_cam        =    450.0 mm      MEDIDO
   x_max        =    127.0 mm
 
-Controlador (C1, 2026-12-01 20:32:43): Kp = 0.03412 deg/mm, Kd = 0.02588 deg/(mm/s), Ki = 0.02275 deg/(mm s),
+Controlador (C1): Kp = 0.03412 deg/mm, Kd = 0.02588 deg/(mm/s), Ki = 0.02275 deg/(mm s),
   th_lim = 10.0 deg, e_clip = 30 mm, v_int = 25 mm/s, Nq = 4, Kalman sigma_a = 500, sigma_m = 1
 Actuador: medido (relacion servo-plato; ver etapaD/funciones/bop_actuador.m)
 Simulacion: dt = Ts/33, retardo total 0.075 s (medicion 0.065 s + PWM), servo omega_n = 50 rad/s,

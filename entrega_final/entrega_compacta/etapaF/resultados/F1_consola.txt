@@ -1,4 +1,4 @@
-ETAPA F - F1_comparar_Normal_SIL_BoP   (2026-12-01 20:37:34)
+ETAPA F - F1_comparar_Normal_SIL_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
   Ctrl_X_Normal  modo: Normal
   Ctrl_Y_Normal  modo: Normal

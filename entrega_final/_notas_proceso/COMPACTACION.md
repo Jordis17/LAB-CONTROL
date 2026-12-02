@@ -36,10 +36,10 @@ escribir_csv(archivo, enc, datos)        % antes
 bop_util.escribir_csv(archivo, enc, datos)   % ahora
 ```
 
-Las 27: `b3_alinear_telemetria`, `b_corregir_inclinacion`, `bop_cinematica_directa`,
+Las 26: `b3_alinear_telemetria`, `b_corregir_inclinacion`, `bop_cinematica_directa`,
 `bop_controlador_estado0`, `bop_discretizar`, `bop_lazo_lineal`, `bop_metricas_error`,
 `bop_metricas_respuesta`, `bop_mil_config`, `bop_modelo_lqr`, `bop_param_con`,
-`bop_terminos_error`, `escribir_csv`, `g_pil_reiniciar`, `guardar_caso`, `imprimir_corto`,
+`bop_terminos_error`, `escribir_csv`, `guardar_caso`, `imprimir_corto`,
 `imprimir_metricas_D`, `imprimir_requisitos`, `limpiar`, `pasa_falla`,
 `pendiente_servo_plato`, `recortar`, `rmse_v`, `setP`, `setc`, `sino`,
 `tiempo_recuperacion`.
@@ -62,24 +62,50 @@ local llamada `leer` con firmas distintas, así que juntarlas obligaría a renom
 `bop_cinematica_inversa`, `bop_fk_plano`, `bop_modelo_lineal`, `bop_simular_triplete`,
 `g_pil_abrir`, `g_pil_paso`, `mil_extraer_R`.
 
+**`g_pil_reiniciar`.** Se devolvió a `etapaG/funciones/` después de la verificación: es la
+única auxiliar que ninguna etapa reproducible ejercita, porque solo corre con la ESP32
+conectada (ver abajo). Dejarla fuera del `classdef` evita que una función no probada viaje
+dentro de un archivo que sí lo está.
+
 **Los diecisiete scripts de actividad** (`A0` a `G5`), que son la estructura del trabajo.
 
 **`A0_parametros_BoP.m`** queda como archivo propio: lo usan 13 archivos y también el
 código que corre desde Simulink.
 
-## Pendiente de verificar
+## Verificación
 
-Este refactor **no se probó en MATLAB**. Antes de usar esta versión hay que correr las
-ocho etapas y comprobar que los resultados coinciden con los de `entrega_final`:
+Se corrió `correr_todo_BoP` en esta carpeta, con `entrega_final` como referencia, y se
+compararon los resultados contra los originales. Log: `corrida_20261201_203131.txt`.
 
-1. `A1`, `A2` → comparar con `etapaA/resultados/A2_consola.txt`
-2. `B3` → comparar con `etapaB/resultados/B3_consola.txt`
-3. `C1`, `C2` → comparar con `etapaC/resultados/C1_consola.txt` y `C2_consola.txt`
-4. `D1`, `D2`, `D4` → comparar `D1_metricas.csv` y `D4_metricas.csv`
-5. `E1`, `E2`, `E4` → regenerar código y comparar con `etapaE/codigo_generado/`
-6. `F1` → `F1_metricas.csv`
-7. `G3`, `G4`, `G5` → `G4_resultados.csv`, `G5_metricas.csv`
-8. Abrir los ocho `.slx` y comprobar que actualizan sin errores
+**Etapas A a F — doce de doce corrieron sin error, resultados equivalentes.**
 
-Si algo falla, la causa más probable es una llamada que quedó sin el prefijo
-`bop_util.` o una función que Simulink buscaba por nombre.
+| Comparación | Resultado |
+| --- | --- |
+| `D1_metricas.csv`, `D4_metricas.csv`, `F1_metricas.csv` | idénticos |
+| `A2_consola.txt`, `C1_consola.txt` | idénticos |
+| `B3_validacion` | igual dentro de 2e-12 |
+| Los diez archivos de `etapaE/codigo_generado/` | `Controller_BoP.c` y los demás, idénticos |
+| `E2`, `E4`, `F1` (criterios propios) | PASS |
+
+Las tres diferencias de texto que quedan no son del refactor: `C2_consola.txt` lleva un
+espacio al final de cada fila de matriz (formato de `disp` en R2026a), y `B3_consola.txt` y
+`D2_consola.txt` difieren en la línea del entorno gráfico y en la ruta de resultados. En
+`rtwtypes.h` cambia un bloque de comentarios que documenta el tamaño de `long` del
+anfitrión (32 bits en Windows, 64 en Linux); el código del controlador no cambia.
+
+**Etapa G — no se ejecutó.** `G3` falla porque `arduino-cli` no está en la ruta que MATLAB
+reporta en esta máquina, y `G4`/`G5` fallan al abrir `/dev/ttyUSB0`. Las dos cosas vienen
+del proyecto original, no del refactor: los tres scripts usan ese puerto de Linux escrito
+en el código, `G3` busca `arduino-cli` sin extensión y sus comentarios indican instalar
+`python3-serial` con `apt`. La etapa G se desarrolló y se corrió en Linux.
+
+Comparar los `.csv` de la etapa G, por lo tanto, no significa nada todavía:
+`G4_resultados.csv` y `G5_metricas.csv` son las copias que se trajeron de `entrega_final`
+al crear esta carpeta, así que la verificación los comparó contra su propio origen.
+
+Lo que sí está comprobado de la etapa G es el diff: los tres scripts difieren de los
+originales únicamente en diez líneas, todas del tipo `f(` a `bop_util.f(`, y las cuatro
+auxiliares que intervienen (`pasa_falla`, `rmse_v`, `escribir_csv`, `bop_mil_config`) se
+ejercitan de sobra en las etapas A a F. Para cerrarla por ejecución hay que correr
+`correr_todo_BoP('grupos', {'hardware'})` en la máquina Linux donde se obtuvieron los
+resultados originales.

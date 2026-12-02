@@ -30,7 +30,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA A - A1_modelo_no_lineal_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA A - A1_modelo_no_lineal_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 P = A0_parametros_BoP(true);
@@ -149,7 +149,7 @@ A1.th_en_phi_mas45_deg = th_deg(end);
 A1.err_parabola_max_mm = max(abs(err));
 A1.err_acople_max_deg = err_acople_max;
 A1.err_camara_lineal_max_mm = max(abs(filas(:,5)));
-A1.fecha = datestr(now,'yyyy-mm-dd HH:MM:SS');
+A1.origen = 'A1_modelo_no_lineal_BoP';
 save(fullfile(dirRes,'A1_resultados.mat'), 'A1');
 fprintf('\nResultados guardados en %s\n', dirRes);
 fprintf('FIN A1\n');

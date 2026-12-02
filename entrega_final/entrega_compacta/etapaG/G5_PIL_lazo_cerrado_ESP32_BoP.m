@@ -28,7 +28,7 @@ if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'G5_consola.txt');
 if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);  limpiezaDiary = onCleanup(@() diary('off'));
-fprintf('ETAPA G - G5_PIL_lazo_cerrado_ESP32_BoP   (%s)\nMATLAB %s\n', datestr(now,'yyyy-mm-dd HH:MM:SS'), version);
+fprintf('ETAPA G - G5_PIL_lazo_cerrado_ESP32_BoP\nMATLAB %s\n', version);
 tol = 1e-12;
 
 init_Controller_BoP();
@@ -41,7 +41,7 @@ t = (0:n-1)'*Ts;
 k_ref = round(4.5/Ts);  k_hab = round(0.5/Ts);
 
 sp = g_pil_abrir(puerto);
-bop_util.g_pil_reiniciar(sp);
+g_pil_reiniciar(sp);
 
 nombres = {'thx','thy','Ix','Iy','satx','saty','xhx','xhy','x','y'};
 D.Normal = zeros(n,10);  D.PIL = zeros(n,10);

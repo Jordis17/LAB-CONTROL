@@ -55,7 +55,7 @@ if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'B3_consola.txt');
 if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);  limpiezaDiary = onCleanup(@() diary('off'));
-fprintf('ETAPA B - B3_identificar_lazo_cerrado_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA B - B3_identificar_lazo_cerrado_BoP\n');
 P = A0_parametros_BoP();
 
 %% 1. Logs y ventanas
