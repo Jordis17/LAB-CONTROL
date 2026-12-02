@@ -1,4 +1,4 @@
-ETAPA A - A1_modelo_no_lineal_BoP   (2026-12-01 21:22:51)
+ETAPA A - A1_modelo_no_lineal_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Parametros de la planta (A0_parametros_BoP) ===
@@ -51,5 +51,5 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   x = +127.0 mm: Xm - x en [-12.85, 3.12] mm para th en [-14, 14] deg
   Error de la aproximacion lineal Xm = x - h*th: maximo 13.849 mm
 
-Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaA\resultados
+Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaA\resultados
 FIN A1

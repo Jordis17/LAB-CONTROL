@@ -36,7 +36,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA D - D4_validar_MIL_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA D - D4_validar_MIL_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 S1 = load(fullfile(raiz,'etapaC','resultados','C1_controlador.mat'));  Cpid = S1.Ctrl;  Rq = S1.Rq;

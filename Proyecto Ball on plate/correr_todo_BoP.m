@@ -1,5 +1,5 @@
 function correr_todo_BoP(varargin)
-%CORRER_TODO_BOP  Corre las etapas del proyecto y compara contra la entrega original.
+%CORRER_TODO_BOP  Corre todas las etapas del proyecto en orden y resume el resultado.
 %
 %   Pensado para dejarlo corriendo solo. Cada etapa va dentro de un try/catch,
 %   así que un fallo no detiene las demás. Al final imprime un resumen y guarda
@@ -14,11 +14,9 @@ function correr_todo_BoP(varargin)
 %   correr_todo_BoP('grupos', {'basico','simulink','codigo','hardware'})
 %       Todo, incluido PIL con la ESP32 conectada.
 %
-%   correr_todo_BoP('ref', 'D:\ruta\entrega_final')
-%       Carpeta con los resultados de referencia. Si no se indica, la busca.
-%
-%   correr_todo_BoP('comparar', false)
-%       Corre las etapas sin comparar contra la referencia.
+%   correr_todo_BoP('ref', 'D:\ruta\copia', 'comparar', true)
+%       Ademas compara los resultados contra los de otra copia del proyecto.
+%       Sirve para comprobar que un cambio en el codigo no altero ningun numero.
 %
 %   Grupos:
 %     basico    A1 A2 B3 C1 C2 D1 D2    solo MATLAB
@@ -30,7 +28,7 @@ function correr_todo_BoP(varargin)
 %   *_consola.txt, asi que el log del runner se reabre despues de cada etapa.
 %   La salida de cada etapa queda en su consola, no en el log del runner.
 
-opt = struct('grupos', {{'basico','simulink','codigo'}}, 'ref', '', 'comparar', true);
+opt = struct('grupos', {{'basico','simulink','codigo'}}, 'ref', '', 'comparar', false);
 for k = 1:2:numel(varargin)
     opt.(varargin{k}) = varargin{k+1};
 end
@@ -39,20 +37,26 @@ raiz = fileparts(mfilename('fullpath'));
 cd(raiz);
 addpath(genpath(raiz));
 
-ref = resolver_referencia(opt.ref, raiz);
+% Si quedo cargado un modelo con el mismo nombre desde otra carpeta, Simulink se
+% niega a abrir el de aqui. Se cierran todos antes de empezar.
+bdclose('all');
 
-sello = char(datetime('now','Format','yyyyMMdd_HHmmss'));
-log = fullfile(raiz, ['corrida_' sello '.txt']);
-diary(log); diary on;
-fprintf('\n===========================================================\n');
-fprintf(' Corrida de verificacion  %s\n', char(datetime('now')));
-fprintf(' Proyecto   : %s\n', raiz);
-if isempty(ref)
-    fprintf(' Referencia : (ninguna, no se compara)\n');
+if opt.comparar
+    ref = resolver_referencia(opt.ref, raiz);
 else
+    ref = '';
+end
+
+archivoLog = fullfile(raiz, 'corrida.txt');
+diary(archivoLog); diary on;
+fprintf('\n===========================================================\n');
+fprintf(' CORRIDA COMPLETA DEL PROYECTO\n');
+fprintf(' Proyecto : %s\n', raiz);
+fprintf(' MATLAB   : %s\n', version);
+if ~isempty(ref)
     fprintf(' Referencia : %s\n', ref);
 end
-fprintf(' Grupos     : %s\n', strjoin(opt.grupos, ', '));
+fprintf(' Grupos   : %s\n', strjoin(opt.grupos, ', '));
 fprintf('===========================================================\n');
 
 E = etapas();
@@ -80,11 +84,11 @@ for i = 1:numel(E)
     res(i).nombre = E(i).nombre;
     res(i).grupo  = E(i).grupo;
     res(i).seg    = toc(t0);
-    diary(log); diary on;   % el script de la etapa se quedo con el diary
+    diary(archivoLog); diary on;   % el script de la etapa se quedo con el diary
     fprintf('\n>> %s: %s  (%.1f s)\n', E(i).nombre, res(i).msg, res(i).seg);
 end
 
-diary(log); diary on;
+diary(archivoLog); diary on;
 fprintf('\n\n===========================================================\n');
 fprintf(' RESUMEN DE EJECUCION\n');
 fprintf('===========================================================\n');
@@ -98,7 +102,7 @@ if opt.comparar && ~isempty(ref)
     comparar_contra_referencia(raiz, ref);
 end
 
-fprintf('\nLog guardado en %s\n', log);
+fprintf('\nLog guardado en %s\n', archivoLog);
 diary off;
 end
 

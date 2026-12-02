@@ -44,7 +44,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA C - C2_disenar_LQR_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA C - C2_disenar_LQR_BoP\n');
 if exist('OCTAVE_VERSION','builtin'), fprintf('Octave %s\n', version); else, fprintf('MATLAB %s\n', version); end
 txt_sino = {'NO','si'};
 % Q por la regla de Bryson (ver seccion 2); las entradas pasadas no se penalizan
@@ -197,7 +197,7 @@ fprintf('  muerta y la holgura del prototipo no entran en este analisis.\n');
 %% Guardado
 C.margenes = rmfield(S, {'w','L','P','C','mag_dB','fase_deg'});
 C.P_diseno = P;
-C.fecha = datestr(now,'yyyy-mm-dd HH:MM:SS');
+C.origen = 'C2_disenar_LQR_BoP';
 Ctrl = C; %#ok<NASGU>
 save(fullfile(dirRes,'C2_controlador_LQR.mat'), 'Ctrl', 'Rq', '-v7');
 fprintf('\nControlador guardado en %s (variable Ctrl)\n', fullfile(dirRes,'C2_controlador_LQR.mat'));

@@ -1,4 +1,4 @@
-ETAPA A - A2_linealizar_BoP   (2026-12-01 21:22:52)
+ETAPA A - A2_linealizar_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Parametros de la planta (A0_parametros_BoP) ===
@@ -256,5 +256,5 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
       127                 0.185     0.742     2.967     9.562   [deg]
   (la ultima columna es la velocidad maxima del plato con el servo a 4,8 V)
 
-Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaA\resultados
+Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaA\resultados
 FIN A2

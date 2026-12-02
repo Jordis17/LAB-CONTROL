@@ -121,10 +121,10 @@ mediciones.
 \midrule
 Periodo entre cuadros (YUYV, 2 búferes) & \SI{33.25}{\milli\second}, desv. \SI{1.9}{\milli\second} \\
 Cuadros dentro de $\pm\SI{5}{\milli\second}$ / perdidos & \SI{100}{\percent} / \SI{0}{\percent} \\
-Latencia de la visión (mediana, 2 corridas) & \SI{57.8}{} y \SI{60.3}{\milli\second} \\
-Ruido de posición, bola quieta (centro / esquina) & \SI{0.12}{} / \SI{0.09}{\milli\metre} \\
+Latencia de la visión (mediana, 2 corridas) & \num{57.8} y \SI{60.3}{\milli\second} \\
+Ruido de posición, bola quieta (centro / esquina) & \num{0.12} / \SI{0.09}{\milli\metre} \\
 Pendiente servo $\rightarrow$ plato cerca del neutro (v3) & \SI{0.47}{\degree\per\degree} \\
-Holgura del mecanismo (eje X / eje Y) & hasta \SI{0.8}{} / \SI{2.4}{\degree} \\
+Holgura del mecanismo (eje X / eje Y) & hasta \num{0.8} / \SI{2.4}{\degree} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -165,7 +165,7 @@ bastante planas alrededor del mínimo, así que el retardo queda determinado con
 La Tabla~\ref{tab:b3} reúne las identificaciones hechas a medida que cambiaba el prototipo.
 Salvo en el ensayo inmediatamente posterior a la lubricación, $c_{\mathrm{ef}}$ salió entre
 \num{0.12} y \num{0.28}, de tres a seis veces menos que el
-\num{0.714} del modelo, y el retardo entre \SI{0.27}{} y \SI{0.41}{\second}, cuatro a cinco
+\num{0.714} del modelo, y el retardo entre \num{0.27} y \SI{0.41}{\second}, cuatro a cinco
 veces el estimado. Al cambiar la bola de PLA por una pelota de ping pong, que es lisa y liviana,
 se obtuvieron el mismo $c_{\mathrm{ef}}$ y la misma zona muerta de alrededor de \SI{1}{\degree}.
 Eso indica que el efecto no viene de la bola sino del mecanismo: holgura de rótulas y varillas, y
@@ -228,7 +228,7 @@ Nominal      & Y & 21.9 & 14.9 & -12.1 & 0.755 & 50.5 & 0.88 \\
 \end{table}
 
 El modelo identificado predice mejor en los dos ejes, sobre todo en Y, donde el FIT sube de
-\SI{50.5}{} a \SI{69.1}{\percent}. Sin embargo, el residuo tiene una autocorrelación a un paso
+\num{50.5} a \SI{69.1}{\percent}. Sin embargo, el residuo tiene una autocorrelación a un paso
 $\rho_1$ de \num{0.89}: no es ruido blanco, sino un error con estructura, de modo que al modelo
 \eqref{eq:b3} todavía le falta una parte de la dinámica. Lo más probable es que sea la holgura
 del mecanismo y la dinámica real del servo, que el modelo reduce a una ganancia, un retardo y

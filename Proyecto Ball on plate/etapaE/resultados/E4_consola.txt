@@ -1,2 +1,19 @@
-ETAPA E - E4_Code_preparation_BoP   (2026-12-01 21:32:34)
+ETAPA E - E4_Code_preparation_BoP
 MATLAB 26.1.0.3312084 (R2026a) Update 4
+
+=== Ensayo "requisitos": BoP_Code_preparation contra BoP_MIL_PID/Lazo_PID_conAW ===
+  Senal    muestras       max|dif|           RMSE   igualdad
+  thcmd         196      0.000e+00      0.000e+00         si   PASS
+  I             196      0.000e+00      0.000e+00         si   PASS
+  xh            196      0.000e+00      0.000e+00         si   PASS
+  sat           196      0.000e+00      0.000e+00         si   PASS
+
+=== Ensayo "empujon": BoP_Code_preparation contra BoP_MIL_PID/Lazo_PID_conAW ===
+  Senal    muestras       max|dif|           RMSE   igualdad
+  thcmd         181      0.000e+00      0.000e+00         si   PASS
+  I             181      0.000e+00      0.000e+00         si   PASS
+  xh            181      0.000e+00      0.000e+00         si   PASS
+  sat           181      0.000e+00      0.000e+00         si   PASS
+
+Resultado global: PASS (la preparacion para codigo no altero el comportamiento del MIL de Simulink)
+FIN E4

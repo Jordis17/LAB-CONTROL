@@ -1,2 +1,0 @@
-ETAPA G - G4_PIL_controlador_ESP32_BoP   (2026-12-01 20:37:49)
-MATLAB 26.1.0.3312084 (R2026a) Update 4

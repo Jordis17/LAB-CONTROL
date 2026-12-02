@@ -31,7 +31,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA E - E4_Code_preparation_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA E - E4_Code_preparation_BoP\n');
 fprintf('MATLAB %s\n', version);
 
 if ~isfile(fullfile(etapaD,'BoP_MIL_PID.slx'))

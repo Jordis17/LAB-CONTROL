@@ -79,9 +79,9 @@ Kalman ($\sigma_a = \SI{500}{\milli\metre\per\second\squared}$, $\sigma_m = \SI{
 \midrule
 Frecuencia de cruce $\omega_c$ & \SI{3.30}{\radian\per\second} \\
 Margen de fase & \SI{40.9}{\degree} \\
-Margen de ganancia superior / inferior & \SI{+11.8}{} / \SI{-12.6}{\deci\bel} \\
+Margen de ganancia superior / inferior & \num{+11.8} / \SI{-12.6}{\deci\bel} \\
 Margen de retardo & \SI{216}{\milli\second} \\
-PM con retardo de 90 / \SI{120}{\milli\second} & \SI{38.0}{} / \SI{32.3}{\degree} \\
+PM con retardo de 90 / \SI{120}{\milli\second} & \num{38.0} / \SI{32.3}{\degree} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -291,7 +291,7 @@ $\thlim = \SI{10}{\degree}$, el actuador real no alcanza a frenar esa perturbaci
 limitación del mecanismo y no de la sintonía. Con integración condicional, las versiones con y sin
 anti-windup dan exactamente lo mismo, porque durante la saturación la bola se mueve rápido y el
 integrador ya está detenido por la condición de velocidad. Con un PID clásico, en cambio, el
-anti-windup sí actúa y baja el error final de \SI{2.97}{} a \SI{2.40}{\milli\metre}.
+anti-windup sí actúa y baja el error final de \num{2.97} a \SI{2.40}{\milli\metre}.
 
 Los casos de robustez muestran dónde está el riesgo: con \SI{120}{\milli\second} de retardo o con
 \SI{2}{\milli\metre} de ruido, $t_s$ pasa de \SI{3}{\second}, y si el firmware convirtiera la
@@ -300,15 +300,15 @@ subiría a \SI{23.8}{\percent}. Por eso el firmware usa la tabla.
 
 La Tabla~\ref{tab:comparacion} compara las dos estrategias en los mismos ensayos, con la misma
 planta, ruido, retardo y tiempo de simulación. Las dos cumplen R1 a R4 en el ensayo de
-requisitos, y el LQR es más rápido: tiempo de subida de \SI{0.60}{} contra \SI{0.77}{\second} y
-establecimiento en \SI{1.00}{} contra \SI{1.30}{\second}, con un sobreimpulso parecido. A cambio,
+requisitos, y el LQR es más rápido: tiempo de subida de \num{0.60} contra \SI{0.77}{\second} y
+establecimiento en \num{1.00} contra \SI{1.30}{\second}, con un sobreimpulso parecido. A cambio,
 pide más del doble de inclinación (\SI{8.8}{\degree} contra \SI{3.8}{\degree}) y en reposo el
 plato tiembla casi el doble (\SI{0.52}{\degree} contra \SI{0.28}{\degree} de desviación), porque
 sus ganancias más altas amplifican el ruido del Kalman. Con \SI{120}{\milli\second} de retardo el
 LQR sigue cumpliendo R1 ($t_s = \SI{1.27}{\second}$) y el PID no (\SI{3.03}{\second}): es el
 efecto de compensar el retardo con las entradas pasadas. Ante el empujón, los dos saturan y no
 impiden que la bola llegue al borde; en el LQR el anti-windup baja el error final de
-\SI{13.3}{} a \SI{12.2}{\milli\metre}. Con la ganancia identificada ($c = 0{,}2$) ninguno cumple.
+\num{13.3} a \SI{12.2}{\milli\metre}. Con la ganancia identificada ($c = 0{,}2$) ninguno cumple.
 En una corrida previa en Octave, con otra secuencia de ruido, el LQR tardó \SI{2.03}{\second}:
 con un sobreimpulso cercano al \SI{5}{\percent}, que es el ancho de la banda, $t_s$ es muy
 sensible al ruido.
@@ -328,7 +328,7 @@ Requisitos: $t_s$ / $M_p$ & \SI{1.30}{\second} / \SI{4.4}{\percent} & \SI{1.00}{
 Requisitos: $e_{ss}$ / $\max|\thc|$ & \SI{0.18}{\milli\metre} / \SI{3.8}{\degree} & \SI{0.40}{\milli\metre} / \SI{8.8}{\degree} \\
 Temblor del plato en reposo (desv.) & \SI{0.28}{\degree} & \SI{0.52}{\degree} \\
 Retardo de \SI{120}{\milli\second}: $t_s$ & \SI{3.03}{\second} & \SI{1.27}{\second} \\
-Desnivel de \SI{1}{\degree}: $\max|\xh|$ / $e_{ss}$ & \SI{29.0}{} / \SI{0.27}{\milli\metre} & \SI{21.0}{} / \SI{0.19}{\milli\metre} \\
+Desnivel de \SI{1}{\degree}: $\max|\xh|$ / $e_{ss}$ & \num{29.0} / \SI{0.27}{\milli\metre} & \num{21.0} / \SI{0.19}{\milli\metre} \\
 Desnivel: vuelve a menos de \SI{3}{\milli\metre} & \SI{7.4}{\second} & \SI{8.3}{\second} \\
 Empujón: $\max|x|$ / tiempo saturado & \SI{133}{\milli\metre} / \SI{0.3}{\second} & \SI{133}{\milli\metre} / \SI{0.4}{\second} \\
 Ruido de \SI{2}{\milli\metre} & no se establece & no se establece \\

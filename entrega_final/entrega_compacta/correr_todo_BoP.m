@@ -37,6 +37,10 @@ raiz = fileparts(mfilename('fullpath'));
 cd(raiz);
 addpath(genpath(raiz));
 
+% Si quedo cargado un modelo con el mismo nombre desde otra carpeta, Simulink se
+% niega a abrir el de aqui. Se cierran todos antes de empezar.
+bdclose('all');
+
 if opt.comparar
     ref = resolver_referencia(opt.ref, raiz);
 else

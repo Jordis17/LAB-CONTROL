@@ -31,7 +31,7 @@ if isfile(archivoConsola), delete(archivoConsola); end
 diary(archivoConsola);
 limpiezaDiary = onCleanup(@() diary('off'));
 
-fprintf('ETAPA E - E1_verificar_equivalencia_BoP   (%s)\n', datestr(now,'yyyy-mm-dd HH:MM:SS'));
+fprintf('ETAPA E - E1_verificar_equivalencia_BoP\n');
 fprintf('Version: %s\n', version);
 tol = 1e-12;
 
