@@ -256,5 +256,5 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
       127                 0.185     0.742     2.967     9.562   [deg]
   (la ultima columna es la velocidad maxima del plato con el servo a 4,8 V)
 
-Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaA\resultados
+Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaA\resultados
 FIN A2

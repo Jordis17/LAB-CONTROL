@@ -12,10 +12,10 @@ Simulando (la primera vez compila el codigo SIL)...
 Build Summary
 
 0 of 1 models built (1 models already up to date)
-Build duration: 0h 0m 0.71327s
+Build duration: 0h 0m 1.3745s
 ### Preparing to start SIL simulation ...
-### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib\Controller_BoP_ca.lib is up to date.
-### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\Controller_BoP.exe is up to date.
+### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib\Controller_BoP_ca.lib is up to date.
+### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaF\build\slprj\ert\Controller_BoP\sil\Controller_BoP.exe is up to date.
 ### Starting SIL simulation for component: Controller_BoP
 ### Starting SIL simulation for component: Controller_BoP
 ### Application stopped

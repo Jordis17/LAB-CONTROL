@@ -1,0 +1,117 @@
+
+===========================================================
+ CORRIDA COMPLETA DEL PROYECTO
+ Proyecto : C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate
+ MATLAB   : 26.1.0.3312084 (R2026a) Update 4
+ Grupos   : basico, simulink, codigo
+===========================================================
+
+
+-----------------------------------------------------------
+[1/12] A1_modelo_no_lineal_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> A1_modelo_no_lineal_BoP: corrio sin error  (1.5 s)
+
+
+-----------------------------------------------------------
+[2/12] A2_linealizar_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> A2_linealizar_BoP: corrio sin error  (37.7 s)
+
+
+-----------------------------------------------------------
+[3/12] B3_identificar_lazo_cerrado_BoP   (grupo basico)
+-----------------------------------------------------------
+[Warning: Name is nonexistent or not a directory: C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaB\funciones] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('path', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\path.m', 89)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\path.m',89,0)">line 89</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath', 'C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\addpath.m', 70)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2026a\toolbox\matlab\general\addpath.m',70,0)">line 70</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('B3_identificar_lazo_cerrado_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaB\B3_identificar_lazo_cerrado_BoP.m', 52)" style="font-weight:bold">B3_identificar_lazo_cerrado_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaB\B3_identificar_lazo_cerrado_BoP.m',52,0)">line 52</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 118)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',118,0)">line 118</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m', 73)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\correr_todo_BoP.m',73,0)">line 73</a>)] 
+
+>> B3_identificar_lazo_cerrado_BoP: corrio sin error  (39.5 s)
+
+
+-----------------------------------------------------------
+[4/12] C1_disenar_controlador_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> C1_disenar_controlador_BoP: corrio sin error  (23.3 s)
+
+
+-----------------------------------------------------------
+[5/12] C2_disenar_LQR_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> C2_disenar_LQR_BoP: corrio sin error  (1.7 s)
+
+
+-----------------------------------------------------------
+[6/12] D1_MIL_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> D1_MIL_BoP: corrio sin error  (62.5 s)
+
+
+-----------------------------------------------------------
+[7/12] D2_MIL_LQR_BoP   (grupo basico)
+-----------------------------------------------------------
+
+>> D2_MIL_LQR_BoP: corrio sin error  (88.2 s)
+
+
+-----------------------------------------------------------
+[8/12] D4_validar_MIL_BoP   (grupo simulink)
+-----------------------------------------------------------
+
+>> D4_validar_MIL_BoP: corrio sin error  (79.3 s)
+
+
+-----------------------------------------------------------
+[9/12] E1_verificar_equivalencia_BoP   (grupo simulink)
+-----------------------------------------------------------
+
+>> E1_verificar_equivalencia_BoP: corrio sin error  (18.8 s)
+
+
+-----------------------------------------------------------
+[10/12] E4_Code_preparation_BoP   (grupo simulink)
+-----------------------------------------------------------
+
+>> E4_Code_preparation_BoP: corrio sin error  (9.6 s)
+
+
+-----------------------------------------------------------
+[11/12] E2_generar_codigo_BoP   (grupo codigo)
+-----------------------------------------------------------
+
+>> E2_generar_codigo_BoP: corrio sin error  (10.1 s)
+
+
+-----------------------------------------------------------
+[12/12] F1_comparar_Normal_SIL_BoP   (grupo codigo)
+-----------------------------------------------------------
+
+>> F1_comparar_Normal_SIL_BoP: corrio sin error  (16.9 s)
+
+
+===========================================================
+ RESUMEN DE EJECUCION
+===========================================================
+  A1_modelo_no_lineal_BoP      basico        1.5 s   OK
+  A2_linealizar_BoP            basico       37.7 s   OK
+  B3_identificar_lazo_cerrado_BoP basico       39.5 s   OK
+  C1_disenar_controlador_BoP   basico       23.3 s   OK
+  C2_disenar_LQR_BoP           basico        1.7 s   OK
+  D1_MIL_BoP                   basico       62.5 s   OK
+  D2_MIL_LQR_BoP               basico       88.2 s   OK
+  D4_validar_MIL_BoP           simulink     79.3 s   OK
+  E1_verificar_equivalencia_BoP simulink     18.8 s   OK
+  E4_Code_preparation_BoP      simulink      9.6 s   OK
+  E2_generar_codigo_BoP        codigo       10.1 s   OK
+  F1_comparar_Normal_SIL_BoP   codigo       16.9 s   OK
+  12 de 12 etapas corrieron sin error
+
+Log guardado en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\corrida.txt
