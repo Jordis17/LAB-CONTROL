@@ -35,32 +35,69 @@ nivel del plato, tabla servo--plato y PWM de \SI{50}{\hertz}) y telemetría a la
 
 \subsection{Arquitectura del lazo físico}
 
-La cadena completa es: captura de la cámara a \SI{30}{fps} en la PC con Linux $\rightarrow$
-homografía de píxeles a milímetros sobre el cuadrado de \SI{290}{\milli\metre} de las marcas del
-plato $\rightarrow$ segmentación HSV de la bola con filtro de área y circularidad $\rightarrow$
-corrección de paralaje $\rightarrow$ filtro de Kalman de velocidad constante $\rightarrow$ trama
-binaria de \SI{20}{bytes} por el puerto serie a \SI{921600}{baudios} $\rightarrow$ controlador
+La cadena completa es: la PC captura, mide y estima el estado como se describe en la
+Sección~II-B $\rightarrow$ trama binaria por el puerto serie $\rightarrow$ controlador
 en la ESP32 $\rightarrow$ límite de velocidad de \SI{6}{\degree} por cuadro $\rightarrow$
 nivel del plato y conversión de inclinación a comando del servo con la tabla medida
-$\rightarrow$ PWM de \SI{50}{\hertz} $\rightarrow$ servos. La PC solo mide y filtra. La ESP32 lleva
+$\rightarrow$ PWM de \SI{50}{\hertz} $\rightarrow$ servos. La PC no cierra el lazo: solo mide,
+filtra y registra. La ESP32 lleva
 el plato a horizontal si la visión indica que no hay bola o si deja de recibir tramas durante
-\SI{200}{\milli\second}, ignora los saltos de posición de más de \SI{60}{\milli\metre} por cuadro y,
-en cada cuadro, devuelve la inclinación aplicada, que la PC guarda junto con la medición. Los ensayos de
-esta sección se hicieron con el programa de la ESP32 usado durante el desarrollo. Con las mismas
+\SI{200}{\milli\second}, e ignora los saltos de posición de más de \SI{60}{\milli\metre} por
+cuadro. Estos ensayos se hicieron con la versión del programa de la ESP32 vigente durante el
+desarrollo. Con las mismas
 entradas, su ley difiere de la del modelo verificado en \SI{6e-7}{\degree} como máximo, que es
 el redondeo de calcular en precisión simple. Durante las pruebas se le agregaron una zona de
 tolerancia de \SI{5}{\milli\metre} y un tope del integrador de \SI{3}{\degree} para compensar
 la holgura del mecanismo.
+
+El enlace entre la PC y la ESP32 es USB--UART a \SI{921600}{baudios}, con tramas binarias de
+longitud fija en orden \emph{little-endian}. Se eligió binario y no texto para no gastar tiempo de
+lazo en convertir y analizar cadenas. De la PC a la ESP32 va una trama de \SI{20}{bytes} por cada
+cuadro de cámara, con cabecera \texttt{0xAA}, cierre \texttt{0x55} y una suma \texttt{XOR} sobre
+los \SI{17}{bytes} de carga útil (Tabla~\ref{tab:trama}). El campo \texttt{estado} vale \num{1}
+cuando la estimación es válida y \num{0} cuando la visión perdió la bola o el programa de la PC
+terminó, que es lo que le ordena a la ESP32 nivelar el plato y congelar el integrador.
+
+\begin{table}[!t]
+\caption{Trama binaria de la PC a la ESP32 (\SI{20}{bytes}, \emph{little-endian}).}
+\label{tab:trama}
+\centering
+\footnotesize
+\begin{tabular}{@{}llp{3.1cm}@{}}
+\toprule
+\textbf{Bytes} & \textbf{Campo} & \textbf{Contenido} \\
+\midrule
+0 & cabecera & constante \texttt{0xAA} \\
+1 & \texttt{estado} & \num{1} válida, \num{0} sin bola \\
+2--5 & $x$ & posición filtrada en X (\si{\milli\metre}) \\
+6--9 & $y$ & posición filtrada en Y (\si{\milli\metre}) \\
+10--13 & $v_x$ & velocidad estimada en X (\si{\milli\metre\per\second}) \\
+14--17 & $v_y$ & velocidad estimada en Y (\si{\milli\metre\per\second}) \\
+18 & \texttt{XOR} & paridad de los bytes 1 a 17 \\
+19 & cierre & constante \texttt{0x55} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el sentido contrario, la ESP32 devuelve en cada ciclo una trama de telemetría de
+\SI{57}{bytes} que la PC lee sin bloquearse: modo de operación, banderas de saturación, número de
+trama, tiempo local, las inclinaciones comandadas, la salida antes del límite de velocidad, los
+dos estados del integrador, las referencias, el eco de la posición recibida y tres contadores de
+diagnóstico, que son las tramas descartadas, los errores de \texttt{XOR} y la duración máxima del
+ciclo. La PC guarda esa telemetría junto con su propia medición en un CSV, y el eco de la posición
+permite comprobar después que las dos series quedaron alineadas en el tiempo, que es lo que
+hizo falta para encontrar el atraso descrito en el párrafo siguiente.
 
 También se corrigieron problemas que el modelo no tenía: la ESP32 trabajaba con
 datos \SI{0.6}{\second} atrasados por leer la trama byte a byte, y los ejes de la cámara quedaron
 cruzados por el orden de la calibración. En esos ensayos la ESP32 procesaba \num{25} de las
 \num{30} tramas por segundo.
 
-Antes de energizar se comprobó: fuente de los servos separada de la ESP32, con interruptor y
-tierra común; primero se conecta la ESP32 y después la fuente; el programa arranca desarmado, con el plato horizontal, y solo actúa al presionar el botón BOOT; el comando del servo
-se limita a $\pm\SI{40}{\degree}$; y el watchdog lleva el plato a horizontal si se pierden las
-tramas. Durante las pruebas se agregaron al plato bordes más altos que impiden que la bola caiga.
+Antes de energizar se comprobaron la separación de la fuente de los servos respecto de la ESP32,
+con interruptor y tierra común, el orden de conexión (primero la ESP32 y después la fuente), el
+arranque desarmado del programa con el plato horizontal y a la espera del botón BOOT, el límite de
+$\pm\SI{40}{\degree}$ en el comando del servo y la acción del watchdog, que lleva el plato a
+horizontal ante la pérdida de tramas. Durante las pruebas se agregaron al plato bordes más altos que impiden que la bola caiga.
 
 \subsection{Resultados experimentales}
 
@@ -83,7 +120,7 @@ D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de re
   \addplot[cGris, densely dashed] table[col sep=comma, x=t_s, y=rx_mm] {\G/exp_20261113_105834.csv};
   \legend{Medida, Referencia}
 \nextgroupplot[ylabel={$y$ (\si{\milli\metre})}, xlabel={Tiempo (\si{\second})}]
-  \addplot[cNaranja] table[col sep=comma, x=t_s, y=y_mm] {\G/exp_20261113_105834.csv};
+  \addplot[cAzul] table[col sep=comma, x=t_s, y=y_mm] {\G/exp_20261113_105834.csv};
   \addplot[cGris, densely dashed] table[col sep=comma, x=t_s, y=ry_mm] {\G/exp_20261113_105834.csv};
 \end{groupplot}
 \end{tikzpicture}
@@ -140,29 +177,31 @@ la inclinación que pide el proporcional es del orden de la zona muerta del meca
 (Sección~VII), así que casi no llega al plato. El integrador, que debería eliminar ese
 error, solo acumula con la bola quieta, tenía un tope de \SI{3}{\degree} y sube a lo sumo
 $\Ki\,e_{\mathrm{clip}} \approx \SI{0.7}{\degree\per\second}$, de modo que en los \SI{4}{\second}
-de cada tramo no alcanza a despegar la bola. En Y la bola se quedó cerca de
+de cada tramo no alcanza a vencer la zona muerta del mecanismo. En Y la bola se quedó cerca de
 $-\SI{50}{\milli\metre}$ durante casi todo el ensayo, también con la referencia en cero: ese eje
 tiene la mayor holgura (hasta \SI{2.4}{\degree}, Tabla~\ref{tab:caracterizacion}), y el nivel del
 plato usado ese día estaba corrido, lo que se corrigió después. A esto se suma que la planta real
 responde con una ganancia unas cuatro veces menor que la del diseño y con unos
-\SI{0.3}{\second} de retardo (Sección~II-C), lo que la Sección~VII analiza con los márgenes del
+\SI{0.3}{\second} de retardo (Sección~II-D), lo que la Sección~VII analiza con los márgenes del
 lazo. En el círculo de \SI{45}{\milli\metre}, la órbita quedó centrada en
 $(6, -4)\,\si{\milli\metre}$, con un error mediano de \SI{30}{\milli\metre}, y la bola se detectó
 en todos los cuadros.
 
-El 2026-11-18, en modo centro, la bola quedó \SI{55}{\second} quieta en
+En una corrida previa en modo centro, la bola quedó \SI{55}{\second} quieta en
 $(110, 58)\,\si{\milli\metre}$ con el integrador en cero, porque se descargaba lejos de la
 referencia. Se corrigieron el nivel del plato y la regla del integrador, que volvió a la de
 \eqref{eq:ley}, que es la de \texttt{BoP\_Implementation.slx}.
 
-Aunque el LQR no fue la estrategia seleccionada, el 2026-11-25 se probó en el prototipo, cambiando
+Aunque el LQR no fue la estrategia seleccionada, se probó después en el prototipo, cambiando
 solo la ley de control por \eqref{eq:lqr}. Esa ley, compilada en la PC, coincide con la del MIL hasta \SI{9e-5}{\degree}, y una regresión sobre la
 telemetría confirma las ganancias. La Tabla~\ref{tab:exp_lqr} compara el ensayo automático con el
 del PID. El trim y la protección del integrador no eran los mismos en las dos corridas, así que la
 comparación no es en condiciones idénticas.
 
 \begin{table}[!t]
-\caption{Ensayo automático en el prototipo con las dos estrategias. PID:
+\caption{Ensayo automático en el prototipo con las dos estrategias; los círculos de este ensayo
+son de \SI{50}{\milli\metre} de radio, mayores que los \SI{45}{\milli\metre} de la prueba
+funcional de la Fig.~\ref{fig:exp}, y se recorren en otra sesión. PID:
 \texttt{sesion\_20261113\_105834}; LQR: \texttt{sesion\_20261125\_100025}. Fuente:
 \texttt{informe/scripts/preparar\_datos.py}.}
 \label{tab:exp_lqr}
@@ -193,6 +232,6 @@ integrador podía compensar; por eso el tope se subió a \SI{5}{\degree}.
 
 Con estos resultados, los requisitos R1 y R3 no se cumplen en la planta real con ninguna de las
 dos estrategias. R4 tampoco se
-cumplió siempre: en el log del 2026-11-18 la bola llegó al borde en $x \approx \SI{127}{\milli\metre}$,
+cumplió siempre: en uno de los registros la bola llegó al borde en $x \approx \SI{127}{\milli\metre}$,
 y en las pruebas con la bola de PLA llegó a él decenas de veces. Fueron los bordes del plato los
 que evitaron que cayera.

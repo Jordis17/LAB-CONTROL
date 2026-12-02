@@ -18,11 +18,15 @@ segundo. Además, el periodo de muestreo no es libre, porque lo fija la cámara 
 \SI{30}{fps}, y la cadena de medición agrega un retardo que es tiempo muerto dentro del lazo.
 
 Se diseñaron dos estrategias de control distintas, ambas validadas hasta la simulación
-\emph{Model-in-the-Loop}, y una de ellas se llevó hasta la implementación física. Los requisitos
+\emph{Model-in-the-Loop} (MIL), y una de ellas se llevó hasta la implementación física. La
+evaluación MIL compara el algoritmo de control contra un modelo de la planta;
+\emph{Software-in-the-Loop} (SIL) verifica que el código generado calcule lo mismo que el modelo
+del que proviene; y \emph{Processor-in-the-Loop} (PIL) verifica que ese código conserve su
+comportamiento al ejecutarse sobre el procesador objetivo \cite{mw_hil}. Los requisitos
 de la Tabla~\ref{tab:requisitos} salen de la planta: con un sobreimpulso del \SI{20}{\percent} desde \SI{100}{\milli\metre}, la bola sigue a
 más de \SI{100}{\milli\metre} del borde; \SI{3}{\milli\metre} de error es más de veinte veces el
 ruido medido de la cámara (Tabla~\ref{tab:caracterizacion}); R4 es el área útil del plato; y los márgenes
-son los usuales.
+corresponden a los valores de diseño habituales.
 
 \begin{table}[!t]
 \caption{Requisitos de desempeño. Ensayo: bola quieta a
@@ -50,7 +54,7 @@ experimento: $t_s$ es el último instante con $|\xh - r|$ mayor que el \SI{5}{\p
 cambio, $M_p$ el sobreimpulso máximo en porcentaje del cambio y $e_{ss}$ el valor absoluto de la
 media del error en el último segundo.
 
-El trabajo sigue el flujo de diseño basado en modelos \cite{mw_hil}:
+El trabajo sigue el flujo de diseño basado en modelos:
 
 \begin{center}
 modelado $\rightarrow$ identificación $\rightarrow$ diseño $\rightarrow$ MIL $\rightarrow$

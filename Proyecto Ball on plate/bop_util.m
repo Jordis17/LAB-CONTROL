@@ -527,7 +527,8 @@ classdef bop_util
         cfg.omega_n_servo = 50;         % [rad/s] dinamica del servo, 2o orden critico. SUPUESTO
                                         % (la hoja de datos solo da la velocidad maxima)
         cfg.retardo = P.retardo;        % retardo total [s]; la parte de medicion es retardo - T_pwm/2
-        cfg.sigma_ruido = 1.0;          % ruido de la camara [mm] (marcador de config.py, PENDIENTE medir)
+        cfg.sigma_ruido = 1.0;          % ruido de medicion simulado [mm]; igual a la raiz de R del
+                                        % Kalman (MEAS_NOISE_STD_MM), no al ruido estatico medido
         cfg.semilla = 1;                % semilla del ruido (misma en todos los casos)
         cfg.x0 = [0; 0];                % posicion inicial de la bola [mm]
         cfg.v0 = [0; 0];                % velocidad inicial de la bola [mm/s] (empujon)
@@ -537,7 +538,9 @@ classdef bop_util
         cfg.th_dist = [0; 0];           % desnivel del plato [rad] (perturbacion de entrada)
         cfg.T_fin = 6;                  % [s]
         cfg.N_sub = 33;                 % pasos de integracion por periodo de muestreo (dt = Ts/33)
-        cfg.kalman_sigma_a = 1500;      % PROCESS_ACCEL_STD de config.py [mm/s^2]
+        cfg.kalman_sigma_a = 1500;      % valor por defecto, en desuso: las seis etapas que llaman
+                                        % a esta funcion lo sobrescriben con C.kalman_sigma_a
+                                        % (500, que es PROCESS_ACCEL_STD de config.py)
         cfg.kalman_sigma_m = 1.0;       % MEAS_NOISE_STD_MM de config.py [mm]
         end
 

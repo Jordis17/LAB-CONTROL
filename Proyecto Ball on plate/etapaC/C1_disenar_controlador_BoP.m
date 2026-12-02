@@ -54,7 +54,10 @@ e_clip  = 30;                  % [mm] recorte del error que entra al integrador
 th_lim  = deg2rad(10);         % [rad] saturacion de la inclinacion pedida. Con la relacion
                                % servo-plato MEDIDA (2026-11-04) el plato alcanza +-11,3 deg en el
                                % peor eje (Y) con +-40 deg de comando; se deja ~1,3 deg de margen.
-sigma_m = 1.0;                 % [mm] ruido de la camara (marcador de config.py, PENDIENTE medir)
+sigma_m = 1.0;                 % [mm] raiz de R del Kalman (MEAS_NOISE_STD_MM). No es el ruido
+                               % con la bola quieta, que se midio en 0,12 mm en el centro y 0,09
+                               % en la esquina: la medicion tambien se corre ~1,2 mm por grado por
+                               % el paralaje (h = 69 mm), y eso no esta en el modelo del filtro.
 sigma_a_cand = [1500 1000 500 300];   % candidatos de PROCESS_ACCEL_STD [mm/s^2]
 
 % Retardo equivalente de diseno: retardo total + medio periodo (ZOH) + atraso
@@ -90,10 +93,9 @@ end
 bop_util.escribir_csv(fullfile(dirRes,'C1_kalman.csv'), ...
     {'sigma_a_mm_s2','K1','K2_1_s','std_xhat_mm','std_vhat_mm_s','std_th_deg','PM_deg','GM_sup_dB'}, Tk);
 sigma_a = 500;
-fprintf('  Eleccion: sigma_a = %d mm/s^2. Con 1500 (valor actual de config.py) la velocidad\n', sigma_a);
-fprintf('  sale tan ruidosa que el plato tiembla; con 300 el atraso del filtro se come el margen.\n');
-fprintf('  ** Implica cambiar PROCESS_ACCEL_STD en proyecto_ControlDIP-develop/src/config.py **\n');
-fprintf('  (y repetir esta tabla cuando se mida MEAS_NOISE_STD_MM).\n');
+fprintf('  Eleccion: sigma_a = %d mm/s^2. Con 1500 la velocidad sale tan ruidosa que el plato\n', sigma_a);
+fprintf('  tiembla; con 300 el atraso del filtro se come el margen.\n');
+fprintf('  PROCESS_ACCEL_STD en config.py ya quedo en este valor.\n');
 Kf = kalman_estacionario(P.Ts, sigma_a, sigma_m);
 
 %% 3. Kp y Kd por asignacion de polos

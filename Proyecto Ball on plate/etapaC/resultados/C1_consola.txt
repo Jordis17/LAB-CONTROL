@@ -17,8 +17,8 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   phi_max      =    45.00 deg     HOJA_DATOS
   omega_srv    =    600.0 deg/s   HOJA_DATOS a 4,8 V (SUPUESTO de alimentacion)
   T_pwm        =   0.0200 s
-  Ts           =   0.0333 s       PENDIENTE medir (nominal 30 fps)
-  retardo      =   0.0750 s       ESTIMADO a priori, no medido
+  Ts           =   0.0333 s       nominal 30 fps; MEDIDO 33,25 ms, desv. 1,9
+  retardo      =   0.0750 s       DISENO; latencia medida despues en 57,8-60,3 ms
   H_cam        =    450.0 mm      MEDIDO
   x_max        =    127.0 mm
 
@@ -34,10 +34,9 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
       1000       0.7673    16.078       0.828           18.69           0.504     44.0      14.3
        500       0.6473     9.897       0.747           11.29           0.311     40.9      11.8
        300       0.5556     6.667       0.683            7.75           0.219     37.5       9.8
-  Eleccion: sigma_a = 500 mm/s^2. Con 1500 (valor actual de config.py) la velocidad
-  sale tan ruidosa que el plato tiembla; con 300 el atraso del filtro se come el margen.
-  ** Implica cambiar PROCESS_ACCEL_STD en proyecto_ControlDIP-develop/src/config.py **
-  (y repetir esta tabla cuando se mida MEAS_NOISE_STD_MM).
+  Eleccion: sigma_a = 500 mm/s^2. Con 1500 la velocidad sale tan ruidosa que el plato
+  tiembla; con 300 el atraso del filtro se come el margen.
+  PROCESS_ACCEL_STD en config.py ya quedo en este valor.
 
 === 3. Asignacion de polos (modelo -c*g/(s^2 (te s + 1))) ===
   Polinomio deseado: te*(s + a*w)*(s^2 + 2*zeta*w*s + w^2), zeta = 0.70, a = 1.00

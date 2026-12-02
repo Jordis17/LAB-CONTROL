@@ -8,9 +8,9 @@ El \emph{Simulink Support Package for Arduino Hardware} de R2026a programa la ES
 habilita PIL para ella \cite{mw_arduino}: la clase de la placa declara
 \texttt{IsPilSupported = 0}, y una conexión PIL registrada por separado falla porque la clase
 interna del paquete espera datos que solo existen para las placas soportadas. Por eso se armó un
-PIL propio con la misma arquitectura que el de Simulink. En la ESP32 corre exactamente el código C de la Etapa~E, el mismo
+PIL propio con la misma arquitectura que el de Simulink. En la ESP32 corre exactamente el código C generado en la Sección~IV, el mismo
 verificado en SIL (se comprueba que la copia sea idéntica byte a byte), compilado con la
-cadena Xtensa del paquete, con dos instancias, una por eje. Un sketch hace solo de puente serie:
+cadena Xtensa del paquete, con dos instancias, una por eje. Un \emph{sketch} hace solo de puente serie:
 recibe $r$, $\xh$, $\vh$ y \texttt{habilitado} como \texttt{double} de \SI{8}{bytes}, llama a
 \texttt{Controller\_BoP\_step}, y devuelve $\thc$, $I$, \texttt{saturado} y los ciclos de CPU de
 la llamada. En la PC siguen la planta del banco SIL, la referencia, la rama Normal y la

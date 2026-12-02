@@ -68,9 +68,13 @@ P.omega_srv = deg2rad(60)/0.10;% velocidad sin carga a 4,8 V [rad/s]      HOJA_D
 P.T_pwm     = 0.020;           % periodo del PWM del servo [s] (50 Hz)    HOJA_DATOS / habitual
 
 %% Medicion
-P.Ts        = 1/30;            % periodo de muestreo [s], nominal 30 fps  PENDIENTE medir (--period)
-P.retardo   = 0.075;           % retardo total del lazo [s]               ESTIMADO (punto medio de 60-90 ms, estimacion a priori)
-                               % Reemplazar con run_benchmark.py --latency.
+P.Ts        = 1/30;            % periodo de muestreo [s], nominal 30 fps. MEDIDO despues en
+                               % 33,25 ms con desv. 1,9 (camara/periodo_YUYV_b2.txt); se conserva
+                               % el nominal, que es el que uso el diseno.
+P.retardo   = 0.075;           % retardo total del lazo [s]               DISENO (punto medio de 60-90 ms)
+                               % La latencia de la vision se midio despues en 57,8 y 60,3 ms
+                               % (camara/latencia_b2_*.txt), por debajo de este valor; se conserva
+                               % 0,075 porque es con el que se diseno y verifico el controlador.
 P.H_cam     = 450.0;           % lente sobre la cara superior del plato [mm]   MEDIDO (confirmado por el equipo)
 
 %% Estados (para imprimir y para guardar con los resultados)
@@ -80,8 +84,8 @@ P.estado = struct( ...
     'r_brazo','DISENO', ...
     'sigma_brazo','DISENO (artefacto del ensamble)', ...
     'omega_srv','HOJA_DATOS a 4,8 V (SUPUESTO de alimentacion)', ...
-    'Ts','PENDIENTE medir (nominal 30 fps)', ...
-    'retardo','ESTIMADO a priori, no medido', ...
+    'Ts','nominal 30 fps; MEDIDO 33,25 ms, desv. 1,9', ...
+    'retardo','DISENO; latencia medida despues en 57,8-60,3 ms', ...
     'H_cam','MEDIDO');
 
 if imprimir

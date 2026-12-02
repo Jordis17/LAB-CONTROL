@@ -16,6 +16,10 @@
 \usepackage{xurl}          % permite cortar URLs largas en la bibliografia
 \usepackage[hidelinks,unicode]{hyperref}
 
+% IEEEtran compone los titulos de tabla en versalitas, lo que deformaba los nombres de archivo.
+% Con esto \texttt siempre sale en monoespaciado recto, dentro y fuera de los titulos.
+\renewcommand{\texttt}[1]{{\normalfont\ttfamily #1}}
+
 % IEEEtran define \IEEEproof etc.; evitamos choques de babel
 \addto\captionsspanish{\renewcommand{\tablename}{TABLA}}
 
@@ -25,7 +29,9 @@
   output-decimal-marker = {,},
   group-separator       = {\,},
   per-mode              = symbol,
-  detect-all            = true
+  detect-all            = true,
+  range-units           = single,
+  range-phrase          = { a }
 }
 
 % ---------- Graficas ----------

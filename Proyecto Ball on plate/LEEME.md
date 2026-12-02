@@ -69,27 +69,19 @@ que corre desde Simulink.
 `Controller_BoP.slx` es el modelo de referencia de las etapas de verificación y no
 se modifica: la implementación física usa la copia `Controller_implementacion.slx`.
 
-## Cómo correr todo
+## Cómo reproducir los resultados
 
-Desde la raíz del proyecto:
+Desde la raíz del proyecto, con la carpeta y sus subcarpetas en el path de MATLAB
+(`addpath(genpath(pwd))`), los scripts se corren en el orden de la tabla anterior.
+Cada uno es independiente y lee lo que necesita de los `resultados` de las etapas
+previas, así que para repetir una etapa sola basta con correr su script, siempre
+que las anteriores ya se hayan corrido.
 
-```matlab
-correr_todo_BoP
-```
-
-Corre en orden las etapas que no necesitan hardware (A, B, C, D, E y F), deja un
-resumen en pantalla y lo guarda en `corrida.txt`. Cada etapa va dentro de un
-`try`/`catch`, así que un fallo no detiene las demás.
-
-Para incluir el PIL hace falta la ESP32 conectada:
-
-```matlab
-correr_todo_BoP('grupos', {'basico','simulink','codigo','hardware'})
-```
-
-Los grupos son `basico` (solo MATLAB), `simulink` (abre modelos), `codigo`
-(Embedded Coder y compilador de C) y `hardware` (ESP32 por USB). El puerto serie
-está escrito en la cabecera de los tres scripts de la etapa G.
+Las dependencias de herramientas son: las etapas A, B, C y D solo necesitan
+MATLAB; `D4`, `E1` y `E4` abren modelos de Simulink; `E2` y `F1` necesitan
+Embedded Coder y un compilador de C; y las tres de la etapa G necesitan la ESP32
+conectada por USB. El puerto serie está escrito en la cabecera de esos tres
+scripts y hay que ajustarlo al puerto de la máquina.
 
 ## Informe
 

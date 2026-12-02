@@ -68,7 +68,7 @@ es estable en lazo abierto: con \SI{2}{\degree} de inclinación la bola llega a 
 aproximadamente \SI{1.0}{\second}, de modo que un ensayo escalón en lazo abierto no es posible.
 Segundo, las reglas SIMC no aplican, porque supone una planta estable de
 primer orden con tiempo muerto \cite{skogestad2003}. Tercero, un PI no puede estabilizar un doble
-integrador: hace falta acción derivativa o realimentación de velocidad.
+integrador: se necesita acción derivativa o realimentación de velocidad.
 
 Para cuantificar el error de la aproximación lineal no se pueden usar escalones, porque la planta
 no tiene equilibrio estable. Se aplicó un triplete de inclinación ($+A$, $-A$, $+A$) que, en el
@@ -87,7 +87,8 @@ bruscos de inclinación.
 \begin{tikzpicture}
 \begin{axis}[estilo, height=3.2cm, xlabel={Amplitud del triplete $A$ (\si{\degree})},
              ylabel={Error de trayectoria (\si{\percent})}, ymin=0, ymax=100, xmin=0, xmax=13.5,
-             legend pos=north west]
+             legend columns=3,
+             legend style={at={(0.5,1.04)}, anchor=south, draw=none, fill=none}]
   \addplot[cRojo, mark=*, mark size=1pt]
     table[col sep=comma, x=A_deg, y=err_rel_x_pct,
           restrict expr to domain={\thisrow{modo_1rapida_2lenta}}{1:1}] {\G/A2_barrido_amplitud.csv};
@@ -102,6 +103,109 @@ bruscos de inclinación.
 triplete de inclinación con transiciones rápidas y lentas.}
 \label{fig:barrido}
 \end{figure}
+
+\subsection{Cadena de visión y estimación del estado}
+
+La medición corre en una computadora con Linux, con el proceso de captura bajo planificación de
+tiempo real para acotar la dispersión del periodo entre cuadros. La cámara se abre por V4L2 en
+formato \texttt{YUYV} a $640\times480$ y \SI{30}{fps} con dos búferes de captura, y se bloquean
+por registro la exposición, el balance de blancos y el ajuste automático de velocidad de cuadro,
+porque los umbrales de color solo son válidos para la exposición con que se calibraron. La
+exposición quedó en \SI{5}{\milli\second}. Antes estaba en \SI{15.7}{\milli\second}, casi medio
+periodo de cuadro: una bola a \SI{500}{\milli\metre\per\second} se corre \SI{7.8}{\milli\metre}
+mientras el sensor integra, y el centroide queda sesgado en la dirección del movimiento. Con
+\SI{5}{\milli\second} ese arrastre baja a \SI{2.5}{\milli\metre}, a cambio de necesitar más
+iluminación.
+
+Para pasar de píxeles a milímetros se calibra una homografía
+$\mathbf{H}_{\mathrm{px}\to\mathrm{mm}}$ con las esquinas exteriores de las cuatro marcas grabadas
+en el plato, que forman un cuadrado de \SI{290}{\milli\metre} (el plato mide
+\SI{300}{\milli\metre} y las marcas están a \SI{5}{\milli\metre} del borde). El procesamiento se
+recorta a la región delimitada por esas marcas con un margen de \SI{25}{px}. El recorte se pasa a
+HSV y se umbraliza con los límites calibrados, se aplican apertura y cierre con un núcleo de
+$5\times5$ para quitar ruido puntual y cerrar los huecos del brillo especular, y los contornos
+candidatos se filtran por área, entre \num{0.35} y \num{2.50} veces el área nominal
+$\pi r_{\mathrm{px}}^{2}$, y por circularidad, $4\pi A/P^{2} \ge \num{0.70}$. Del contorno que
+pasa se toma el centroide con los momentos espaciales, se proyecta con la homografía y se traslada
+el origen al centro del plato.
+
+La homografía calibra el plano de la cara superior del plato, pero el centro de la bola está un
+radio por encima de ese plano, así que la medida sale escalada hacia afuera. Con la cámara sobre
+el eje central el efecto es exactamente un factor de escala y la posición real se recupera con
+
+\begin{equation}
+(x_m,\,y_m) = \frac{H_{\mathrm{cam}} - r_b}{H_{\mathrm{cam}}}\,(x_{\mathrm{hom}},\,y_{\mathrm{hom}}),
+\label{eq:paralaje}
+\end{equation}
+
+donde $H_{\mathrm{cam}} = \SI{450}{\milli\metre}$ es la altura del lente sobre el plato
+horizontal. Los ensayos de las Secciones~VI y VII se hicieron con una bola de ping pong de
+\SI{35}{\milli\metre}, con lo que $r_b = \SI{17.5}{\milli\metre}$ y el factor vale \num{0.961},
+unos \SI{5}{\milli\metre} de corrección en el borde del área útil; el modelo nominal de la
+Sección~II-A usa la bola de PLA de \SI{40}{\milli\metre} con la que se identificó
+($r_b = \SI{20}{\milli\metre}$). Las lecturas que caen fuera del área útil más un margen de
+\SI{25}{\milli\metre} se descartan. Esta corrección es estática y no reemplaza la proyección que
+aparece con el plato inclinado, que es la relación $\Xm = x - h\,\theta$ de la Sección~II-A.
+
+La cámara entrega solo la posición y el controlador necesita además la velocidad. Derivar
+numéricamente y filtrar agregaría atraso al lazo, que es el recurso más escaso, así que la
+velocidad se estima con un filtro de Kalman lineal discreto de dos dimensiones, con modelo de
+velocidad constante y aceleración no modelada. El estado y la medición son
+
+\begin{equation}
+\mathbf{x}_k = \begin{bmatrix} x_k & y_k & v_{x,k} & v_{y,k}\end{bmatrix}^{T},
+\qquad
+\mathbf{z}_k = \mathbf{C}\,\mathbf{x}_k,
+\end{equation}
+
+con $\mathbf{C} = \begin{bmatrix}\mathbf{I}_2 & \mathbf{0}_{2\times2}\end{bmatrix}$. El intervalo
+real entre capturas no es constante: la Tabla~\ref{tab:caracterizacion} lo midió en
+\SI{33.25}{\milli\second} con una desviación de \SI{1.9}{\milli\second}. Por eso, en lugar de usar
+$\Ts$ fijo, en cada cuadro se mide $\Delta t_k$ con un reloj monotónico y se rearman la matriz de
+transición y la covarianza del ruido de proceso,
+
+\begin{equation}
+\mathbf{F}(\Delta t_k) =
+\begin{bmatrix}
+\mathbf{I}_2 & \Delta t_k\,\mathbf{I}_2 \\
+\mathbf{0}   & \mathbf{I}_2
+\end{bmatrix},
+\qquad
+\mathbf{Q}(\Delta t_k) = \sigma_a^{2}
+\begin{bmatrix}
+\dfrac{\Delta t_k^{4}}{4}\,\mathbf{I}_2 & \dfrac{\Delta t_k^{3}}{2}\,\mathbf{I}_2 \\[8pt]
+\dfrac{\Delta t_k^{3}}{2}\,\mathbf{I}_2 & \Delta t_k^{2}\,\mathbf{I}_2
+\end{bmatrix}.
+\label{eq:kalmanFQ}
+\end{equation}
+
+La predicción se ejecuta en todos los cuadros. Si hay una detección válida se corrige con
+$\mathbf{R} = \sigma_m^{2}\,\mathbf{I}_2$ y la ganancia
+
+\begin{equation}
+\mathbf{K}_k = \mathbf{P}_{k|k-1}\mathbf{C}^{T}
+\left(\mathbf{C}\,\mathbf{P}_{k|k-1}\mathbf{C}^{T} + \mathbf{R}\right)^{-1}.
+\end{equation}
+
+La primera medición válida inicializa la posición con velocidad nula, para no inventar un
+transitorio al colocar la bola. Si la detección falla, el filtro sigue prediciendo hasta
+\num{5} cuadros, unos \SI{167}{\milli\second}, y recién entonces declara que no hay bola,
+reinicia la covarianza y avisa a la ESP32.
+
+Las dos desviaciones del filtro se fijaron así. Para $\sigma_a$ se tomó
+\SI{500}{\milli\metre\per\second\squared}, por debajo del límite físico: la mayor aceleración que
+el plato puede imponer es $c\,g\sin\theta$, unos \SI{1700}{\milli\metre\per\second\squared} para
+$\theta = \SI{14}{\degree}$. Para $\sigma_m$ se usó \SI{1}{\milli\metre}, que es casi diez veces
+el ruido con la bola quieta de la Tabla~\ref{tab:caracterizacion}. La razón es que ese ruido no es
+el único error de la medición: al inclinarse el plato, la medida se corre unos
+\SI{1.2}{\milli\metre} por grado, que es la proyección $\Xm = x - h\,\theta$ con
+$h = \SI{69}{\milli\metre}$, y eso no está en el modelo del filtro. Con
+$\sigma_m = \SI{0.11}{\milli\metre}$ el filtro los interpreta como movimiento real de la bola, la
+velocidad estimada los sigue y en simulación el lazo oscila con el plato moviéndose al máximo de
+velocidad cuadro a cuadro, con desviaciones de la bola de \num{40} a \SI{70}{\milli\metre}. Con
+\SI{1}{\milli\metre} el lazo queda estable, a costa de un filtro más lento. Las ganancias del
+controlador se diseñaron con estos dos valores (Tabla~\ref{tab:controlador}), así que cambiarlos
+obliga a rediseñar.
 
 \subsection{Caracterización del sensor y del actuador}
 
@@ -136,7 +240,7 @@ habían estimado para el diseño. La relación entre el ángulo del servo y el d
 asimétrica y con una pendiente cerca de 1,4 veces la del diseño, así que el firmware convierte
 la inclinación pedida en comando del servo con la tabla medida y no con la cinemática del diseño.
 Con esa tabla, el peor eje alcanza unos $\pm\SI{11.3}{\degree}$, y la saturación del controlador
-se fijó en $\thlim = \SI{10}{\degree}$. La tabla vigente es la v3, medida el 2026-11-09 después
+se fijó en $\thlim = \SI{10}{\degree}$. La tabla vigente es la v3, medida después
 de reajustar los brazos de los servos.
 
 \subsection{Identificación experimental}
@@ -203,7 +307,7 @@ siguiente se recuperó, pero con el neutro corrido unos \SI{-1.7}{\degree}.
 Cada modelo identificado se validó con un ensayo distinto del usado para ajustarlo: desde la
 posición y la velocidad de los primeros seis cuadros de cada ventana se predijeron los
 \SI{0.8}{\second} siguientes sin reajustar parámetros. La Tabla~\ref{tab:validacion} compara el
-modelo identificado con el nominal de la Etapa~A para el ensayo más reciente.
+modelo identificado con el del diseño (Sección~II-A) para el ensayo más reciente.
 
 \begin{table}[!t]
 \caption{Validación del modelo identificado con \texttt{151156} sobre los datos de
@@ -240,7 +344,7 @@ pierde los movimientos pequeños dentro del juego mecánico.
 Se seleccionó como modelo nominal el identificado con el ensayo \texttt{151156}, por tres
 razones. Corresponde al estado del prototipo con el que se hicieron las últimas pruebas, con la
 pelota de ping pong y los servos después de la lubricación. Fue validado con un ensayo
-independiente, donde predijo mejor que el modelo de la Etapa~A en los dos ejes. Y sus parámetros
+independiente, donde predijo mejor que el modelo del diseño en los dos ejes. Y sus parámetros
 salen de una sola identificación, sin promediar modelos de ensayos distintos. Con el retardo
 común de \SI{270}{\milli\second} que eligió la grilla, el modelo nominal por eje es
 
@@ -262,15 +366,16 @@ que es lo que indica la autocorrelación del residuo.
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=1 by 2, vertical sep=0.5cm}, estilo, height=2.9cm,
-                  xmin=0, xmax=155, xticklabels={}, unbounded coords=jump]
-\nextgroupplot[ylabel={$x$ (\si{\milli\metre})}, legend pos=north east, legend columns=3]
+                  xmin=0, xmax=155, unbounded coords=jump]
+\nextgroupplot[ylabel={$x$ (\si{\milli\metre})}, xticklabels={}, legend columns=3,
+               legend style={at={(0.5,1.04)}, anchor=south, draw=none, fill=none}]
   \addplot[cAzul, line width=0.9pt, restrict expr to domain={\thisrow{eje}}{1:1}]
     table[col sep=comma, x=k, y=x_med_mm] {\G/B3_validacion_ventanas.csv};
   \addplot[cVerde, dashed, restrict expr to domain={\thisrow{eje}}{1:1}]
     table[col sep=comma, x=k, y=x_ident_mm] {\G/B3_validacion_ventanas.csv};
   \addplot[cRojo, densely dotted, restrict expr to domain={\thisrow{eje}}{1:1}]
     table[col sep=comma, x=k, y=x_nom_mm] {\G/B3_validacion_ventanas.csv};
-  \legend{Medida, Identificado, Etapa~A}
+  \legend{Medida, Identificado, Diseño}
 \nextgroupplot[ylabel={Residuo (\si{\milli\metre})}, xlabel={Muestra (6 ventanas de \SI{0.8}{\second})}]
   \addplot[cVerde, restrict expr to domain={\thisrow{eje}}{1:1}]
     table[col sep=comma, x=k, y=res_ident_mm] {\G/B3_validacion_ventanas.csv};
@@ -278,7 +383,8 @@ que es lo que indica la autocorrelación del residuo.
 \end{groupplot}
 \end{tikzpicture}
 \caption{Validación del modelo nominal en el eje X: primeras seis ventanas del ensayo
-\texttt{112242}, que no se usó para identificar. Arriba, medición y predicciones; abajo, residuo
-del modelo identificado.}
+\texttt{112242}, que no se usó para identificar. Arriba, la medición frente a la predicción del
+modelo identificado y a la del modelo del diseño de la Sección~II-A; abajo, el residuo del modelo
+identificado.}
 \label{fig:validacion}
 \end{figure}

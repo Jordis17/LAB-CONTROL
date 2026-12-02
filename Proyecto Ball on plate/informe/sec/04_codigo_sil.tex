@@ -17,25 +17,25 @@ parámetros como bloques \texttt{Constant} y un solo bloque con la ley; la plant
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.68\columnwidth]{figuras/Controller_BoP_slx.png}
+\includegraphics[width=\columnwidth]{figuras/Controller_BoP_slx.png}
 \caption{Modelo \texttt{Controller\_BoP.slx} (vista generada por Simulink): las cuatro entradas
 de la interfaz, los ocho parámetros calibrables como bloques \texttt{Constant} y el bloque
 \texttt{ley\_control}, que implementa \eqref{eq:ley}.}
 \label{fig:controller}
 \end{figure}
 
-De la configuración de generación de código solo importan cuatro puntos para entender la
+La configuración de generación de código fue la siguiente, en lo que afecta a la
 implementación. Se usó el destino \texttt{ert.tlc} de Embedded Coder con interfaz
 \emph{Reusable function}, para que el estado viaje en una estructura y cada eje tenga la suya
 \cite{mw_codegen}. Los datos son \texttt{double}. Los ocho parámetros del controlador son
 \texttt{Simulink.Parameter} con clase de almacenamiento \texttt{ExportedGlobal}, así que quedan
 como variables globales calibrables. Y el hardware se configuró como un procesador genérico de
 \SI{32}{bits} \emph{little-endian}, con división entera que redondea hacia cero, que es lo que
-permitió compilar el mismo código en la PC (SIL) y en la ESP32 (PIL). El Code Generation Advisor
+permitió compilar el mismo código en la PC (SIL) y en la ESP32 (PIL). El \emph{Code Generation Advisor}
 dio \num{0} resultados Fail, \num{5} advertencias y \num{26} verificaciones aprobadas; las
 advertencias se revisaron y justificaron una por una, sin usar correcciones automáticas.
 
-Las cinco advertencias fueron: los objetivos de generación del Advisor no coincidían con los
+Las cinco advertencias fueron: los objetivos de generación del \emph{Advisor} no coincidían con los
 fijados en el modelo (eficiencia y trazabilidad), lo que es informativo; el diagnóstico de nombres
 duplicados de \emph{Data Store} no está en error, y el modelo no usa \emph{Data Stores}; el orden
 de bytes y el redondeo de la división entera no estaban definidos, lo que se corrigió con la
@@ -51,7 +51,7 @@ uno con saturación, la diferencia entre el modelo y la ley usada en el MIL fue 
 en $\thc$, $I$ y \texttt{saturado}. Además, en
 \texttt{BoP\_Code\_preparation.slx} se cerró el lazo del MIL de Simulink con
 \texttt{Controller\_BoP.slx} como bloque \texttt{Model}: en los ensayos de requisitos y de
-empujón dio exactamente lo mismo que la rama con anti-windup del MIL (diferencia cero en $\thc$,
+impulso dio exactamente lo mismo que la rama con anti-windup del MIL (diferencia cero en $\thc$,
 $I$, $\xh$ y \texttt{saturado} en 196 y 181 cuadros). Después se inspeccionó el código generado. La
 Tabla~\ref{tab:codigo} resume la correspondencia.
 
@@ -100,13 +100,15 @@ $\Delta x = x_{\mathrm{SIL}} - x_{\mathrm{Normal}}$.
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[estilo, height=3.2cm, xmin=0, xmax=9, ylabel={Diferencia}, xlabel={Tiempo (\si{\second})}, ymin=-1, ymax=1,
-               legend pos=north east, legend columns=2]
+\begin{axis}[estilo, height=3.2cm, xmin=0, xmax=9,
+             ylabel={Diferencia (\si{\radian} o \si{\milli\metre})},
+             xlabel={Tiempo (\si{\second})}, ymin=-1, ymax=1, legend columns=2,
+             legend style={at={(0.5,1.04)}, anchor=south, draw=none, fill=none}]
   \addplot[cRojo] table[col sep=comma, x=t_s, y=dif_thx] {\G/F1_comparacion.csv};
   \addplot[cVerde, dashed] table[col sep=comma, x=t_s, y=dif_x] {\G/F1_comparacion.csv};
   \addplot[cNaranja, densely dotted, line width=1.1pt] table[col sep=comma, x=t_s, y=dif_thx] {\G/G5_comparacion.csv};
   \addplot[cAzul, dashdotted] table[col sep=comma, x=t_s, y=dif_x] {\G/G5_comparacion.csv};
-  \legend{SIL $\Delta\theta_x$ (\si{\radian}), SIL $\Delta x$ (\si{\milli\metre}), PIL $\Delta\theta_x$, PIL $\Delta x$}
+  \legend{SIL $\Delta\theta_x$, SIL $\Delta x$, PIL $\Delta\theta_x$, PIL $\Delta x$}
 \end{axis}
 \end{tikzpicture}
 \caption{Diferencias SIL $-$ Normal y PIL $-$ Normal (G5) en el banco de lazo cerrado,
@@ -116,7 +118,7 @@ idénticamente nulas en las \num{271} muestras.}
 
 En las \num{271} muestras y en las diez señales comparadas ($\thc$, $I$ y \texttt{saturado} de
 cada eje, y $\xh$, $x$, $y$ de la planta) la diferencia máxima y el RMSE fueron cero, con igualdad
-exacta (Tabla~\ref{tab:silpil}). La prueba satisface el criterio de equivalencia. SIL verifica
+exacta (Tabla~\ref{tab:silpil}). SIL verifica
 que el código generado, compilado en la PC, calcula lo mismo que el modelo dentro del lazo
 cerrado. No verifica que funcione en la ESP32, ni con su compilador y su aritmética, ni con la
 planta real. Además, este ensayo no lleva el controlador a la saturación; esa rama del código se
