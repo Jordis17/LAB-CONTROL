@@ -1,4 +1,4 @@
-ETAPA B - B3_identificar_lazo_cerrado_BoP   (2026-12-01 19:20:01)
+ETAPA B - B3_identificar_lazo_cerrado_BoP   (2026-12-01 20:21:56)
 
 Logs:
   sesion_20261113_151156.csv       ident 18007 cuadros, 98 ventanas, th: -6.2 a 4.3 deg
