@@ -1,0 +1,5 @@
+modelo,eje,c,b_mm_s2,desnivel_deg,tau_s,f_mm_s2
+identificado,X,0.181472,-52.1651,-1.6791,0.270,26.766
+identificado,Y,0.281829,-72.6114,-1.5050,0.270,57.0015
+nominal,X,0.714286,0,0.0000,0.075,0
+nominal,Y,0.714286,0,0.0000,0.075,0

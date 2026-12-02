@@ -1,4 +1,4 @@
-ETAPA B - B3_identificar_lazo_cerrado_BoP   (2026-11-13 21:29:13)
+ETAPA B - B3_identificar_lazo_cerrado_BoP   (2026-12-01 18:41:49)
 
 Logs:
   sesion_20261113_151156.csv       ident 18007 cuadros, 98 ventanas, th: -6.2 a 4.3 deg
@@ -19,7 +19,6 @@ Validacion (logs "valid"): x0 y v0 con los primeros 6 cuadros de cada ventana y 
   identificado eje Y: RMSE 13.67 mm, MAE 9.09, sesgo +6.99, R2 0.904, FIT 69.1 %, autocorr(1) 0.89, tendencia +0.001 mm/muestra
   nominal      eje X: RMSE 16.48 mm, MAE 9.80, sesgo -2.10, R2 0.887, FIT 66.4 %, autocorr(1) 0.91, tendencia +0.003 mm/muestra
   nominal      eje Y: RMSE 21.91 mm, MAE 14.93, sesgo -12.05, R2 0.755, FIT 50.5 %, autocorr(1) 0.88, tendencia -0.000 mm/muestra
-(sin grafica: no hay entorno grafico)
 
 Notas: c es la rodadura EFECTIVA (incluye la ganancia real de la tabla servo->plato).
 Un c negativo en un eje indica el signo de ese eje invertido (SIGNO_VIS o INVERT_Y).

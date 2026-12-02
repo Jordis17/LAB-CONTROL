@@ -1,4 +1,4 @@
-ETAPA C - C2_disenar_LQR_BoP   (2026-11-30 14:51:50)
+ETAPA C - C2_disenar_LQR_BoP   (2026-12-01 18:43:24)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === 1. Modelo discreto de diseno ===
@@ -6,13 +6,13 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   ZOH exacto con Ts = 0.0333 s: d = 4 entradas pasadas en el estado (tau_d = 3*Ts + 0.0150 s)
   Estado aumentado (7): e_mm, v_mm_s, u_k-4_rad, u_k-3_rad, u_k-2_rad, u_k-1_rad, z_mm_s
   A =
-              1     0.03333      -2.715      -1.178           0           0           0
-              0           1      -105.1      -128.5           0           0           0
-              0           0           0           1           0           0           0
-              0           0           0           0           1           0           0
-              0           0           0           0           0           1           0
-              0           0           0           0           0           0           0
-        0.03333           0           0           0           0           0           1
+              1     0.03333      -2.715      -1.178           0           0           0 
+              0           1      -105.1      -128.5           0           0           0 
+              0           0           0           1           0           0           0 
+              0           0           0           0           1           0           0 
+              0           0           0           0           0           1           0 
+              0           0           0           0           0           0           0 
+        0.03333           0           0           0           0           0           1 
   B = [0 0 0 0 0 1 0 ]'
 
 === 2. Grilla de pesos: margenes del lazo lineal (planta Etapa A + retardo 0.075 s + Kalman) ===
@@ -47,7 +47,7 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   K = [-0.00141694 -0.000821163 0.0852143 0.18154 0.170915 0.160499 -0.000804878 ]   (u = -K*s, en rad y unidades del estado)
   En grados: Ke = 0.08118 deg/mm, Kv = 0.04705 deg/(mm/s), Kz = 0.046116 deg/(mm s)
   Peso de las entradas pasadas (predictor), de u[k-4] a u[k-1]: [0.0852 0.1815 0.1709 0.1605 ] (adimensional)
-  Polos de lazo cerrado del modelo de diseno: -0.0000+0.0000j  -0.0000+0.0000j  -0.0000-0.0000j  0.0000+0.0000j  0.9369+0.0459j  0.9369-0.0459j  0.9657+0.0000j
+  Polos de lazo cerrado del modelo de diseno: -0.0000+0.0000j  -0.0000+0.0000j  -0.0000-0.0000j  0.0000+0.0000j  0.9369+0.0459j  0.9369-0.0459j  0.9657+0.0000j  
     (radio maximo 0.9657; equivalentes continuos: 1.05 2.42 2.42 297.99 301.70 301.70 312.55  rad/s)
   Comprobacion con dlqr (Control System Toolbox): max|K - K_dlqr| = 2.11e-13
 
@@ -82,5 +82,5 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   Nota: los casos "identificado" cambian solo c y el retardo en el modelo lineal; la zona
   muerta y la holgura del prototipo no entran en este analisis.
 
-Controlador guardado en ...\LAB-CONTROL\etapaC\resultados\C2_controlador_LQR.mat (variable Ctrl)
+Controlador guardado en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaC\resultados\C2_controlador_LQR.mat (variable Ctrl)
 FIN C2

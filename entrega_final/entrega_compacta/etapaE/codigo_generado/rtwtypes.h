@@ -9,7 +9,7 @@
  *
  * Model version                  : 1.2
  * Simulink Coder version         : 26.1 (R2026a) 20-Nov-2025
- * C/C++ source code generated on : Fri Nov  6 10:38:38 2026
+ * C/C++ source code generated on : Tue Dec  1 18:50:30 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: Generic->32-bit Embedded Processor
@@ -48,7 +48,7 @@
 /*=======================================================================*
  * Host information
  *   Number of bits:     char:   8    short:   16    int:  32
- *                       long:  64
+ *                       long:  32
  *                       long long:  64
  *                       native word size:  64
  *=======================================================================*/

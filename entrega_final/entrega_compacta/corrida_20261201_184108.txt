@@ -1,0 +1,12 @@
+
+===========================================================
+ Corrida de verificacion  01-Dec-2026 18:41:08
+ Proyecto   : C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta
+ Referencia : C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final
+ Grupos     : basico, simulink, codigo
+===========================================================
+
+
+-----------------------------------------------------------
+[1/12] A1_modelo_no_lineal_BoP   (grupo basico)
+-----------------------------------------------------------

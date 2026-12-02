@@ -1,4 +1,4 @@
-ETAPA D - D2_MIL_LQR_BoP   (2026-11-30 14:53:38)
+ETAPA D - D2_MIL_LQR_BoP   (2026-12-01 18:44:58)
 26.1.0.3312084 (R2026a) Update 4
 PID (C1): Kp = 0.03412 deg/mm, Kd = 0.02588 deg/(mm/s), Ki = 0.02275 deg/(mm s), integracion condicional
 LQR (C2): Ke = 0.08118 deg/mm, Kv = 0.04705 deg/(mm/s), Kz = 0.046116 deg/(mm s), d = 4 entradas pasadas
@@ -66,5 +66,5 @@ Los dos: th_lim = 10.0 deg, Kalman sigma_a = 500, sigma_m = 1, servo omega_n = 5
   c = 0,2 y retardo 0,3 s     PID     NaN    65.4    0.45      101.5      NO CUMPLE
   c = 0,2 y retardo 0,3 s     LQR     NaN    69.4   32.03      103.3      NO CUMPLE
 
-Resultados en ...\LAB-CONTROL\etapaD\resultados
+Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaD\resultados
 FIN D2

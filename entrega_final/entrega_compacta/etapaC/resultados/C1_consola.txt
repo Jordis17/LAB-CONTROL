@@ -1,5 +1,5 @@
-ETAPA C - C1_disenar_controlador_BoP   (2026-11-06 09:36:47)
-MATLAB 26.1.0.3346908 (R2026a) Update 5
+ETAPA C - C1_disenar_controlador_BoP   (2026-12-01 18:42:50)
+MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === Parametros de la planta (A0_parametros_BoP) ===
   g            =   9810.0 mm/s^2
@@ -97,5 +97,5 @@ MATLAB 26.1.0.3346908 (R2026a) Update 5
   integracion condicional (solo con la bola quieta 4 cuadros) conserva la respuesta
   del PD y corrige el desnivel.
 
-Controlador guardado en /home/ablopez@estudiantes.ie.tec.ac.cr/Downloads/git/LAB_Control/LAB-CONTROL/etapaC/resultados/C1_controlador.mat (variable Ctrl)
+Controlador guardado en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaC\resultados\C1_controlador.mat (variable Ctrl)
 FIN C1
