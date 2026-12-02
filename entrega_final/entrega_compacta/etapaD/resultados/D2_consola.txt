@@ -1,4 +1,4 @@
-ETAPA D - D2_MIL_LQR_BoP   (2026-12-01 18:44:58)
+ETAPA D - D2_MIL_LQR_BoP   (2026-12-01 19:22:13)
 26.1.0.3312084 (R2026a) Update 4
 PID (C1): Kp = 0.03412 deg/mm, Kd = 0.02588 deg/(mm/s), Ki = 0.02275 deg/(mm s), integracion condicional
 LQR (C2): Ke = 0.08118 deg/mm, Kv = 0.04705 deg/(mm/s), Kz = 0.046116 deg/(mm s), d = 4 entradas pasadas

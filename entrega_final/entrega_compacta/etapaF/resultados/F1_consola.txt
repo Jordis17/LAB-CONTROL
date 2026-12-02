@@ -1,4 +1,4 @@
-ETAPA F - F1_comparar_Normal_SIL_BoP   (2026-12-01 18:51:09)
+ETAPA F - F1_comparar_Normal_SIL_BoP   (2026-12-01 19:25:33)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
   Ctrl_X_Normal  modo: Normal
   Ctrl_Y_Normal  modo: Normal
@@ -7,148 +7,15 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
 Simulando (la primera vez compila el codigo SIL)...
 ### Searching for referenced models in model 'BoP_Test_SIL'.
 ### Total of 1 models to build.
-### Starting serial code generation build.
-### Model reference code generation target (Controller_BoP.c) for model Controller_BoP was out of date. Controller_BoP.c did not exist.
-### Starting build procedure for: Controller_BoP
-### Generating code and artifacts to 'Model specific' folder structure
-### Generating code into build folder: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP
-### Invoking Target Language Compiler on Controller_BoP.rtw
-### Using System Target File: C:\Program Files\MATLAB\R2026a\rtw\c\ert\ert.tlc
-### Loading TLC function libraries
-.......
-### Generating TLC interface API for custom data
-.
-### Initial pass through model to cache user defined code
-.
-### Caching model source code
-..................................................
-### Writing header file Controller_BoP_types.h
-### Writing source file Controller_BoP.c
-### Writing header file Controller_BoP_private.h
-### Writing header file Controller_BoP.h
-.
-### Writing header file rtwtypes.h
-### Writing header file rtGetNaN.h
-### Writing source file rtGetNaN.c
-### Writing header file rt_nonfinite.h
-.
-### Writing source file rt_nonfinite.c
-.
-### TLC code generation complete (took 3.288s).
-### Creating HTML report file <a href="matlab:rtw.report.open('Controller_BoP','C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP')">index.html</a>
-### Saving binary information cache.
-### Using toolchain: MinGW64 | gmake (64-bit Windows)
-### Creating 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\_sharedutils\sil\hostobj\rtwshared.mk' ...
-### Building 'rtwshared': "%MINGW_ROOT%\mingw32-make.exe"  -j 4 -l 6 -Oline -f rtwshared.mk all
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\_sharedutils\sil\hostobj>call "setup_mingw.bat"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\_sharedutils\sil\hostobj>set "MINGW_ROOT=C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\_sharedutils\sil\hostobj>cd .  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\_sharedutils\sil\hostobj>if "all" == "" ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f rtwshared.mk all )  else ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f rtwshared.mk all )  
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DINTEGER_CODE=0  -DPORTABLE_WORDSIZES  @rtwshared_comp.rsp -o "rtGetNaN.obj" "C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/_sharedutils/rtGetNaN.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DINTEGER_CODE=0  -DPORTABLE_WORDSIZES  @rtwshared_comp.rsp -o "rt_nonfinite.obj" "C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/_sharedutils/rt_nonfinite.c"
-### Creating static library "./rtwshared.lib" ... 
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/ar" ruvs  ./rtwshared.lib @rtwshared.rsp
-C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/ar: creating ./rtwshared.lib 
-a - rtGetNaN.obj 
-a - rt_nonfinite.obj 
-### Created: "./rtwshared.lib" 
-### Successfully generated all binary outputs. 
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\_sharedutils\sil\hostobj>exit /B 0  
-### Using toolchain: MinGW64 | gmake (64-bit Windows)
-### Creating 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\hostobj\Controller_BoP.mk' ...
-### Building 'Controller_BoP_rtwlib': "%MINGW_ROOT%\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP.mk all
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\hostobj>call "setup_mingw.bat"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\hostobj>set "MINGW_ROOT=C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\hostobj>cd .  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\hostobj>if "all" == "" ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP.mk all )  else ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP.mk all )  
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "Controller_BoP.obj" "C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/Controller_BoP/Controller_BoP.c"
-### Creating static library "./Controller_BoP_rtwlib.lib" ... 
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/ar" ruvs  ./Controller_BoP_rtwlib.lib @Controller_BoP.rsp
-C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/ar: creating ./Controller_BoP_rtwlib.lib 
-a - Controller_BoP.obj 
-### Created: "./Controller_BoP_rtwlib.lib" 
-### Successfully generated all binary outputs. 
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\hostobj>exit /B 0  
-### Successful completion of build procedure for: Controller_BoP
+### Model reference code generation target for Controller_BoP is up to date.
 
 Build Summary
 
-Model reference code generation targets:
-
-Model           Build Reason                              Status                        Build Duration
-======================================================================================================
-Controller_BoP  Target (Controller_BoP.c) did not exist.  Code generated and compiled.  0h 0m 19.867s
-
-1 of 1 models built (0 models already up to date)
-Build duration: 0h 0m 21.795s
+0 of 1 models built (1 models already up to date)
+Build duration: 0h 0m 1.5923s
 ### Preparing to start SIL simulation ...
-Building with 'MinGW64 Compiler (C)'.
-MEX completed successfully.
-### Using toolchain: MinGW64 | gmake (64-bit Windows)
-### Creating 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib\Controller_BoP_ca.mk' ...
-### Building 'Controller_BoP_ca': "%MINGW_ROOT%\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP_ca.mk all
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib>call "setup_mingw.bat"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib>set "MINGW_ROOT=C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib>cd .  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib>if "all" == "" ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP_ca.mk all )  else ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP_ca.mk all )  
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DINTEGER_CODE=0  -DCA_CHECK_FLOATING_POINT_ENABLED=1 -DCA_CHECK_LONG_LONG_ENABLED=0 -DCA_CHECK_DYNAMIC_MEMORY=0 -DCA_MODEL_SPECIFIC_CHECKS_ENABLED=1 -DCA_NONTUNABLE_ENUM_CHECKS_ENABLED=1 -DCA_CHECK_DAZ_ENABLED=1 -DPORTABLE_WORDSIZES  @Controller_BoP_ca_comp.rsp -o "coder_assumptions_flt.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/coder_assumptions_flt.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DINTEGER_CODE=0  -DCA_CHECK_FLOATING_POINT_ENABLED=1 -DCA_CHECK_LONG_LONG_ENABLED=0 -DCA_CHECK_DYNAMIC_MEMORY=0 -DCA_MODEL_SPECIFIC_CHECKS_ENABLED=1 -DCA_NONTUNABLE_ENUM_CHECKS_ENABLED=1 -DCA_CHECK_DAZ_ENABLED=1 -DPORTABLE_WORDSIZES  @Controller_BoP_ca_comp.rsp -o "Controller_BoP_ca.obj" "C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/Controller_BoP/coderassumptions/Controller_BoP_ca.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DINTEGER_CODE=0  -DCA_CHECK_FLOATING_POINT_ENABLED=1 -DCA_CHECK_LONG_LONG_ENABLED=0 -DCA_CHECK_DYNAMIC_MEMORY=0 -DCA_MODEL_SPECIFIC_CHECKS_ENABLED=1 -DCA_NONTUNABLE_ENUM_CHECKS_ENABLED=1 -DCA_CHECK_DAZ_ENABLED=1 -DPORTABLE_WORDSIZES  @Controller_BoP_ca_comp.rsp -o "coder_assumptions_hwimpl.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/coder_assumptions_hwimpl.c"
-### Creating static library "./Controller_BoP_ca.lib" ... 
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/ar" ruvs  ./Controller_BoP_ca.lib @Controller_BoP_ca.rsp
-C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/ar: creating ./Controller_BoP_ca.lib 
-a - coder_assumptions_hwimpl.obj 
-a - coder_assumptions_flt.obj 
-a - Controller_BoP_ca.obj 
-### Created: "./Controller_BoP_ca.lib" 
-### Successfully generated all binary outputs. 
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib>exit /B 0  
-### Using toolchain: MinGW64 | gmake (64-bit Windows)
-### Creating 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\Controller_BoP.mk' ...
-### Building 'Controller_BoP': "%MINGW_ROOT%\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP.mk all
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil>call "setup_mingw.bat"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil>set "MINGW_ROOT=C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin"  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil>cd .  
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil>if "all" == "" ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP.mk all )  else ("C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin\mingw32-make.exe"  -j 4 -l 6 -Oline -f Controller_BoP.mk all )  
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "sil_main.obj" "C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/Controller_BoP/sil/sil_main.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "xil_interface.obj" "C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/Controller_BoP/sil/xil_interface.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "xil_interface_lib.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/xil_interface_lib.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "xil_data_stream.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/xil_data_stream.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "xil_services.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/xil_services.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "xilcomms_rtiostream.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/xilcomms_rtiostream.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "xil_rtiostream.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/xil_rtiostream.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "rtiostream_utils.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/coder/rtiostream/src/utils/rtiostream_utils.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "target_io.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/target_io.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "coder_assumptions_app.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/coder_assumptions_app.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "coder_assumptions_data_stream.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/coder_assumptions_data_stream.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "coder_assumptions_rtiostream.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/rtw/targets/pil/c/coder_assumptions_rtiostream.c"
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/gcc" -c -fwrapv -m64 -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow -O0 -DCODER_ASSUMPTIONS_ENABLED=1 -DXIL_SIGNAL_HANDLER=1 -DSIL_DISABLE_SUBNORMAL_SUPPORT=0 -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=1 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0  -DTID01EQ=0 -DPORTABLE_WORDSIZES -DRTIOSTREAM_RX_BUFFER_BYTE_SIZE=50000 -DRTIOSTREAM_TX_BUFFER_BYTE_SIZE=50000 -DMEM_UNIT_BYTES=1 -DMemUnit_T=uint8_T -DMODEL=Controller_BoP -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0  @Controller_BoP_comp.rsp -o "rtiostream_tcpip.obj" "C:/PROGRA~1/MATLAB/R2026a/toolbox/coder/rtiostream/src/rtiostreamtcpip/rtiostream_tcpip.c"
-### Creating standalone executable "./Controller_BoP.exe" ... 
-"C:\PROGRA~3\MATLAB\SUPPOR~1\R2026a\3P778C~1.INS\MINGW_~1.INS\bin/g++" -static -m64 -o ./Controller_BoP.exe @Controller_BoP.rsp -Wl,--start-group @Controller_BoP_ref.rsp C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/_sharedutils/sil/hostobj/rtwshared.lib C:/Claude/LABCON~1/LAB-CO~1/ENTREG~1/ENTREG~1/etapaF/build/slprj/ert/Controller_BoP/coderassumptions/pwslib/Controller_BoP_ca.lib  -lws2_32 -Wl,--end-group
-### Created: "./Controller_BoP.exe" 
-### Successfully generated all binary outputs. 
- 
-C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil>exit /B 0  
-### Updating code generation report with SIL files ...
+### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\coderassumptions\pwslib\Controller_BoP_ca.lib is up to date.
+### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaF\build\slprj\ert\Controller_BoP\sil\Controller_BoP.exe is up to date.
 ### Starting SIL simulation for component: Controller_BoP
 ### Starting SIL simulation for component: Controller_BoP
 ### Application stopped

@@ -1,4 +1,4 @@
-ETAPA C - C2_disenar_LQR_BoP   (2026-12-01 18:43:24)
+ETAPA C - C2_disenar_LQR_BoP   (2026-12-01 19:20:58)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 
 === 1. Modelo discreto de diseno ===

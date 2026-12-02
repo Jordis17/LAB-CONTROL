@@ -1,4 +1,4 @@
-ETAPA E - E2_generar_codigo_BoP   (2026-12-01 18:50:09)
+ETAPA E - E2_generar_codigo_BoP   (2026-12-01 19:25:22)
 MATLAB 26.1.0.3312084 (R2026a) Update 4
 Configuracion de generacion:
   SystemTargetFile         ert.tlc
@@ -10,61 +10,99 @@ Configuracion de generacion:
   ObjectivePriorities      Execution efficiency, Traceability
   Solver                   FixedStepDiscrete
   FixedStep                Ts_ctrl
-### Unable to find Simulink cache file "Controller_BoP.slxc".
+### Skipped unpacking from Simulink cache file "Controller_BoP.slxc" because the relevant build artifacts on disk are up to date.
 ### Searching for referenced models in model 'Controller_BoP'.
 ### Total of 1 models to build.
 ### Starting build procedure for: Controller_BoP
 ### Generating code and artifacts to 'Model specific' folder structure
 ### Generating code into build folder: C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP_ert_rtw
-### Invoking Target Language Compiler on Controller_BoP.rtw
-### Using System Target File: C:\Program Files\MATLAB\R2026a\rtw\c\ert\ert.tlc
-### Loading TLC function libraries
-.......
-### Generating TLC interface API for custom data
-.
-### Initial pass through model to cache user defined code
-.
-### Caching model source code
-....................................................
-### Writing header file Controller_BoP_types.h
-### Writing source file Controller_BoP.c
-.
-### Writing header file Controller_BoP_private.h
-### Writing header file Controller_BoP.h
-### Writing header file rtwtypes.h
-### Writing header file rtGetNaN.h
-### Writing source file rtGetNaN.c
-.
-### Writing header file rt_nonfinite.h
-### Writing source file rt_nonfinite.c
-### Writing header file rt_defines.h
-### Writing source file ert_main.c
-.
-### TLC code generation complete (took 11.723s).
-### Creating HTML report file <a href="matlab:rtw.report.open('Controller_BoP','C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP_ert_rtw')">index.html</a>
-### Saving binary information cache.
-### Using toolchain: MinGW64 | gmake (64-bit Windows)
-### Creating 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP_ert_rtw\Controller_BoP.mk' ...
+### Generated code for 'Controller_BoP' is up to date because no structural, parameter or code replacement library changes were found.
+### Skipping makefile generation and compilation because C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP.exe is up to date.
 ### Successful completion of code generation for: Controller_BoP
-### Simulink cache artifacts for 'Controller_BoP' were created in 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP.slxc'.
 
 Build Summary
 
-Top model targets:
-
-Model           Build Reason                                         Status           Build Duration
-====================================================================================================
-Controller_BoP  Information cache folder or artifacts were missing.  Code generated.  0h 0m 46.619s
-
-1 of 1 models built (0 models already up to date)
-Build duration: 0h 0m 56.117s
+0 of 1 models built (1 models already up to date)
+Build duration: 0h 0m 7.5227s
 Codigo generado en C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\build\Controller_BoP_ert_rtw
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\data' from the MATLAB path for
+this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\derived\3p\ui\dojo' from
+the MATLAB path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\derived\3p\ui' from the
+MATLAB path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\derived\3p' from the
+MATLAB path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\derived' from the MATLAB
+path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\fonts' from the MATLAB
+path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\images' from the MATLAB
+path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\rights' from the MATLAB
+path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib\slcoderRpt' from the
+MATLAB path for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\lib' from the MATLAB path for
+this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html\pages' from the MATLAB path
+for this MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
+[Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado\html' from the MATLAB path for this
+MATLAB session.
+	See 'doc path' for more information.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
 [Warning: Removed 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\codigo_generado' from the MATLAB path for this
 MATLAB session.
 	See 'doc path' for more information.] 
 [> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('E2_generar_codigo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m', 71)" style="font-weight:bold">E2_generar_codigo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\etapaE\E2_generar_codigo_BoP.m',71,0)">line 71</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 108)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',108,0)">line 108</a>)
-In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 65)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',65,0)">line 65</a>)] 
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP>ejecutar', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 114)" style="font-weight:bold">correr_todo_BoP>ejecutar</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',114,0)">line 114</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('correr_todo_BoP', 'C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m', 69)" style="font-weight:bold">correr_todo_BoP</a> (<a href="matlab: opentoline('C:\Claude\LAB CONTROL\LAB-CONTROL\entrega_final\entrega_compacta\correr_todo_BoP.m',69,0)">line 69</a>)] 
 Copiados a codigo_generado/: Controller_BoP.c, Controller_BoP.h, Controller_BoP_private.h, Controller_BoP_types.h, ert_main.c, rtGetNaN.c, rtGetNaN.h, rt_defines.h, rt_nonfinite.c, rt_nonfinite.h, rtwtypes.h
 
 Inspeccion del codigo (Controller_BoP.c y Controller_BoP.h):
