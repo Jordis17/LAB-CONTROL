@@ -49,7 +49,7 @@ dtf = 1e-3;                  % s, paso de integracion
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(fullfile(carpeta,'funciones'), fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'));
+addpath(raiz, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'));
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'B3_consola.txt');
@@ -77,7 +77,7 @@ for i = 1:numel(E)
     if ~isfield(L,'tel_thx') || all(isnan(L.tel_thx))
         fprintf('  %-32s SIN telemetria (firmware sin tel_*): se descarta\n', E(i).archivo);  continue
     end
-    [th, atraso, coinc] = bop_util.b3_alinear_telemetria(L);
+    [th, atraso, coinc] = bop_comun.b3_alinear_telemetria(L);
     t = L.t - L.t(1);
     nw = round(W/median(diff(t)));
     % aceleracion medida por segunda diferencia (independiente del modelo), sobre
@@ -85,8 +85,8 @@ for i = 1:numel(E)
     % camara ve moverse la bola aunque no se mueva sobre el plato (paralaje).
     % Inclinacion aproximada en cada cuadro: la ultima orden recibida.
     thc = deg2rad(th);  thc(isnan(thc)) = 0;
-    xc = bop_util.b_corregir_inclinacion(SIGNO_VIS(1)*L.x_raw, thc(:,1), P);
-    yc = bop_util.b_corregir_inclinacion(SIGNO_VIS(2)*L.y_raw, thc(:,2), P);
+    xc = bop_comun.b_corregir_inclinacion(SIGNO_VIS(1)*L.x_raw, thc(:,1), P);
+    yc = bop_comun.b_corregir_inclinacion(SIGNO_VIS(2)*L.y_raw, thc(:,2), P);
     acc = zeros(L.n, 1);
     for q = 2:L.n-1
         h1 = t(q) - t(q-1);  h2 = t(q+1) - t(q);
@@ -202,7 +202,7 @@ else
                 modelos{m,1}, ej(e), M.rmse, M.mae, M.sesgo, M.r2, M.fit, M.acorr1, M.tendencia);
         end
     end
-    if ~isempty(R), bop_util.escribir_csv(fullfile(dirRes,'B3_validacion.csv'), {'log','ventana','eje','modelo','t_s','x_med_mm','x_pred_mm'}, R); end
+    if ~isempty(R), bop_comun.escribir_csv(fullfile(dirRes,'B3_validacion.csv'), {'log','ventana','eje','modelo','t_s','x_med_mm','x_pred_mm'}, R); end
 end
 fid = fopen(fullfile(dirRes,'B3_modelos.csv'),'w');
 fprintf(fid,'modelo,eje,c,b_mm_s2,desnivel_deg,tau_s,f_mm_s2\n');
@@ -248,7 +248,7 @@ tr = t(k) - t0;
 II = interp1(tt - t0, p, tr, 'linear', 'extrap');
 th_k = deg2rad(th_deg(max(1, interp1(t + tau, (1:numel(t))', t(k), 'previous'))));
 th_k(isnan(th_k)) = 0;
-xr = bop_util.b_corregir_inclinacion(sv*xm(k), th_k, P);
+xr = bop_comun.b_corregir_inclinacion(sv*xm(k), th_k, P);
 Phi = [II tr.^2/2 ones(size(tr)) tr];
 % Rozamiento de rodadura (Coulomb): aceleracion -f*sign(v), con el signo de la
 % velocidad del Kalman en cada cuadro (vk). Columna 5: con x = Phi*[c; b; x0; v0; f].

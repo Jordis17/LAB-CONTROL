@@ -21,7 +21,7 @@ f_cpu = 240e6;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(carpeta, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaF','funciones'), fullfile(raiz,'etapaE'), ...
+addpath(raiz, carpeta, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaF','funciones'), fullfile(raiz,'etapaE'), ...
         fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), fullfile(raiz,'etapaC','funciones'));
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
@@ -81,7 +81,7 @@ M = zeros(10,3);
 cab = {'t_s'};  datos = t;
 for j = 1:10
     d = D.PIL(:,j) - D.Normal(:,j);
-    M(j,:) = [max(abs(d)) bop_util.rmse_v(d) sum(D.PIL(:,j) == D.Normal(:,j))];
+    M(j,:) = [max(abs(d)) bop_comun.rmse_v(d) sum(D.PIL(:,j) == D.Normal(:,j))];
     fprintf('%-6s  %-16.3g  %-10.3g  %d/%d\n', nombres{j}, M(j,1), M(j,2), M(j,3), n);
     cab = [cab, {['Normal_' nombres{j}], ['PIL_' nombres{j}], ['dif_' nombres{j}]}]; %#ok<AGROW>
     datos = [datos D.Normal(:,j) D.PIL(:,j) d]; %#ok<AGROW>
@@ -97,7 +97,7 @@ if size(F,1) == n
     rel = max(dF, [], 1) ./ escala;
     fprintf('\nRama Normal de este banco vs rama Normal del banco SIL (F1, CSV con 10 cifras):\n');
     fprintf('  max|dif| relativo por senal: %s\n', mat2str(rel, 3));
-    fprintf('  Coherencia con F1: %s (criterio: < 1e-8 relativo, limitado por las 10 cifras del CSV)\n', bop_util.pasa_falla(all(rel < 1e-8)));
+    fprintf('  Coherencia con F1: %s (criterio: < 1e-8 relativo, limitado por las 10 cifras del CSV)\n', bop_comun.pasa_falla(all(rel < 1e-8)));
 else
     fprintf('\nAVISO: F1_comparacion.csv tiene %d filas y este banco %d.\n', size(F,1), n);
 end
@@ -107,7 +107,7 @@ fprintf('\nTiempo de _step en la ESP32: max %.1f us (%.4f %% de Ts), mediana %.1
 fprintf('Recorrido de la rama PIL: bola de (%.1f, %.1f) a (%.1f, %.1f) mm a los 4,4 s y (%.1f, %.1f) mm a los 9 s\n', ...
     D.PIL(1,9), D.PIL(1,10), D.PIL(k_ref-2,9), D.PIL(k_ref-2,10), D.PIL(end,9), D.PIL(end,10));
 
-bop_util.escribir_csv(fullfile(dirRes,'G5_comparacion.csv'), cab, datos);
+bop_comun.escribir_csv(fullfile(dirRes,'G5_comparacion.csv'), cab, datos);
 fid = fopen(fullfile(dirRes,'G5_metricas.csv'),'w');
 fprintf(fid, 'senal,max_abs_dif,rmse,iguales,n\n');
 for j = 1:10, fprintf(fid, '%s,%.6g,%.6g,%d,%d\n', nombres{j}, M(j,:), n); end
@@ -120,4 +120,4 @@ for j = 1:4
     title(['PIL - Normal: ' nombres{j}]);  xlabel('t [s]');  ylabel('rad');
 end
 exportgraphics(fig, fullfile(dirRes,'G5_diferencias.png'), 'Resolution', 150);
-fprintf('\nCriterio (max|dif| <= %.0e en th e I, 0 en saturado): %s\nFIN G5\n', tol, bop_util.pasa_falla(okCtrl));
+fprintf('\nCriterio (max|dif| <= %.0e en th e I, 0 en saturado): %s\nFIN G5\n', tol, bop_comun.pasa_falla(okCtrl));

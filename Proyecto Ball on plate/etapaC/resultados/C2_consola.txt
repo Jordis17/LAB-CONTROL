@@ -82,5 +82,5 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   Nota: los casos "identificado" cambian solo c y el retardo en el modelo lineal; la zona
   muerta y la holgura del prototipo no entran en este analisis.
 
-Controlador guardado en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaC\resultados\C2_controlador_LQR.mat (variable Ctrl)
+Controlador guardado en etapaC\resultados\C2_controlador_LQR.mat (variable Ctrl)
 FIN C2

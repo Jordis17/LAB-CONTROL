@@ -29,7 +29,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(fullfile(carpeta,'funciones'), ...
+addpath(raiz, fullfile(carpeta,'funciones'), ...
         fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), ...
         fullfile(raiz,'etapaC'), fullfile(raiz,'etapaC','funciones'));
 dirRes = fullfile(carpeta,'resultados');
@@ -53,7 +53,7 @@ fprintf('Controlador (C1): Kp = %.5f deg/mm, Kd = %.5f deg/(mm/s), Ki = %.5f deg
 fprintf('  th_lim = %.1f deg, e_clip = %g mm, v_int = %g mm/s, Nq = %d, Kalman sigma_a = %g, sigma_m = %g\n', ...
     rad2deg(C.th_lim), C.e_clip, C.v_int, C.Nq, C.kalman_sigma_a, C.kalman_sigma_m);
 
-base = bop_util.bop_mil_config(P, C);
+base = bop_comun.bop_mil_config(P, C);
 base.kalman_sigma_a = C.kalman_sigma_a;
 base.kalman_sigma_m = C.kalman_sigma_m;
 base.omega_n_servo  = C.omega_n_servo;
@@ -69,9 +69,9 @@ resultados = struct();
 %% D1 - Requisitos
 fprintf('=== D1. Ensayo de requisitos: x0 = %g mm, r = 0 ===\n', Rq.x0_mm);
 cfg = base;  cfg.x0 = [Rq.x0_mm; 0];  cfg.T_fin = 6.5;
-R = bop_mil_simular(cfg);  M = bop_util.bop_metricas_respuesta(R, 1, Rq);
-bop_util.imprimir_requisitos(M, Rq);
-bop_util.guardar_caso(dirRes, 'D1_requisitos', R);
+R = bop_mil_simular(cfg);  M = bop_comun.bop_metricas_respuesta(R, 1, Rq);
+bop_comun.imprimir_requisitos(M, Rq);
+bop_comun.guardar_caso(dirRes, 'D1_requisitos', R);
 tabla(end+1,:) = {'D1_requisitos', 1, M};  resultados.D1 = M;
 
 %% D2 - Saturacion y proteccion del integrador
@@ -89,27 +89,27 @@ for i = 1:numel(nombres)
     if i >= 4
         cfg.C.v_int = Inf;  cfg.C.e_clip = Inf;  cfg.C.Nq = 1;
     end
-    R = bop_mil_simular(cfg);  M = bop_util.bop_metricas_respuesta(R, 1, Rq);
-    t_rec = bop_util.tiempo_recuperacion(R, 1, Rq.ess_max_mm);
+    R = bop_mil_simular(cfg);  M = bop_comun.bop_metricas_respuesta(R, 1, Rq);
+    t_rec = bop_comun.tiempo_recuperacion(R, 1, Rq.ess_max_mm);
     fprintf('  %s\n', desc{i});
     fprintf('    max|x_hat| = %.1f mm, max|x| plato = %.1f mm, th_cmd en [%.2f, %.2f] deg, u en [%.2f, %.2f] deg\n', ...
         M.max_abs_xhat, M.max_abs_x_plato, M.th_min_deg, M.th_max_deg, rad2deg(min(R.k_u(:,1))), rad2deg(max(R.k_u(:,1))));
     fprintf('    saturado %.1f %% del tiempo (%.2f s); integrador en [%.3f, %.3f] deg; |x_hat| < %.0f mm desde %.2f s; ess = %.2f mm\n', ...
         M.pct_saturado, M.t_saturado, rad2deg(min(R.k_I(:,1))), rad2deg(max(R.k_I(:,1))), Rq.ess_max_mm, t_rec, M.ess);
     if R.toca_pared, fprintf('    AVISO: la bola pasa |x| = %.0f mm.\n', P.x_max); end
-    bop_util.guardar_caso(dirRes, nombres{i}, R);
+    bop_comun.guardar_caso(dirRes, nombres{i}, R);
     tabla(end+1,:) = {nombres{i}, 1, M};  resultados.(nombres{i}) = M;  resultados.(nombres{i}).t_rec = t_rec;
 end
 
 %% D3 - Perturbacion (desnivel)
 fprintf('\n=== D3. Perturbacion: desnivel de 1 deg en X, bola en el centro ===\n');
 cfg = base;  cfg.th_dist = [deg2rad(1); 0];  cfg.t_espera = 0;  cfg.T_fin = 10;
-R = bop_mil_simular(cfg);  M = bop_util.bop_metricas_respuesta(R, 1, Rq);
-t_rec = bop_util.tiempo_recuperacion(R, 1, Rq.ess_max_mm);
+R = bop_mil_simular(cfg);  M = bop_comun.bop_metricas_respuesta(R, 1, Rq);
+t_rec = bop_comun.tiempo_recuperacion(R, 1, Rq.ess_max_mm);
 fprintf('  max|x_hat| = %.1f mm, ess (ultimo s) = %.2f mm, recupera |x_hat| < %.0f mm a los %.2f s\n', ...
     M.max_abs_xhat, M.ess, Rq.ess_max_mm, t_rec);
 fprintf('  Error que dejaria un PD: desnivel/Kp = %.1f mm\n', deg2rad(1)/C.Kp);
-bop_util.guardar_caso(dirRes, 'D3_desnivel', R);
+bop_comun.guardar_caso(dirRes, 'D3_desnivel', R);
 tabla(end+1,:) = {'D3_desnivel', 1, M};  resultados.D3 = M;  resultados.D3.t_rec = t_rec;
 
 %% D4 - Dos ejes
@@ -118,38 +118,38 @@ cfg = base;  cfg.x0 = [80; -60];  cfg.r = @(t) [50; 50]*(t >= 4.5);  cfg.T_fin =
 R = bop_mil_simular(cfg);
 ejes = 'XY';
 for e = 1:2
-    Ma = bop_util.bop_metricas_respuesta(bop_util.recortar(R, 4.5), e, Rq);         % tramo 1: 0,5 a 4,5 s
-    Mb = bop_util.bop_metricas_respuesta(R, e, Rq, 4.5);                   % tramo 2: desde 4,5 s
-    fprintf('  Eje %s, tramo 1 (x0 = %.0f -> 0):  ', ejes(e), Ma.x0);  bop_util.imprimir_corto(Ma);
-    fprintf('  Eje %s, tramo 2 (0 -> 50):         ', ejes(e));          bop_util.imprimir_corto(Mb);
+    Ma = bop_comun.bop_metricas_respuesta(bop_comun.recortar(R, 4.5), e, Rq);         % tramo 1: 0,5 a 4,5 s
+    Mb = bop_comun.bop_metricas_respuesta(R, e, Rq, 4.5);                   % tramo 2: desde 4,5 s
+    fprintf('  Eje %s, tramo 1 (x0 = %.0f -> 0):  ', ejes(e), Ma.x0);  bop_comun.imprimir_corto(Ma);
+    fprintf('  Eje %s, tramo 2 (0 -> 50):         ', ejes(e));          bop_comun.imprimir_corto(Mb);
     tabla(end+1,:) = {sprintf('D4_eje%s_tramo1',ejes(e)), e, Ma};
     tabla(end+1,:) = {sprintf('D4_eje%s_tramo2',ejes(e)), e, Mb};
 end
 rad = sqrt(R.x(:,1).^2 + R.x(:,2).^2);
 fprintf('  max distancia al centro (marco del plato): %.1f mm\n', max(rad));
-bop_util.guardar_caso(dirRes, 'D4_dos_ejes', R);
+bop_comun.guardar_caso(dirRes, 'D4_dos_ejes', R);
 
 %% D5 - Robustez
 fprintf('\n=== D5. Robustez: ensayo D1 con un parametro cambiado a la vez ===\n');
 var = { 'nominal',               base;
-        'retardo 120 ms',        bop_util.setc(base,'retardo',0.120);
-        'c = 0,685',             bop_util.setP(base,'c_rod',0.685);
-        'h_sup = 40 mm',         bop_util.setP(base,'h_sup',40);
-        'h_sup = 60 mm',         bop_util.setP(base,'h_sup',60);
-        'servos a 6 V',          bop_util.setP(base,'omega_srv',deg2rad(60)/0.08);
-        'servo lento (wn = 30)', bop_util.setc(base,'omega_n_servo',30);
-        'ruido 0,3 mm',          bop_util.setc(base,'sigma_ruido',0.3);
-        'ruido 2 mm',            bop_util.setc(base,'sigma_ruido',2.0);
-        'actuador del diseno',   bop_util.setc(base,'actuador_tipo','diseno');
-        'firmware sin tabla',    bop_util.setc(base,'actuador_tipo','medido_ik_lineal') };
+        'retardo 120 ms',        bop_comun.setc(base,'retardo',0.120);
+        'c = 0,685',             bop_comun.setP(base,'c_rod',0.685);
+        'h_sup = 40 mm',         bop_comun.setP(base,'h_sup',40);
+        'h_sup = 60 mm',         bop_comun.setP(base,'h_sup',60);
+        'servos a 6 V',          bop_comun.setP(base,'omega_srv',deg2rad(60)/0.08);
+        'servo lento (wn = 30)', bop_comun.setc(base,'omega_n_servo',30);
+        'ruido 0,3 mm',          bop_comun.setc(base,'sigma_ruido',0.3);
+        'ruido 2 mm',            bop_comun.setc(base,'sigma_ruido',2.0);
+        'actuador del diseno',   bop_comun.setc(base,'actuador_tipo','diseno');
+        'firmware sin tabla',    bop_comun.setc(base,'actuador_tipo','medido_ik_lineal') };
 fprintf('  caso                     ts[s]   Mp[%%]  ess[mm]  max|x|[mm]  std th ss[deg]  cumple\n');
 for i = 1:size(var,1)
     cfg = var{i,2};  cfg.x0 = [Rq.x0_mm; 0];  cfg.T_fin = 6.5;
-    R = bop_mil_simular(cfg);  M = bop_util.bop_metricas_respuesta(R, 1, Rq);
+    R = bop_mil_simular(cfg);  M = bop_comun.bop_metricas_respuesta(R, 1, Rq);
     ok = all(cell2mat(struct2cell(M.cumple)));
     fprintf('  %-24s %5.2f  %6.1f  %6.2f  %9.1f  %12.3f      %s\n', var{i,1}, M.ts, M.Mp, M.ess, ...
-        M.max_abs_x_plato, M.std_th_ss_deg, bop_util.sino(ok));
-    tabla(end+1,:) = {['D5_' bop_util.limpiar(var{i,1})], 1, M};
+        M.max_abs_x_plato, M.std_th_ss_deg, bop_comun.sino(ok));
+    tabla(end+1,:) = {['D5_' bop_comun.limpiar(var{i,1})], 1, M};
 end
 
 %% D6 - Planta lineal vs no lineal en lazo cerrado
@@ -163,13 +163,13 @@ for i = 1:size(pruebas,1)
     for j = 1:2
         cfg = base;  cfg.planta = pl{j};
         cfg.x0 = pruebas{i,2};  cfg.v0 = pruebas{i,3};  cfg.th_dist = pruebas{i,4};  cfg.T_fin = pruebas{i,5};  cfg.t_espera = pruebas{i,6};
-        Rs{j} = bop_mil_simular(cfg);  Ms{j} = bop_util.bop_metricas_respuesta(Rs{j}, 1, Rq);
+        Rs{j} = bop_mil_simular(cfg);  Ms{j} = bop_comun.bop_metricas_respuesta(Rs{j}, 1, Rq);
     end
     n = min(size(Rs{1}.k_xh,1), size(Rs{2}.k_xh,1));
     d = Rs{2}.k_xh(1:n,1) - Rs{1}.k_xh(1:n,1);
     fprintf('  Ensayo %s: lineal ts = %.2f s, Mp = %.1f %%, max|x| = %.1f mm | no lineal ts = %.2f s, Mp = %.1f %%, max|x| = %.1f mm | max|x_nl - x_lin| = %.2f mm\n', ...
         pruebas{i,1}, Ms{1}.ts, Ms{1}.Mp, Ms{1}.max_abs_x_plato, Ms{2}.ts, Ms{2}.Mp, Ms{2}.max_abs_x_plato, max(abs(d)));
-    bop_util.escribir_csv(fullfile(dirRes, sprintf('D6_lineal_vs_no_lineal_%s.csv', pruebas{i,1})), ...
+    bop_comun.escribir_csv(fullfile(dirRes, sprintf('D6_lineal_vs_no_lineal_%s.csv', pruebas{i,1})), ...
         {'t_s','xh_lineal_mm','xh_no_lineal_mm','dif_mm','th_lineal_deg','th_no_lineal_deg'}, ...
         [Rs{1}.k_tcap(1:n) Rs{1}.k_xh(1:n,1) Rs{2}.k_xh(1:n,1) d rad2deg(Rs{1}.k_th(1:n,1)) rad2deg(Rs{2}.k_th(1:n,1))]);
     tabla(end+1,:) = {sprintf('D6_%s_lineal', pruebas{i,1}), 1, Ms{1}};

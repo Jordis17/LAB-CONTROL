@@ -15,7 +15,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(carpeta, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaE'), ...
+addpath(raiz, carpeta, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaE'), ...
         fullfile(raiz,'etapaC','funciones'), fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'));
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
@@ -60,10 +60,10 @@ for k = 1:size(senales,1)
     cab = [cab, {['Normal_' senales{k,1}], ['SIL_' senales{k,1}], ['dif_' senales{k,1}]}]; %#ok<AGROW>
 end
 okCtrl = all(M(1:4,1) <= tol) && all(M(5:6,1) == 0);
-fprintf('\nCriterio (th e I: max|dif| <= %.0e; saturado: 0 diferencias): %s\n', tol, bop_util.pasa_falla(okCtrl));
+fprintf('\nCriterio (th e I: max|dif| <= %.0e; saturado: 0 diferencias): %s\n', tol, bop_comun.pasa_falla(okCtrl));
 fprintf('Senales de la planta: max|dif| x = %.3g mm, y = %.3g mm\n', M(9,1), M(10,1));
 
-bop_util.escribir_csv(fullfile(dirRes,'F1_comparacion.csv'), cab, serie);
+bop_comun.escribir_csv(fullfile(dirRes,'F1_comparacion.csv'), cab, serie);
 fid = fopen(fullfile(dirRes,'F1_metricas.csv'),'w');
 fprintf(fid, 'senal,unidad,max_abs_dif,rmse,iguales,total\n');
 for k = 1:size(senales,1)

@@ -17,7 +17,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(carpeta, fullfile(raiz,'etapaC','funciones'));
+addpath(raiz, carpeta, fullfile(raiz,'etapaC','funciones'));
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'E2_consola.txt');
@@ -115,14 +115,14 @@ fprintf('\nInspeccion del codigo (%s.c y %s.h):\n', mdl, mdl);
 for i = 1:size(chequeos,1)
     n = numel(regexp(todo, chequeos{i,2}, 'match'));
     ok = n > 0;  okTodo = okTodo && ok;
-    fprintf('  [%s] %-58s (%d)\n', bop_util.pasa_falla(ok), chequeos{i,1}, n);
-    fprintf(fid, '"%s",presente,%d,%d,%s\n', chequeos{i,1}, ok, n, bop_util.pasa_falla(ok));
+    fprintf('  [%s] %-58s (%d)\n', bop_comun.pasa_falla(ok), chequeos{i,1}, n);
+    fprintf(fid, '"%s",presente,%d,%d,%s\n', chequeos{i,1}, ok, n, bop_comun.pasa_falla(ok));
 end
 for i = 1:size(ausentes,1)
     n = numel(regexp(txtC, ausentes{i,2}, 'match'));
     ok = n == 0;  okTodo = okTodo && ok;
-    fprintf('  [%s] %-58s (%d)\n', bop_util.pasa_falla(ok), ausentes{i,1}, n);
-    fprintf(fid, '"%s",ausente,%d,%d,%s\n', ausentes{i,1}, ~ok, n, bop_util.pasa_falla(ok));
+    fprintf('  [%s] %-58s (%d)\n', bop_comun.pasa_falla(ok), ausentes{i,1}, n);
+    fprintf(fid, '"%s",ausente,%d,%d,%s\n', ausentes{i,1}, ~ok, n, bop_comun.pasa_falla(ok));
 end
 fclose(fid);
 
@@ -134,7 +134,7 @@ for i = 1:numel(lineas)
         fprintf('  %4d: %s\n', i, strtrim(lineas{i}));
     end
 end
-fprintf('\nInspeccion automatica: %s\n', bop_util.pasa_falla(okTodo));
+fprintf('\nInspeccion automatica: %s\n', bop_comun.pasa_falla(okTodo));
 fprintf('La correspondencia modelo <-> codigo queda documentada con estas lineas y con\n');
 fprintf('el reporte de generacion de Embedded Coder.\n');
 fprintf('FIN E2\n');

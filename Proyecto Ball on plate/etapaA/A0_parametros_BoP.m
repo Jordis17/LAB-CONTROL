@@ -10,10 +10,8 @@ function P = A0_parametros_BoP(imprimir)
 % Cada parametro tiene un estado:
 %   MEDIDO       medido sobre el prototipo
 %   DISENO       cota del diseno mecanico
-%   PROVISIONAL  sale del diseno o de una cuenta; hay que medirlo
 %   HOJA_DATOS   hoja de datos del fabricante
-%   ESTIMADO     estimacion a priori, NO es una medicion
-%   PENDIENTE    falta el valor; se usa un nominal marcado como tal
+%   SUPUESTO     hipotesis de trabajo, NO es una medicion
 %
 % Si cambia un valor medido, se cambia AQUI y se vuelven a correr A1 y A2.
 %
@@ -30,7 +28,10 @@ P.g = 9810;                    % gravedad [mm/s^2] (valor redondeado, igual que 
 P.r_bola = 20.0;               % radio de la bola [mm]                    MEDIDO (diametro 40 mm)
 P.m_bola_g = 34;               % masa [g]                                 MEDIDO
                                % (la masa se cancela en la dinamica de rodadura; se guarda como dato)
-P.c_rod = 5/7;                 % c = 1/(1 + J/(m r^2)) [-]                PENDIENTE identificar (Etapa B)
+P.c_rod = 5/7;                 % c = 1/(1 + J/(m r^2)) [-]                DISENO (esfera maciza)
+                               % La Etapa B identifico una rodadura EFECTIVA de 0,12 a 0,28, que
+                               % incluye la transmision servo-plato; se conserva 5/7 porque es el
+                               % valor con el que se diseno y verifico el controlador.
                                % 5/7 = esfera maciza; estimado entre 0,685 y 0,714
 P.k_inercia = 1/P.c_rod - 1;   % J/(m r^2) [-], derivado de c
 
@@ -79,7 +80,7 @@ P.H_cam     = 450.0;           % lente sobre la cara superior del plato [mm]   M
 
 %% Estados (para imprimir y para guardar con los resultados)
 P.estado = struct( ...
-    'c_rod','NOMINAL 5/7 (identificar en la Etapa B)', ...
+    'c_rod','DISENO 5/7; efectiva identificada en la Etapa B: 0,12 a 0,28', ...
     'h','DISENO (pivote supuesto a media altura de la junta)', ...
     'r_brazo','DISENO', ...
     'sigma_brazo','DISENO (artefacto del ensamble)', ...

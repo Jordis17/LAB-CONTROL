@@ -4,7 +4,7 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
 === Parametros de la planta (A0_parametros_BoP) ===
   g            =   9810.0 mm/s^2
   r_bola       =    20.00 mm      MEDIDO
-  c_rod        =   0.7143 -       NOMINAL 5/7 (identificar en la Etapa B)
+  c_rod        =   0.7143 -       DISENO 5/7; efectiva identificada en la Etapa B: 0,12 a 0,28
   k = J/(m r^2)=   0.4000 -       derivado de c
   h_sup        =    49.00 mm      cara superior del plato sobre la junta, DISENO (pivote supuesto a media altura de la junta)
   h            =    69.00 mm      centro de la bola sobre la junta, DISENO (pivote supuesto a media altura de la junta)
@@ -51,5 +51,5 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
   x = +127.0 mm: Xm - x en [-12.85, 3.12] mm para th en [-14, 14] deg
   Error de la aproximacion lineal Xm = x - h*th: maximo 13.849 mm
 
-Resultados guardados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaA\resultados
+Resultados guardados en etapaA\resultados
 FIN A1

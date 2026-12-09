@@ -4,7 +4,7 @@ MATLAB 26.1.0.3312084 (R2026a) Update 4
 === Parametros de la planta (A0_parametros_BoP) ===
   g            =   9810.0 mm/s^2
   r_bola       =    20.00 mm      MEDIDO
-  c_rod        =   0.7143 -       NOMINAL 5/7 (identificar en la Etapa B)
+  c_rod        =   0.7143 -       DISENO 5/7; efectiva identificada en la Etapa B: 0,12 a 0,28
   k = J/(m r^2)=   0.4000 -       derivado de c
   h_sup        =    49.00 mm      cara superior del plato sobre la junta, DISENO (pivote supuesto a media altura de la junta)
   h            =    69.00 mm      centro de la bola sobre la junta, DISENO (pivote supuesto a media altura de la junta)
@@ -88,5 +88,5 @@ Simulacion: dt = Ts/33, retardo total 0.075 s (medicion 0.065 s + PWM), servo om
   Ensayo D1: lineal ts = 1.30 s, Mp = 4.0 %, max|x| = 102.5 mm | no lineal ts = 1.30 s, Mp = 4.4 %, max|x| = 102.7 mm | max|x_nl - x_lin| = 1.76 mm
   Ensayo D2: lineal ts = NaN s, Mp = NaN %, max|x| = 127.8 mm | no lineal ts = NaN s, Mp = NaN %, max|x| = 133.0 mm | max|x_nl - x_lin| = 9.92 mm
 
-Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\resultados
+Resultados en etapaD\resultados
 FIN D1

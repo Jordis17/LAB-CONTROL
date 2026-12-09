@@ -21,7 +21,7 @@ fqbn   = 'esp32:esp32:esp32';
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(carpeta, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaE'));  % pasa_falla
+addpath(raiz, carpeta, fullfile(carpeta,'funciones'), fullfile(raiz,'etapaE'));  % pasa_falla
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'G3_consola.txt');
@@ -44,7 +44,7 @@ for i = 1:numel(arch)
     fo = fopen(o);  bo = fread(fo, Inf, 'uint8=>uint8');  fclose(fo);
     fd = fopen(d);  bd = fread(fd, Inf, 'uint8=>uint8');  fclose(fd);
     igual = isequal(bo, bd);  identicos = identicos && igual;
-    fprintf('  %-26s %6d bytes  identico: %s\n', arch(i).name, numel(bo), bop_util.pasa_falla(igual));
+    fprintf('  %-26s %6d bytes  identico: %s\n', arch(i).name, numel(bo), bop_comun.pasa_falla(igual));
 end
 if ~identicos, error('G3:Copia', 'La copia del codigo no es identica.'); end
 h = fileread(fullfile(dirSk,'Controller_BoP.h'));

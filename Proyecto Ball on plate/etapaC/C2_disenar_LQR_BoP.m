@@ -34,7 +34,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(fullfile(carpeta,'funciones'), carpeta, ...
+addpath(raiz, fullfile(carpeta,'funciones'), carpeta, ...
         fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), ...
         fullfile(raiz,'etapaD','funciones'));
 dirRes = fullfile(carpeta,'resultados');
@@ -59,7 +59,7 @@ Cpid = S1.Ctrl;
 %% 1. Modelo de diseno
 omega_n_servo = Cpid.omega_n_servo;               % mismo supuesto que el PID
 tau_d = P.retardo + 2/omega_n_servo;              % retardo + atraso del servo [s]
-M = bop_util.bop_modelo_lqr(P, tau_d);
+M = bop_comun.bop_modelo_lqr(P, tau_d);
 fprintf('\n=== 1. Modelo discreto de diseno ===\n');
 fprintf('  Planta: xdd = -c*g*th, c*g = %.1f mm/(s^2 rad); retardo de entrada tau_d = retardo + 2/omega_n = %.4f s\n', ...
     P.c_rod*P.g, tau_d);
@@ -84,7 +84,7 @@ for a = g_e, for b = g_v, for c = g_th, for q = g_qz
     G(end+1,:) = [a b rad2deg(c) q -rad2deg(K(1)) -rad2deg(K(2)) -rad2deg(K(end)) Si.PM Si.GM_sup_dB Si.GM_inf_dB Si.wc]; %#ok<AGROW>
     fprintf('  %6.0f %10.0f %10.0f   %8.0e   %9.4f   %12.4f   %13.5f   %6.1f  %7.1f  %8.1f  %7.2f\n', G(end,:));
 end, end, end, end
-bop_util.escribir_csv(fullfile(dirRes,'C2_grilla.csv'), {'e_max_mm','v_max_mm_s','th_max_deg','q_z', ...
+bop_comun.escribir_csv(fullfile(dirRes,'C2_grilla.csv'), {'e_max_mm','v_max_mm_s','th_max_deg','q_z', ...
     'Ke_deg_mm','Kv_deg_mm_s','Kz_deg_mm_s','PM_deg','GM_sup_dB','GM_inf_dB','wc_rad_s'}, G);
 
 %% 3. Pesos elegidos y ganancias
@@ -140,7 +140,7 @@ C = struct('tipo','LQR','K',K,'d',M.d,'Ts',P.Ts,'th_lim',Cpid.th_lim,'e_clip',e_
 % clamping y recorte; sin servo ni tabla (eso lo agrega el MIL, D2).
 fprintf('\n=== 3b. Simulacion lineal del ensayo de requisitos (bola quieta a 100 mm, r = 0, 6 s) ===\n');
 fprintf('  juego de pesos                               ts[s]   Mp[%%]  e_final[mm]  max|th|[deg]\n');
-Dlin = bop_util.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), P.Ts, tau_d);
+Dlin = bop_comun.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), P.Ts, tau_d);
 juegos = {'q_z = 1e-5, sin recorte (primer intento)', pesoQ(M,100,100,1e-5), deg2rad(3), Inf;
           'q_z = 1e-4, v_max 200, sin recorte',       pesoQ(M,100,200,1e-4), th_max,     Inf;
           'q_z = 1e-4, v_max 200, recorte 10 mm',     pesoQ(M,100,200,1e-4), th_max,     10;
@@ -163,32 +163,32 @@ end
 %% 4. Margenes nominales y robustez, lado a lado con el PID
 fprintf('\n=== 4. Lazo discreto nominal y robustez (mismas condiciones que C1) ===\n');
 S = bop_lazo_lineal_lqr(P, L, C, P.retardo);
-Sp = bop_util.bop_lazo_lineal(P, L, Cpid, P.retardo);
+Sp = bop_comun.bop_lazo_lineal(P, L, Cpid, P.retardo);
 fprintf('  LQR: wc = %.3f rad/s, PM = %.1f deg, GM = %+.1f / %+.1f dB, margen de retardo %.0f ms, radio max %.4f\n', ...
     S.wc, S.PM, S.GM_sup_dB, S.GM_inf_dB, 1000*S.margen_retardo, S.radio_max);
 fprintf('  PID: wc = %.3f rad/s, PM = %.1f deg, GM = %+.1f / %+.1f dB, margen de retardo %.0f ms, radio max %.4f\n', ...
     Sp.wc, Sp.PM, Sp.GM_sup_dB, Sp.GM_inf_dB, 1000*Sp.margen_retardo, Sp.radio_max);
-bop_util.escribir_csv(fullfile(dirRes,'C2_bode.csv'), {'w_rad_s','mag_dB_LQR','fase_deg_LQR','mag_dB_PID','fase_deg_PID'}, ...
+bop_comun.escribir_csv(fullfile(dirRes,'C2_bode.csv'), {'w_rad_s','mag_dB_LQR','fase_deg_LQR','mag_dB_PID','fase_deg_PID'}, ...
     [S.w S.mag_dB S.fase_deg Sp.mag_dB Sp.fase_deg]);
 
 fprintf('\n  caso                              LQR: PM  GMsup  GMinf  estable | PID: PM  GMsup  GMinf  estable\n');
 casos = { 'nominal',                         P,                               P.retardo;
           'retardo 120 ms',                  P,                               0.120;
-          'c = 0,685',                       bop_util.bop_param_con(P,'c_rod',0.685),  P.retardo;
-          'h_sup = 40 mm',                   bop_util.bop_param_con(P,'h_sup',40),     P.retardo;
-          'identificado X (c 0,18; 0,27 s)', bop_util.bop_param_con(P,'c_rod',0.18),   0.27;
-          'identificado Y (c 0,28; 0,27 s)', bop_util.bop_param_con(P,'c_rod',0.28),   0.27;
-          'identificado X, retardo 0,44 s',  bop_util.bop_param_con(P,'c_rod',0.18),   0.44 };
+          'c = 0,685',                       bop_comun.bop_param_con(P,'c_rod',0.685),  P.retardo;
+          'h_sup = 40 mm',                   bop_comun.bop_param_con(P,'h_sup',40),     P.retardo;
+          'identificado X (c 0,18; 0,27 s)', bop_comun.bop_param_con(P,'c_rod',0.18),   0.27;
+          'identificado Y (c 0,28; 0,27 s)', bop_comun.bop_param_con(P,'c_rod',0.28),   0.27;
+          'identificado X, retardo 0,44 s',  bop_comun.bop_param_con(P,'c_rod',0.18),   0.44 };
 Rb = zeros(size(casos,1), 9);
 for i = 1:size(casos,1)
     Pi = casos{i,2};  Li = bop_modelo_lineal(Pi);
     A1 = bop_lazo_lineal_lqr(Pi, Li, C, casos{i,3});
-    A2 = bop_util.bop_lazo_lineal(Pi, Li, Cpid, casos{i,3});
+    A2 = bop_comun.bop_lazo_lineal(Pi, Li, Cpid, casos{i,3});
     Rb(i,:) = [i A1.PM A1.GM_sup_dB A1.GM_inf_dB A1.estable A2.PM A2.GM_sup_dB A2.GM_inf_dB A2.estable];
     fprintf('  %-32s %6.1f %6.1f %6.1f   %-5s | %6.1f %6.1f %6.1f   %s\n', casos{i,1}, ...
         A1.PM, A1.GM_sup_dB, A1.GM_inf_dB, txt_sino{A1.estable+1}, A2.PM, A2.GM_sup_dB, A2.GM_inf_dB, txt_sino{A2.estable+1});
 end
-bop_util.escribir_csv(fullfile(dirRes,'C2_robustez.csv'), {'caso','PM_LQR','GMsup_LQR','GMinf_LQR','estable_LQR', ...
+bop_comun.escribir_csv(fullfile(dirRes,'C2_robustez.csv'), {'caso','PM_LQR','GMsup_LQR','GMinf_LQR','estable_LQR', ...
     'PM_PID','GMsup_PID','GMinf_PID','estable_PID'}, Rb);
 fprintf('  Casos: %s\n', strjoin(casos(:,1)', ' | '));
 fprintf('  Nota: los casos "identificado" cambian solo c y el retardo en el modelo lineal; la zona\n');
@@ -209,7 +209,7 @@ function S = bop_lazo_lineal_lqr(P, L, C, tau, w)
 %
 %   S = bop_lazo_lineal_lqr(P, L, C, tau, w)
 %
-% Misma cadena que bop_util.bop_lazo_lineal (para comparar con el PID en igualdad de
+% Misma cadena que bop_comun.bop_lazo_lineal (para comparar con el PID en igualdad de
 % condiciones): th -> planta de la Etapa A (con sus ceros) ZOH con retardo tau
 % -> Xm -> Kalman -> (x_hat, v_hat) -> LQR lineal (sin saturacion).
 %   u[k] = -(Ke x_hat + Kv v_hat + sum Ku_i u[k-d+i-1] + Kz z),  z = Ts/(z-1) x_hat
@@ -220,7 +220,7 @@ if nargin < 5 || isempty(w)
 end
 Ts = C.Ts;  K = C.K(:)';  d = C.d;
 Ke = K(1);  Kv = K(2);  Ku = K(3:2+d);  Kz = K(end);
-Dm = bop_util.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), Ts, tau);
+Dm = bop_comun.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), Ts, tau);
 F  = [1 Ts; 0 1];  H = [1 0];
 Af = (eye(2) - C.Kf*H)*F;
 n  = size(Dm.A,1);

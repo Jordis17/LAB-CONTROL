@@ -1,51 +1,10 @@
+
 \section{Discusión}
 
-La transmisión entre la orden de inclinación y la bola es la diferencia principal con el modelo de
-diseño: frente a los $c = 5/7$ y los \SI{75}{\milli\second} supuestos, la ganancia efectiva
-identificada es de tres a seis veces menor y el retardo, de cuatro a cinco veces mayor, con una
-zona muerta de alrededor de \SI{1}{\degree} que el modelo no tenía. Como el resultado fue el mismo
-con dos bolas muy distintas, el origen está en el mecanismo: la holgura de rótulas y varillas,
-medida hasta en \SI{2.4}{\degree} en el eje Y, y la respuesta del servo a cambios pequeños. El
-servo Y es el de más holgura y más retardo, y del lado $-y$ aparecieron casi todas las zonas donde
-la bola quedaba detenida. La asimetría entre los ejes viene del actuador, no del controlador.
+La transmisión entre la orden de inclinación y la bola difiere del modelo de diseño: frente a los $c = 5/7$ y los \SI{75}{\milli\second} supuestos, la ganancia efectiva identificada es de tres a seis veces menor y el retardo, de cuatro a cinco veces mayor, con una zona muerta de alrededor de \SI{1}{\degree} que el modelo no tenía. Como el resultado fue el mismo con dos bolas muy distintas, el origen está en el mecanismo: la holgura de rótulas y varillas, medida hasta en \SI{2.4}{\degree} en el eje Y, y la respuesta del servo a cambios pequeños. El servo Y presenta más holgura y retardo, y del lado $-y$ aparecieron casi todas las zonas donde la bola quedaba detenida. La asimetría entre los ejes viene del actuador, no del controlador.
 
-Estas diferencias explican el desempeño de la Sección~VI. Con una ganancia de planta cuatro veces
-menor, el lazo queda cerca del margen de ganancia inferior de \SI{-12.6}{\deci\bel}
-(Tabla~\ref{tab:controlador}). Con el modelo nominal y un retardo total estimado de
-\SI{0.44}{\second} (unos \SI{0.04}{\second} de la cámara, \SI{0.07}{\second} por el
-ciclo de la ESP32 y \SI{0.33}{\second} de la orden a la bola), el controlador original
-tiene un margen de fase de solo \SI{12}{\degree} para $c_{\mathrm{ef}} = 0{,}2$ si se considera
-solo la parte PD, y negativo, \SI{-15}{\degree}, si la integral se trata como un término lineal
-siempre activo\footnote{Cálculo con \texttt{informe/scripts/margenes\_retardo.py}, sobre
-$L(s) = c_{\mathrm{ef}}\,g\,C(s)\,e^{-0{,}44 s}/s^{2}$ sin el Kalman.}. En la práctica la
-integral solo actúa con la bola quieta, lo que explica que el lazo no se volviera inestable, pero
-también que fuera lento y que la bola se detuviera lejos de la referencia: con
-$\Kp = \SI{0.034}{\degree\per\milli\metre}$, un error de \SI{30}{\milli\metre} pide alrededor de
-\SI{1}{\degree}, que es del orden de la zona muerta.
+Estas diferencias explican el desempeño de la Sección~VI. Con una ganancia de planta cuatro veces menor, el lazo queda cerca del margen de ganancia inferior de \SI{-12.6}{\deci\bel} (Tabla~\ref{tab:controlador}). Con el modelo nominal y un retardo total estimado de \SI{0.44}{\second} (unos \SI{0.04}{\second} de la cámara, \SI{0.07}{\second} por el ciclo de la ESP32 y \SI{0.33}{\second} de la orden a la bola), el controlador original tiene un margen de fase de solo \SI{12}{\degree} para $c_{\mathrm{ef}} = 0{,}2$ si se considera solo la parte PD, y negativo, \SI{-15}{\degree}, si la integral se trata como un término lineal siempre activo\footnote{Cálculo con \texttt{informe/scripts/margenes\_retardo.py}, sobre $L(s) = c_{\mathrm{ef}}\,g\,C(s)\,e^{-0{,}44 s}/s^{2}$ sin el Kalman.}. En la práctica, la integral solo actúa con la bola quieta, lo que explica que el lazo no se volviera inestable, pero también que fuera lento y que la bola se detuviera lejos de la referencia: con $\Kp = \SI{0.034}{\degree\per\milli\metre}$, un error de \SI{30}{\milli\metre} pide alrededor de \SI{1}{\degree}, del orden de la zona muerta.
 
-Con ese mismo modelo se probó un rediseño preliminar de la misma estructura
-($\Kp = \SI{0.0073}{\degree\per\milli\metre}$, $\Kd = \SI{0.0184}{\degree\per(\milli\metre\per\second)}$,
-$\Ti = \SI{5}{\second}$), que sube el margen de fase a \SI{43}{\degree} con la parte PD y a
-\SI{36}{\degree} con la integral lineal, para $c_{\mathrm{ef}} = 0{,}2$. En el prototipo terminó
-más cerca de la referencia en los escalones (error final de \SIrange{1}{47}{\milli\metre}, contra
-\SIrange{9}{80}{\milli\metre}), pero siguió peor el círculo, con un error mediano de
-\SIrange{45}{58}{\milli\metre} contra los \SI{30}{\milli\metre} del controlador original
-(Sección~VI-B). Por eso se mantuvo el controlador
-original para las pruebas finales. El rediseño no pasó por MIL, SIL ni PIL. El LQR de
-la Sección~III-B apunta en la misma dirección. En MIL toleró mejor el retardo (cumple R1 con
-\SI{120}{\milli\second}, donde el PID no), y en el ensayo automático sobre el prototipo bajó el
-error de los círculos de \numrange{87}{95} a \SIrange{19}{24}{\milli\metre}
-(Tabla~\ref{tab:exp_lqr}). La selección del PID se
-hizo con los resultados del MIL, donde la diferencia principal era la inclinación pedida. En la
-planta real, donde el retardo es el problema dominante, la compensación del retardo pesó más.
-Con los resultados disponibles, el LQR queda como candidato para una siguiente iteración, que
-debería incluir su verificación en SIL y PIL y un rediseño sobre el modelo nominal. Además,
-con un retardo de \SI{0.44}{\second} el requisito R1 de \SI{3}{\second} no es alcanzable con
-márgenes de estabilidad aceptables, de modo que o se relaja el requisito o se reduce el retardo,
-con menos holgura mecánica y un ciclo más rápido en la ESP32.
+Con ese modelo se probó un rediseño de la misma estructura ($\Kp = \SI{0.0073}{\degree\per\milli\metre}$, $\Kd = \SI{0.0184}{\degree\per(\milli\metre\per\second)}$, $\Ti = \SI{5}{\second}$), que sube el margen de fase a \SI{43}{\degree} con la parte PD y a \SI{36}{\degree} con la integral lineal, para $c_{\mathrm{ef}} = 0{,}2$. En el prototipo terminó más cerca de la referencia en los escalones (error final de \SIrange{1}{47}{\milli\metre}, contra \SIrange{9}{80}{\milli\metre}), pero siguió peor el círculo, con un error mediano de \SIrange{45}{58}{\milli\metre} contra los \SI{30}{\milli\metre} del controlador original (Sección~VI-B). Por eso se mantuvo el controlador original para las pruebas finales. El rediseño no pasó por MIL, SIL ni PIL. El LQR de la Sección~III-B apunta en la misma dirección. En MIL toleró mejor el retardo (cumple R1 con \SI{120}{\milli\second}, donde el PID no), y en el ensayo automático sobre el prototipo siguió los círculos con un error mediano de \SIrange{19}{24}{\milli\metre}, contra \SIrange{87}{95}{\milli\metre} del PID (Tabla~\ref{tab:exp_lqr}). La selección del PID se hizo con los resultados del MIL, donde la diferencia principal era la inclinación pedida. En la planta real, donde el retardo es el problema dominante, la compensación del retardo pesó más. Con estos resultados, el LQR queda como candidato para una siguiente iteración, que debería incluir su verificación en SIL y PIL y un rediseño sobre el modelo nominal. Además, con un retardo de \SI{0.44}{\second}, el requisito R1 de \SI{3}{\second} no es alcanzable con márgenes de estabilidad aceptables, de modo que o se relaja el requisito o se reduce el retardo, con menos holgura mecánica y un ciclo más rápido en la ESP32.
 
-La implementación agregó otras diferencias que el MIL no tenía: la ESP32 procesaba unas
-\num{25} de las \num{30} tramas por segundo, la zona de tolerancia de
-\SI{5}{\milli\metre} permite un error mayor que los \SI{3}{\milli\metre} de R3, el nivel del plato
-cambió con los ajustes del mecanismo y los choques con el borde actuaron como perturbaciones. La
-latencia y el ruido de la visión, en cambio, fueron menores que los supuestos.
+La implementación agregó diferencias que el MIL no tenía: la ESP32 procesaba unas \num{25} de las \num{30} tramas por segundo, la zona de tolerancia de \SI{5}{\milli\metre} permite un error mayor que los \SI{3}{\milli\metre} de R3, el nivel del plato cambió con los ajustes del mecanismo y los choques con el borde actuaron como perturbaciones. En cambio, la latencia y el ruido de la visión fueron menores que los supuestos.

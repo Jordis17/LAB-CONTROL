@@ -22,7 +22,8 @@
 clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
-addpath(fullfile(carpeta,'funciones'));
+raiz = fileparts(carpeta);
+addpath(raiz, fullfile(carpeta,'funciones'));   % raiz: bop_comun
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'A1_consola.txt');
@@ -50,12 +51,12 @@ fprintf('\n=== 2. Relacion servo -> plato (eje X, servo Y en neutro) ===\n');
 phi_deg = (-45:1:45)';
 th_deg  = NaN(size(phi_deg));
 for i = 1:numel(phi_deg)
-    th_i = bop_util.bop_cinematica_directa([deg2rad(phi_deg(i)); 0], P);
+    th_i = bop_comun.bop_cinematica_directa([deg2rad(phi_deg(i)); 0], P);
     th_deg(i) = rad2deg(th_i(1));
 end
 e = 1e-6;
-thp = bop_util.bop_cinematica_directa([ e;0], P);
-thm = bop_util.bop_cinematica_directa([-e;0], P);
+thp = bop_comun.bop_cinematica_directa([ e;0], P);
+thm = bop_comun.bop_cinematica_directa([-e;0], P);
 pendiente = (thp(1)-thm(1))/(2*e);            % [rad/rad] = [deg/deg]
 th_recta_deg = pendiente*phi_deg;
 dev_deg = th_deg - th_recta_deg;
@@ -68,7 +69,7 @@ idx20 = abs(phi_deg) <= 20;
 fprintf('  Maxima desviacion respecto de la recta en +-20 deg: %.3f deg\n', max(abs(dev_deg(idx20))));
 th_max_alc = min(abs(th_deg([1 end])));
 fprintf('  Inclinacion alcanzable simetrica (limitada por el servo): +-%.3f deg\n', th_max_alc);
-bop_util.escribir_csv(fullfile(dirRes,'A1_cinematica_servo_plato.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'A1_cinematica_servo_plato.csv'), ...
     {'phi_deg','th_deg','th_recta_deg','desviacion_deg'}, ...
     [phi_deg th_deg th_recta_deg dev_deg]);
 
@@ -84,7 +85,7 @@ for i = 1:numel(rejilla)
     for j = 1:numel(rejilla)
         thc = deg2rad([rejilla(i); rejilla(j)]);
         phi_pl = bop_cinematica_inversa(thc, P, 'plano');
-        th_real = bop_util.bop_cinematica_directa(phi_pl, P, '3D', thc);
+        th_real = bop_comun.bop_cinematica_directa(phi_pl, P, '3D', thc);
         k = k + 1;
         filas(k,:) = [rejilla(i) rejilla(j) rad2deg(phi_pl') rad2deg(th_real' - thc')];
     end
@@ -93,7 +94,7 @@ fprintf('  Rejilla de +-12 deg por eje, paso 2 deg (%d puntos)\n', k);
 fprintf('  Error maximo de inclinacion en X: %.4f deg\n', max(abs(filas(:,5))));
 fprintf('  Error maximo de inclinacion en Y: %.4f deg\n', max(abs(filas(:,6))));
 err_acople_max = max(max(abs(filas(:,5:6))));
-bop_util.escribir_csv(fullfile(dirRes,'A1_acople_mecanismo.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'A1_acople_mecanismo.csv'), ...
     {'thx_pedido_deg','thy_pedido_deg','phix_deg','phiy_deg','err_thx_deg','err_thy_deg'}, filas);
 
 %% 4. Verificacion de la dinamica: parabola con inclinacion constante
@@ -112,7 +113,7 @@ fprintf('  th = %.1f deg, aceleracion teorica = %.3f mm/s^2, tiempo hasta |x| = 
     th0_deg, a_teo, P.x_max, t_pared);
 fprintf('  Maximo |x_modelo - x_teorico| = %.3e mm  (debe ser ~0: verifica la transcripcion)\n', max(abs(err)));
 fprintf('  y se mantiene en %.3e mm (debe ser 0)\n', max(abs(S(:,2))));
-bop_util.escribir_csv(fullfile(dirRes,'A1_verificacion_parabola.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'A1_verificacion_parabola.csv'), ...
     {'t_s','x_modelo_mm','x_teorico_mm','error_mm'}, [t_eval S(:,1) x_teo err]);
 
 %% 5. Error de la camara por la inclinacion del plato
@@ -137,7 +138,7 @@ for jx = 1:numel(x_c)
         x_c(jx), min(filas(sel,4)), max(filas(sel,4)));
 end
 fprintf('  Error de la aproximacion lineal Xm = x - h*th: maximo %.3f mm\n', max(abs(filas(:,5))));
-bop_util.escribir_csv(fullfile(dirRes,'A1_error_camara.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'A1_error_camara.csv'), ...
     {'th_deg','x_mm','Xm_mm','Xm_menos_x_mm','Xm_menos_lineal_mm'}, filas);
 
 %% Guardado

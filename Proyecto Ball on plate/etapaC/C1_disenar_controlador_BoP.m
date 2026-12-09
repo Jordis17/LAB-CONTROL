@@ -24,7 +24,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(fullfile(carpeta,'funciones'), carpeta, ...
+addpath(raiz, fullfile(carpeta,'funciones'), carpeta, ...
         fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), ...
         fullfile(raiz,'etapaD','funciones'));
 dirRes = fullfile(carpeta,'resultados');
@@ -86,11 +86,11 @@ for i = 1:numel(sigma_a_cand)
     sd = sqrt(diag(Sx));
     sd_th = sqrt([D.Kp D.Kd]*Sx*[D.Kp D.Kd]');
     Ct = struct('Kp',D.Kp,'Kd',D.Kd,'Ki',D.Kp/Ti,'Ts',P.Ts,'Kf',Kf);
-    S = bop_util.bop_lazo_lineal(P, L, Ct, P.retardo);
+    S = bop_comun.bop_lazo_lineal(P, L, Ct, P.retardo);
     Tk(i,:) = [sigma_a_cand(i) Kf' sd' rad2deg(sd_th) S.PM S.GM_sup_dB];
     fprintf('  %8.0f       %6.4f  %8.3f  %10.3f  %14.2f  %14.3f  %7.1f  %8.1f\n', Tk(i,:));
 end
-bop_util.escribir_csv(fullfile(dirRes,'C1_kalman.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'C1_kalman.csv'), ...
     {'sigma_a_mm_s2','K1','K2_1_s','std_xhat_mm','std_vhat_mm_s','std_th_deg','PM_deg','GM_sup_dB'}, Tk);
 sigma_a = 500;
 fprintf('  Eleccion: sigma_a = %d mm/s^2. Con 1500 la velocidad sale tan ruidosa que el plato\n', sigma_a);
@@ -140,7 +140,7 @@ fprintf('  Neutro de los servos que deja el plato horizontal (de la tabla): X %+
 
 %% 6. Margenes y polos de lazo cerrado (nominal)
 fprintf('\n=== 6. Lazo discreto nominal (planta ZOH + retardo %.3f s + Kalman + controlador lineal) ===\n', P.retardo);
-S = bop_util.bop_lazo_lineal(P, L, C, P.retardo);
+S = bop_comun.bop_lazo_lineal(P, L, C, P.retardo);
 fprintf('  Frecuencia de cruce wc = %.3f rad/s (%.3f Hz)\n', S.wc, S.wc/(2*pi));
 fprintf('  Margen de fase        PM = %.1f deg   (criterio >= %.0f)\n', S.PM, Rq.PM_min_deg);
 fprintf('  Margen de ganancia superior = %+.1f dB (la ganancia puede subir eso)\n', S.GM_sup_dB);
@@ -149,7 +149,7 @@ fprintf('    condicionalmente estable: con poca ganancia el doble integrador se 
 fprintf('  Margen de retardo = PM/wc = %.1f ms adicionales\n', 1000*S.margen_retardo);
 if S.estable, txt = 'ESTABLE'; else, txt = 'INESTABLE'; end
 fprintf('  Polos de lazo cerrado: radio maximo %.4f -> %s\n', S.radio_max, txt);
-bop_util.escribir_csv(fullfile(dirRes,'C1_bode.csv'), {'w_rad_s','mag_dB','fase_deg','re_L','im_L'}, ...
+bop_comun.escribir_csv(fullfile(dirRes,'C1_bode.csv'), {'w_rad_s','mag_dB','fase_deg','re_L','im_L'}, ...
     [S.w S.mag_dB S.fase_deg real(S.L) imag(S.L)]);
 
 %% 7. Robustez de los margenes
@@ -159,17 +159,17 @@ casos = { 'nominal',               P,                 P.retardo;
           'retardo 60 ms',         P,                 0.060;
           'retardo 90 ms',         P,                 0.090;
           'retardo 120 ms',        P,                 0.120;
-          'c = 0,685',             bop_util.bop_param_con(P,'c_rod',0.685),     P.retardo;
-          'h_sup = 40 mm',         bop_util.bop_param_con(P,'h_sup',40),        P.retardo;
-          'h_sup = 60 mm',         bop_util.bop_param_con(P,'h_sup',60),        P.retardo };
+          'c = 0,685',             bop_comun.bop_param_con(P,'c_rod',0.685),     P.retardo;
+          'h_sup = 40 mm',         bop_comun.bop_param_con(P,'h_sup',40),        P.retardo;
+          'h_sup = 60 mm',         bop_comun.bop_param_con(P,'h_sup',60),        P.retardo };
 Rb = zeros(size(casos,1), 6);
 for i = 1:size(casos,1)
     Pi = casos{i,2};  Li = bop_modelo_lineal(Pi);
-    Si = bop_util.bop_lazo_lineal(Pi, Li, C, casos{i,3});
+    Si = bop_comun.bop_lazo_lineal(Pi, Li, C, casos{i,3});
     Rb(i,:) = [i Si.PM Si.GM_sup_dB Si.GM_inf_dB Si.wc Si.radio_max];
     fprintf('  %-28s %7.1f  %9.1f  %9.1f  %9.3f  %9.4f\n', casos{i,1}, Rb(i,2:6));
 end
-bop_util.escribir_csv(fullfile(dirRes,'C1_robustez.csv'), {'caso','PM_deg','GM_sup_dB','GM_inf_dB','wc_rad_s','radio_max'}, Rb);
+bop_comun.escribir_csv(fullfile(dirRes,'C1_robustez.csv'), {'caso','PM_deg','GM_sup_dB','GM_inf_dB','wc_rad_s','radio_max'}, Rb);
 fprintf('  Casos: %s\n', strjoin(casos(:,1)', ' | '));
 
 %% 8. Comparacion de estructuras con el simulador MIL nominal
@@ -182,11 +182,11 @@ Te = zeros(3, 8);
 serie_reg = [];  serie_dis = [];
 for i = 1:3
     Ci = C;  Ci.Ki = estr{i,2};  Ci.v_int = estr{i,3};  Ci.e_clip = estr{i,4};  Ci.Nq = estr{i,5};
-    cfg = bop_util.bop_mil_config(P, Ci);  cfg.kalman_sigma_a = sigma_a;  cfg.omega_n_servo = omega_n_servo;
+    cfg = bop_comun.bop_mil_config(P, Ci);  cfg.kalman_sigma_a = sigma_a;  cfg.omega_n_servo = omega_n_servo;
     cfg.x0 = [Rq.x0_mm; 0];  cfg.T_fin = 6.5;
-    R1 = bop_mil_simular(cfg);  M1 = bop_util.bop_metricas_respuesta(R1, 1, Rq);
+    R1 = bop_mil_simular(cfg);  M1 = bop_comun.bop_metricas_respuesta(R1, 1, Rq);
     cfg.x0 = [0; 0];  cfg.th_dist = [deg2rad(1); 0];  cfg.T_fin = 10;  cfg.t_espera = 0;
-    R2 = bop_mil_simular(cfg);  M2 = bop_util.bop_metricas_respuesta(R2, 1, Rq);
+    R2 = bop_mil_simular(cfg);  M2 = bop_comun.bop_metricas_respuesta(R2, 1, Rq);
     Te(i,:) = [i M1.ts M1.Mp M1.ess M1.th_max_deg M2.max_abs_xhat M2.ess M1.std_th_ss_deg];
     fprintf('  %-26s regulacion 100 mm: ts = %5.2f s, Mp = %5.1f %%, ess = %5.2f mm | desnivel 1 deg: max|x| = %5.1f mm, ess = %5.2f mm\n', ...
         estr{i,1}, M1.ts, M1.Mp, M1.ess, M2.max_abs_xhat, M2.ess);
@@ -197,11 +197,11 @@ for i = 1:3
     serie_reg = [serie_reg(1:n1,:) R1.k_xh(1:n1,1) R1.k_th(1:n1,1)];
     serie_dis = [serie_dis(1:n2,:) R2.k_xh(1:n2,1) R2.k_th(1:n2,1)];
 end
-bop_util.escribir_csv(fullfile(dirRes,'C1_estructuras.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'C1_estructuras.csv'), ...
     {'estructura_1PD_2PID_3PIDcond','ts_s','Mp_pct','ess_mm','th_max_deg','desnivel_max_x_mm','desnivel_ess_mm','std_th_ss_deg'}, Te);
 cab = {'t_s','xh_PD_mm','th_PD_rad','xh_PID_mm','th_PID_rad','xh_PIDcond_mm','th_PIDcond_rad'};
-bop_util.escribir_csv(fullfile(dirRes,'C1_estructuras_regulacion.csv'), cab, serie_reg);
-bop_util.escribir_csv(fullfile(dirRes,'C1_estructuras_desnivel.csv'), cab, serie_dis);
+bop_comun.escribir_csv(fullfile(dirRes,'C1_estructuras_regulacion.csv'), cab, serie_reg);
+bop_comun.escribir_csv(fullfile(dirRes,'C1_estructuras_desnivel.csv'), cab, serie_dis);
 fprintf('  Lectura: el PD no corrige el desnivel (error = desnivel/Kp); el PID clasico lo corrige\n');
 fprintf('  pero su integral se carga durante todo el recorrido y da sobreimpulso grande; la\n');
 fprintf('  integracion condicional (solo con la bola quieta %d cuadros) conserva la respuesta\n', Nq);

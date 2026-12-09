@@ -15,7 +15,7 @@ de MATLAB que usan tanto el MIL como el bloque del modelo, de modo que hay una s
 algoritmo. En la Fig.~\ref{fig:controller} se ven las cuatro entradas de la interfaz, los ocho
 parámetros como bloques \texttt{Constant} y un solo bloque con la ley; la planta no está.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
 \includegraphics[width=\columnwidth]{figuras/Controller_BoP_slx.png}
 \caption{Modelo \texttt{Controller\_BoP.slx} (vista generada por Simulink): las cuatro entradas
@@ -55,7 +55,7 @@ impulso dio exactamente lo mismo que la rama con anti-windup del MIL (diferencia
 $I$, $\xh$ y \texttt{saturado} en 196 y 181 cuadros). Después se inspeccionó el código generado. La
 Tabla~\ref{tab:codigo} resume la correspondencia.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Correspondencia entre el modelo y el código generado (\texttt{Controller\_BoP.c} y
 \texttt{.h}). Fuente: \texttt{etapaE/codigo\_generado/}.}
 \label{tab:codigo}
@@ -97,7 +97,7 @@ las acciones de control se calculan por separado. La Fig.~\ref{fig:sil} muestra 
 $\Delta\theta_x = \theta_{x,\mathrm{SIL}} - \theta_{x,\mathrm{Normal}}$ y
 $\Delta x = x_{\mathrm{SIL}} - x_{\mathrm{Normal}}$.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[estilo, height=3.2cm, xmin=0, xmax=9,

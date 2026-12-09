@@ -27,7 +27,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(carpeta, fullfile(carpeta,'funciones'), fullfile(carpeta,'funciones_simulink'), ...
+addpath(raiz, carpeta, fullfile(carpeta,'funciones'), fullfile(carpeta,'funciones_simulink'), ...
         fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), fullfile(raiz,'etapaC','funciones'));
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
@@ -89,7 +89,7 @@ for i = 1:size(casos,1)
     for j = 1:size(ramas,1)
         suf = ramas{j,1};
         R = mil_extraer_R(out, suf, mil, mp.Ts);
-        M = bop_util.bop_metricas_respuesta(R, 1, Rq);
+        M = bop_comun.bop_metricas_respuesta(R, 1, Rq);
         fprintf('  %-18s %6.2f %6.2f %6.1f %8.2f %9.1f %10.1f   [%6.2f, %6.2f] %8.2f\n', ramas{j,5}, ...
             M.tr, M.ts, M.Mp, M.ess, M.max_abs_xhat, M.max_abs_x_plato, M.th_min_deg, M.th_max_deg, M.t_saturado);
 
@@ -97,7 +97,7 @@ for i = 1:size(casos,1)
         if strcmp(ramas{j,2}, 'PID'), C = Cpid; else, C = Clqr; end
         cfg = cfg_desde_mil(P, C, mil, ramas{j,3}, ramas{j,4});
         Rs = bop_mil_simular(cfg);
-        Ms = bop_util.bop_metricas_respuesta(Rs, 1, Rq);
+        Ms = bop_comun.bop_metricas_respuesta(Rs, 1, Rq);
         D = comparar_series(R, Rs, mp.Ts);
 
         if strcmp(ensayo, 'requisitos') && ~ramas{j,3} && ramas{j,4}
@@ -114,7 +114,7 @@ for i = 1:size(casos,1)
         T = [R.k_tcap, R.k_r, R.k_xh, R.k_vh, rad2deg(R.k_th), rad2deg(R.k_u), rad2deg(R.k_I), ...
              double(R.k_sat), xpl, xs];
         archivoCsv = fullfile(dirRes, sprintf('D4_%s_%s_%s.csv', mdl, ensayo, suf));
-        bop_util.escribir_csv(archivoCsv, {'t_cap_s','r_mm','xh_mm','vh_mm_s','thcmd_deg','u_deg','I_deg', ...
+        bop_comun.escribir_csv(archivoCsv, {'t_cap_s','r_mm','xh_mm','vh_mm_s','thcmd_deg','u_deg','I_deg', ...
             'saturado','x_plato_mm','xh_script_mm'}, T);
 
         filas(end+1,:) = {mdl, ensayo, suf, M.tr, M.ts, M.Mp, M.ess, M.max_abs_xhat, M.max_abs_x_plato, ...
@@ -148,7 +148,7 @@ fprintf('\nResultados en %s\nFIN D4\n', dirRes);
 
 % ======================================================================
 function cfg = cfg_desde_mil(P, C, mil, ideal, usar_aw)
-cfg = bop_util.bop_mil_config(P, C);
+cfg = bop_comun.bop_mil_config(P, C);
 cfg.kalman_sigma_a = C.kalman_sigma_a;
 cfg.kalman_sigma_m = C.kalman_sigma_m;
 cfg.omega_n_servo  = C.omega_n_servo;

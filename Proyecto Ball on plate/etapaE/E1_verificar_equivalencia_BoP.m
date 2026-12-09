@@ -22,7 +22,7 @@ clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
 raiz = fileparts(carpeta);
-addpath(carpeta, fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), ...
+addpath(raiz, carpeta, fullfile(raiz,'etapaA'), fullfile(raiz,'etapaA','funciones'), ...
         fullfile(raiz,'etapaC'), fullfile(raiz,'etapaC','funciones'), fullfile(raiz,'etapaD','funciones'));
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
@@ -38,7 +38,7 @@ tol = 1e-12;
 S = load(fullfile(raiz,'etapaC','resultados','C1_controlador.mat'));
 C = S.Ctrl;
 P = A0_parametros_BoP();
-base = bop_util.bop_mil_config(P, C);
+base = bop_comun.bop_mil_config(P, C);
 base.kalman_sigma_a = C.kalman_sigma_a;  base.kalman_sigma_m = C.kalman_sigma_m;
 base.omega_n_servo = C.omega_n_servo;
 
@@ -80,13 +80,13 @@ for k = 1:numel(pruebas)
         [th(j), I(j), sat(j)] = ley_control_BoP_bloque(p.r(j), p.xh(j), p.vh(j), p.hab(j), ...
             C.Kp, C.Ki, C.Kd, C.Ts, C.th_lim, C.e_clip, C.v_int, C.Nq);
     end
-    resA(k,:) = [max(abs(th - p.th)) bop_util.rmse_v(th - p.th) isequal(th, p.th) ...
-                 max(abs(I - p.I)) bop_util.rmse_v(I - p.I) sum(sat ~= p.sat)];
+    resA(k,:) = [max(abs(th - p.th)) bop_comun.rmse_v(th - p.th) isequal(th, p.th) ...
+                 max(abs(I - p.I)) bop_comun.rmse_v(I - p.I) sum(sat ~= p.sat)];
     fprintf('  %-14s eje %d: th max|dif| = %.3g, igual = %d | I max|dif| = %.3g | saturado distinto en %d\n', ...
         p.caso, p.eje, resA(k,1), resA(k,3), resA(k,4), resA(k,6));
 end
 okA = all(resA(:,1) <= tol & resA(:,4) <= tol & resA(:,6) == 0);
-fprintf('  Parte A: %s\n', bop_util.pasa_falla(okA));
+fprintf('  Parte A: %s\n', bop_comun.pasa_falla(okA));
 
 %% 3. Parte B: Controller_BoP.slx
 fprintf('\n=== Parte B: Controller_BoP.slx (sim) vs MIL ===\n');
@@ -117,17 +117,17 @@ else
         if numel(th) ~= n
             error('E1:Muestras','%s eje %d: el modelo devolvio %d muestras y el MIL %d.', p.caso, p.eje, numel(th), n);
         end
-        resB(k,:) = [max(abs(th - p.th)) bop_util.rmse_v(th - p.th) isequal(th, p.th) ...
-                     max(abs(I - p.I)) bop_util.rmse_v(I - p.I) sum(sat ~= p.sat)];
+        resB(k,:) = [max(abs(th - p.th)) bop_comun.rmse_v(th - p.th) isequal(th, p.th) ...
+                     max(abs(I - p.I)) bop_comun.rmse_v(I - p.I) sum(sat ~= p.sat)];
         fprintf('  %-14s eje %d: th max|dif| = %.3g, RMSE = %.3g, igual = %d | I max|dif| = %.3g | saturado distinto en %d\n', ...
             p.caso, p.eje, resB(k,1), resB(k,2), resB(k,3), resB(k,4), resB(k,6));
         series{k} = [(0:n-1)' t p.r p.xh p.vh double(p.hab) p.th th th - p.th p.I I I - p.I double(p.sat) double(sat)];
-        bop_util.escribir_csv(fullfile(dirRes, sprintf('E1_caso_%s_eje%d.csv', p.caso, p.eje)), ...
+        bop_comun.escribir_csv(fullfile(dirRes, sprintf('E1_caso_%s_eje%d.csv', p.caso, p.eje)), ...
             {'k','t_s','r_mm','xh_mm','vh_mm_s','habilitado','th_MIL_rad','th_SLX_rad','dif_th_rad', ...
              'I_MIL_rad','I_SLX_rad','dif_I_rad','sat_MIL','sat_SLX'}, series{k});
     end
     okB = all(resB(:,1) <= tol & resB(:,4) <= tol & resB(:,6) == 0);
-    txtB = bop_util.pasa_falla(okB);
+    txtB = bop_comun.pasa_falla(okB);
     fprintf('  Parte B: %s (criterio max|dif| <= %.0e)\n', txtB, tol);
 end
 
@@ -141,5 +141,5 @@ for k = 1:numel(pruebas)
 end
 fclose(fid);
 save(fullfile(dirRes,'E1_resultados.mat'), 'resA', 'resB', 'okA', 'okB', 'txtB', 'tol');
-fprintf('\nResultado: Parte A %s, Parte B %s\n', bop_util.pasa_falla(okA), txtB);
+fprintf('\nResultado: Parte A %s, Parte B %s\n', bop_comun.pasa_falla(okA), txtB);
 fprintf('FIN E1\n');

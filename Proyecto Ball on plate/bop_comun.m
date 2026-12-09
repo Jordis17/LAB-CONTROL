@@ -1,14 +1,14 @@
-classdef bop_util
-%BOP_UTIL  Funciones auxiliares compartidas por varias etapas.
-%  Antes eran archivos .m sueltos en las carpetas funciones/ de cada etapa.
-%  Se llaman como bop_util.<nombre>(...).
+classdef bop_comun
+%BOP_COMUN  Funciones auxiliares que comparten varias etapas del proyecto.
+%  Las de una sola etapa viven en la subcarpeta funciones/ de esa etapa.
+%  Se llaman como bop_comun.<nombre>(...).
 
     methods (Static)
 
         function [th, atraso, coincide] = b3_alinear_telemetria(L)
         %B3_ALINEAR_TELEMETRIA Inclinacion pedida al plato en el instante de cada fila del log.
         %
-        %   [th, atraso, coincide] = bop_util.b3_alinear_telemetria(L)
+        %   [th, atraso, coincide] = bop_comun.b3_alinear_telemetria(L)
         %
         % th (n x 2, deg): ultima orden de inclinacion que la ESP32 mando al plato y
         % que la PC ya habia recibido al capturar la fila k (tel_thx, tel_thy,
@@ -46,7 +46,7 @@ classdef bop_util
         function x = b_corregir_inclinacion(Xm, th, P)
         %B_CORREGIR_INCLINACION Posicion sobre el plato a partir de la de la camara (un eje).
         %
-        %   x = bop_util.b_corregir_inclinacion(Xm, th, P)
+        %   x = bop_comun.b_corregir_inclinacion(Xm, th, P)
         %
         % Invierte, en un eje, el modelo de medicion de la Etapa A (bop_medicion):
         %   p1 = x cos(th) - h sin(th),  p3 = x sin(th) + h cos(th)
@@ -62,9 +62,9 @@ classdef bop_util
         function th = bop_cinematica_directa(phi, P, modo, th0)
         %BOP_CINEMATICA_DIRECTA Inclinacion del plato para unos angulos de servo.
         %
-        %   th = bop_util.bop_cinematica_directa(phi, P)              modo '3D'
-        %   th = bop_util.bop_cinematica_directa(phi, P, 'plano')
-        %   th = bop_util.bop_cinematica_directa(phi, P, modo, th0)   con valor inicial
+        %   th = bop_comun.bop_cinematica_directa(phi, P)              modo '3D'
+        %   th = bop_comun.bop_cinematica_directa(phi, P, 'plano')
+        %   th = bop_comun.bop_cinematica_directa(phi, P, modo, th0)   con valor inicial
         %
         % Resuelve bop_cinematica_inversa(th) = phi con Newton y jacobiano numerico.
         % Devuelve NaN si no converge.
@@ -102,8 +102,8 @@ classdef bop_util
 
         function E = bop_controlador_estado0(C)
         %BOP_CONTROLADOR_ESTADO0 Estado inicial del controlador de un eje.
-        %   E = bop_util.bop_controlador_estado0()     PID (estrategia 1)
-        %   E = bop_util.bop_controlador_estado0(C)    segun C.tipo ('PID' o 'LQR')
+        %   E = bop_comun.bop_controlador_estado0()     PID (estrategia 1)
+        %   E = bop_comun.bop_controlador_estado0(C)    segun C.tipo ('PID' o 'LQR')
         E.I = 0;     % integrador [rad] (PID)
         E.nq = 0;    % cuadros seguidos con |v_hat| < v_int (PID)
         if nargin >= 1 && isfield(C, 'tipo') && strcmp(C.tipo, 'LQR')
@@ -140,7 +140,7 @@ classdef bop_util
         function M = bop_modelo_lqr(P, tau_d)
         %BOP_MODELO_LQR Modelo discreto de diseno del LQR para UN eje.
         %
-        %   M = bop_util.bop_modelo_lqr(P, tau_d)
+        %   M = bop_comun.bop_modelo_lqr(P, tau_d)
         %
         % Planta de diseno: doble integrador xdd = -c*g*th (sin los ceros de la Etapa A,
         % igual que el diseno del PID), con un retardo de entrada tau_d que representa
@@ -154,7 +154,7 @@ classdef bop_util
         % Con referencia constante, e cumple la misma dinamica que x.
 
         c = P.c_rod;  g = P.g;  Ts = P.Ts;
-        Dm = bop_util.bop_discretizar([0 1; 0 0], [0; -c*g], [1 0], 0, Ts, tau_d);
+        Dm = bop_comun.bop_discretizar([0 1; 0 0], [0; -c*g], [1 0], 0, Ts, tau_d);
         n = size(Dm.A,1);                       % 2 + d
         A = zeros(n+1);  B = zeros(n+1,1);
         A(1:n,1:n) = Dm.A;  B(1:n) = Dm.B;
@@ -166,7 +166,7 @@ classdef bop_util
         function E = bop_terminos_error(R, P, L)
         %BOP_TERMINOS_ERROR Descompone el error de aceleracion del modelo lineal (eje X).
         %
-        %   E = bop_util.bop_terminos_error(R, P, L)     R de bop_simular_triplete
+        %   E = bop_comun.bop_terminos_error(R, P, L)     R de bop_simular_triplete
         %
         % Sobre la trayectoria del modelo NO lineal se evalua
         %   e_total   = xdd_no_lineal - xdd_lineal,  xdd_lineal = c*(-g*thx + h_ef*thxdd)
@@ -203,7 +203,7 @@ classdef bop_util
         % x_plato se interpola del registro continuo a los instantes de captura.
         xp = interp1(R.t, R.x, R.k_tcap);
         thp = interp1(R.t, R.th, R.k_tcap);
-        bop_util.escribir_csv(fullfile(dirRes, ['D_caso_' nombre '.csv']), ...
+        bop_comun.escribir_csv(fullfile(dirRes, ['D_caso_' nombre '.csv']), ...
             {'t_cap_s','t_calc_s','r_x_mm','r_y_mm','y_x_mm','y_y_mm','xh_x_mm','xh_y_mm', ...
              'vh_x_mm_s','vh_y_mm_s','thcmd_x_deg','thcmd_y_deg','u_x_deg','u_y_deg', ...
              'sat_x','sat_y','I_x_deg','I_y_deg','x_plato_mm','y_plato_mm','thx_plato_deg','thy_plato_deg'}, ...
@@ -218,12 +218,12 @@ classdef bop_util
 
         function imprimir_requisitos(M, Rq)
         %IMPRIMIR_REQUISITOS Metricas del ensayo de requisitos y verificacion explicita.
-        bop_util.imprimir_metricas_D(M);
+        bop_comun.imprimir_metricas_D(M);
         fprintf('  Verificacion de requisitos:\n');
-        fprintf('    R1 ts  = %5.2f s   <= %.1f s   -> %s\n', M.ts, Rq.ts_max_s, bop_util.sino(M.cumple.ts));
-        fprintf('    R2 Mp  = %5.1f %%   <= %.0f %%    -> %s\n', M.Mp, Rq.Mp_max_pct, bop_util.sino(M.cumple.Mp));
-        fprintf('    R3 ess = %5.2f mm  <= %.1f mm  -> %s\n', M.ess, Rq.ess_max_mm, bop_util.sino(M.cumple.ess));
-        fprintf('    R4 max|x| (plato) = %5.1f mm <= %.0f mm -> %s\n', M.max_abs_x_plato, Rq.x_lim_mm, bop_util.sino(M.cumple.pared));
+        fprintf('    R1 ts  = %5.2f s   <= %.1f s   -> %s\n', M.ts, Rq.ts_max_s, bop_comun.sino(M.cumple.ts));
+        fprintf('    R2 Mp  = %5.1f %%   <= %.0f %%    -> %s\n', M.Mp, Rq.Mp_max_pct, bop_comun.sino(M.cumple.Mp));
+        fprintf('    R3 ess = %5.2f mm  <= %.1f mm  -> %s\n', M.ess, Rq.ess_max_mm, bop_comun.sino(M.cumple.ess));
+        fprintf('    R4 max|x| (plato) = %5.1f mm <= %.0f mm -> %s\n', M.max_abs_x_plato, Rq.x_lim_mm, bop_comun.sino(M.cumple.pared));
         end
 
         function imprimir_metricas_D(M)
@@ -243,8 +243,8 @@ classdef bop_util
         function pend = pendiente_servo_plato(P)
         %PENDIENTE_SERVO_PLATO dth/dphi del mecanismo en el neutro (eje X) [rad/rad].
         e = 1e-6;
-        thp = bop_util.bop_cinematica_directa([ e; 0], P);
-        thm = bop_util.bop_cinematica_directa([-e; 0], P);
+        thp = bop_comun.bop_cinematica_directa([ e; 0], P);
+        thm = bop_comun.bop_cinematica_directa([-e; 0], P);
         pend = (thp(1) - thm(1))/(2*e);
         end
 
@@ -261,7 +261,7 @@ classdef bop_util
 
         function cfg = setP(cfg, campo, valor)
         %SETP Copia de una configuracion MIL con un parametro de la planta cambiado.
-        cfg.P = bop_util.bop_param_con(cfg.P, campo, valor);
+        cfg.P = bop_comun.bop_param_con(cfg.P, campo, valor);
         end
 
         function cfg = setc(cfg, campo, valor)
@@ -284,7 +284,7 @@ classdef bop_util
         %BOP_LAZO_LINEAL Lazo lineal discreto de un eje: respuesta en frecuencia,
         % margenes y polos de lazo cerrado.
         %
-        %   S = bop_util.bop_lazo_lineal(P, L, C, tau, w)
+        %   S = bop_comun.bop_lazo_lineal(P, L, C, tau, w)
         %
         %   P, L   parametros y modelo lineal de la Etapa A
         %   C      controlador (Kp, Ki, Kd, Ts, Kf = ganancia del Kalman)
@@ -302,7 +302,7 @@ classdef bop_util
             w = logspace(-1, log10(0.999*pi/C.Ts), 4000);
         end
         Ts = C.Ts;
-        Dm = bop_util.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), Ts, tau);
+        Dm = bop_comun.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), Ts, tau);
         F  = [1 Ts; 0 1];  H = [1 0];
         Af = (eye(2) - C.Kf*H)*F;            % x_hat[k] = Af*x_hat[k-1] + Kf*y[k]
         n  = size(Dm.A,1);
@@ -359,9 +359,9 @@ classdef bop_util
 
         function Pn = bop_param_con(P, campo, valor)
         %BOP_PARAM_CON Copia de P con un parametro cambiado y sus derivados actualizados.
-        %   Pn = bop_util.bop_param_con(P, 'c_rod', 0.685)
-        %   Pn = bop_util.bop_param_con(P, 'h_sup', 40)
-        %   Pn = bop_util.bop_param_con(P, 'omega_srv', deg2rad(60)/0.08)
+        %   Pn = bop_comun.bop_param_con(P, 'c_rod', 0.685)
+        %   Pn = bop_comun.bop_param_con(P, 'h_sup', 40)
+        %   Pn = bop_comun.bop_param_con(P, 'omega_srv', deg2rad(60)/0.08)
         Pn = P;
         Pn.(campo) = valor;
         switch campo
@@ -384,7 +384,7 @@ classdef bop_util
         function Dm = bop_discretizar(A, B, C, D, Ts, tau)
         %BOP_DISCRETIZAR Discretizacion ZOH exacta con retardo de entrada tau >= 0.
         %
-        %   Dm = bop_util.bop_discretizar(A, B, C, D, Ts, tau)
+        %   Dm = bop_comun.bop_discretizar(A, B, C, D, Ts, tau)
         %
         % Sistema continuo  xdot = A x + B u(t - tau),  y = C x + D u(t - tau),
         % con u constante por tramos de largo Ts (ZOH). Una sola entrada.
@@ -447,8 +447,8 @@ classdef bop_util
         function M = bop_metricas_respuesta(R, eje, Rq, t_ini)
         %BOP_METRICAS_RESPUESTA Metricas de un ensayo con las definiciones de C0_requisitos_BoP.
         %
-        %   M = bop_util.bop_metricas_respuesta(R, eje, Rq)          ensayo desde t_espera
-        %   M = bop_util.bop_metricas_respuesta(R, eje, Rq, t_ini)   ensayo que empieza en t_ini
+        %   M = bop_comun.bop_metricas_respuesta(R, eje, Rq)          ensayo desde t_espera
+        %   M = bop_comun.bop_metricas_respuesta(R, eje, Rq, t_ini)   ensayo que empieza en t_ini
         %
         % Senal: x_hat del Kalman en los instantes de captura (R.k_tcap, R.k_xh).
         % x0 = promedio de x_hat en los 0,3 s previos a t_ini (o el primer cuadro si
@@ -510,7 +510,7 @@ classdef bop_util
         function cfg = bop_mil_config(P, C)
         %BOP_MIL_CONFIG Configuracion nominal de una simulacion MIL (ver bop_mil_simular).
         %
-        %   cfg = bop_util.bop_mil_config(P, C)   y luego se cambian los campos del caso.
+        %   cfg = bop_comun.bop_mil_config(P, C)   y luego se cambian los campos del caso.
         %
         % Todos los casos de la Etapa D parten de aqui, asi que comparten planta,
         % Ts, retardo, configuracion numerica y condiciones, salvo lo que el caso
@@ -547,7 +547,7 @@ classdef bop_util
         function escribir_csv(archivo, encabezados, datos)
         %ESCRIBIR_CSV CSV con encabezado, separador coma y punto decimal.
         %
-        %   bop_util.escribir_csv(archivo, {'t_s','x_mm'}, [t x])
+        %   bop_comun.escribir_csv(archivo, {'t_s','x_mm'}, [t x])
         %
         % Se usa en lugar de writetable para que el formato sea identico en
         % cualquier version de MATLAB (y para no depender de tablas).

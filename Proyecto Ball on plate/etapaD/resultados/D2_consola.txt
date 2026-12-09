@@ -66,5 +66,5 @@ Los dos: th_lim = 10.0 deg, Kalman sigma_a = 500, sigma_m = 1, servo omega_n = 5
   c = 0,2 y retardo 0,3 s     PID     NaN    65.4    0.45      101.5      NO CUMPLE
   c = 0,2 y retardo 0,3 s     LQR     NaN    69.4   32.03      103.3      NO CUMPLE
 
-Resultados en C:\Claude\LAB CONTROL\LAB-CONTROL\Proyecto Ball on plate\etapaD\resultados
+Resultados en etapaD\resultados
 FIN D2

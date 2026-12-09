@@ -5,8 +5,8 @@
 
 \begin{document}
 
-\title{Diseño basado en modelos de controladores PID y LQR para\\
-una planta \emph{Ball on Plate} de dos grados de libertad}
+\title{Diseño basado en modelos de controladores PID y LQR para una
+planta \emph{Ball on Plate} de dos grados de libertad}
 
 \author{%
 \IEEEauthorblockN{Abner López Méndez, 2022273075 \qquad Jordi Segura Chinchilla, 2022240646\\
@@ -33,7 +33,8 @@ ganancia efectiva de rodadura de \numrange{0.12}{0.28}, frente a \num{0.714} del
 retardo de unos \SI{0.3}{\second} y una zona muerta cercana a \SI{1}{\degree}, atribuidos a la
 holgura del mecanismo. En la planta real, con el PID, la bola siguió un círculo de \SI{45}{\milli\metre} con un error
 mediano de \SI{30}{\milli\metre}, pero los escalones no se establecieron. El LQR, probado después
-en el prototipo, redujo el error de los círculos a unos \SI{20}{\milli\metre}.
+en otro ensayo sobre el prototipo con círculos de \SI{50}{\milli\metre}, los siguió con un error
+mediano de \SIrange{19}{24}{\milli\metre}, contra \SIrange{87}{95}{\milli\metre} del PID.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -50,7 +51,6 @@ integración condicional, SIL, PIL, ESP32, Embedded Coder.
 \input{sec/07_discusion}
 \input{sec/08_conclusiones}
 
-\balance
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 

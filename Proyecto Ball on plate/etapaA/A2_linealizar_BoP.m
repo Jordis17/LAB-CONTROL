@@ -27,7 +27,8 @@
 clearvars; close all; clc;
 
 carpeta = fileparts(mfilename('fullpath'));
-addpath(fullfile(carpeta,'funciones'));
+raiz = fileparts(carpeta);
+addpath(raiz, fullfile(carpeta,'funciones'));   % raiz: bop_comun
 dirRes = fullfile(carpeta,'resultados');
 if ~isfolder(dirRes), mkdir(dirRes); end
 archivoConsola = fullfile(dirRes,'A2_consola.txt');
@@ -123,8 +124,8 @@ fprintf('  Esperado: [1 0 -h 0; 0 1 0 -h] con h = %.3f mm\n', P.h);
 
 %% 3. Modelo discreto
 fprintf('\n=== 3. Modelo discreto (ZOH, Ts = %.4f s) ===\n', P.Ts);
-Dsin = bop_util.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), P.Ts, 0);
-Dcon = bop_util.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), P.Ts, P.retardo);
+Dsin = bop_comun.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), P.Ts, 0);
+Dcon = bop_comun.bop_discretizar(L.A, L.B, L.C(2,:), L.D(2), P.Ts, P.retardo);
 fprintf('  Sin retardo (salida Xm):\n');
 imprimir_discreto(Dsin);
 fprintf('  Con retardo %.4f s (%s) = (%d - 1)*Ts + %.4f s:\n', P.retardo, P.estado.retardo, Dcon.d, Dcon.tau1);
@@ -142,7 +143,7 @@ if usar_cst
 end
 
 %% 4. Comparacion lineal vs no lineal
-pend = bop_util.pendiente_servo_plato(P);
+pend = bop_comun.pendiente_servo_plato(P);
 omega_plato = pend*P.omega_srv;
 fprintf('\n=== 4. Comparacion modelo lineal vs no lineal ===\n');
 fprintf('  Entrada: triplete +A (T), -A (2T), +A (T), transiciones de coseno alzado.\n');
@@ -167,9 +168,9 @@ for i = 1:numel(A_casos_deg)
         t0 = t_reposo + tr/2;          % la primera transicion empieza en t_reposo, con todo en reposo
         t_fin = t0 + 4*T + tr + t_post;
         R = bop_simular_triplete(P, L, A, 0, T, t0, t0, tr, t_fin, dt_salida);
-        Mx = bop_util.bop_metricas_error(R.t, R.x_nl,  R.x_li,  0, t_fin);
-        Mm = bop_util.bop_metricas_error(R.t, R.Xm_nl, R.Xm_li, 0, t_fin);
-        E  = bop_util.bop_terminos_error(R, P, L);
+        Mx = bop_comun.bop_metricas_error(R.t, R.x_nl,  R.x_li,  0, t_fin);
+        Mm = bop_comun.bop_metricas_error(R.t, R.Xm_nl, R.Xm_li, 0, t_fin);
+        E  = bop_comun.bop_terminos_error(R, P, L);
         fprintf('  Caso A = %4.1f deg, transicion %s (T = %.3f s, tr = %.3f s, max|thd| = %.1f deg/s):\n', ...
             A_casos_deg(i), modos{m}, T, tr, rad2deg(max(abs(R.thxd))));
         imprimir_metricas('x  (plato) ', Mx);
@@ -178,7 +179,7 @@ for i = 1:numel(A_casos_deg)
         imprimir_terminos(E);
         if R.toca_pared, fprintf('    AVISO: la bola del modelo no lineal pasa |x| = %.0f mm.\n', P.x_max); end
         nombre = sprintf('A2_comparacion_A%02d_%s.csv', A_casos_deg(i), modos{m});
-        bop_util.escribir_csv(fullfile(dirRes,nombre), ...
+        bop_comun.escribir_csv(fullfile(dirRes,nombre), ...
             {'t_s','thx_deg','thxd_deg_s','x_nl_mm','x_li_mm','err_x_mm','Xm_nl_mm','Xm_li_mm','err_Xm_mm', ...
              'eacc_total_mm_s2','eacc_sen_mm_s2','eacc_centrif_mm_s2','eacc_resto_mm_s2'}, ...
             [R.t rad2deg(R.thx) rad2deg(R.thxd) R.x_nl R.x_li R.x_li-R.x_nl R.Xm_nl R.Xm_li R.Xm_li-R.Xm_nl ...
@@ -200,8 +201,8 @@ A = deg2rad(A2ej_deg);
 t0 = t_reposo + tr/2;
 t_fin = t0 + 4.5*T + tr + t_post;
 R = bop_simular_triplete(P, L, A, A, T, t0, t0+T/2, tr, t_fin, dt_salida);
-Mx2 = bop_util.bop_metricas_error(R.t, R.x_nl, R.x_li, 0, t_fin);
-My2 = bop_util.bop_metricas_error(R.t, R.y_nl, R.y_li, 0, t_fin);
+Mx2 = bop_comun.bop_metricas_error(R.t, R.x_nl, R.x_li, 0, t_fin);
+My2 = bop_comun.bop_metricas_error(R.t, R.y_nl, R.y_li, 0, t_fin);
 % Para aislar el acople: el eje Y solo, con el mismo perfil y el mismo desfase.
 R1 = bop_simular_triplete(P, L, 0, A, T, t0, t0+T/2, tr, t_fin, dt_salida);
 dy_acople = R.y_nl - R1.y_nl;
@@ -212,7 +213,7 @@ imprimir_metricas('x       ', Mx2);
 imprimir_metricas('y       ', My2);
 fprintf('    Efecto del acople (no lineal 2 ejes - no lineal 1 eje): max|dx| = %.3f mm, max|dy| = %.3f mm\n', ...
     max(abs(dx_acople)), max(abs(dy_acople)));
-bop_util.escribir_csv(fullfile(dirRes,'A2_comparacion_2ejes.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'A2_comparacion_2ejes.csv'), ...
     {'t_s','thx_deg','thy_deg','x_nl_mm','x_li_mm','y_nl_mm','y_li_mm','err_x_mm','err_y_mm','dx_acople_mm','dy_acople_mm'}, ...
     [R.t rad2deg(R.thx) rad2deg(R.thy) R.x_nl R.x_li R.y_nl R.y_li R.x_li-R.x_nl R.y_li-R.y_nl dx_acople dy_acople]);
 caso2ejes = struct('A_deg',A2ej_deg,'T',T,'tr',tr,'Mx',Mx2,'My',My2, ...
@@ -237,16 +238,16 @@ for m = 1:numel(modos)
         t0 = t_reposo + tr/2;
         t_fin = t0 + 4*T + tr + t_post;
         R = bop_simular_triplete(P, L, A, 0, T, t0, t0, tr, t_fin, dt_salida);
-        Mx = bop_util.bop_metricas_error(R.t, R.x_nl,  R.x_li,  0, t_fin);
-        Mm = bop_util.bop_metricas_error(R.t, R.Xm_nl, R.Xm_li, 0, t_fin);
-        E  = bop_util.bop_terminos_error(R, P, L);
+        Mx = bop_comun.bop_metricas_error(R.t, R.x_nl,  R.x_li,  0, t_fin);
+        Mm = bop_comun.bop_metricas_error(R.t, R.Xm_nl, R.Xm_li, 0, t_fin);
+        E  = bop_comun.bop_terminos_error(R, P, L);
         B(k,:) = [A_barrido_deg(i) m T tr rad2deg(max(abs(R.thxd))) Mx.max_ref Mx.max_err Mx.rel_pct Mx.rmse ...
                   Mm.max_err Mm.rel_pct E.th_eq_sen_deg E.th_eq_cf_deg];
         fprintf('  %-7s %5.1f  %6.3f %6.3f %8.1f %10.2f %11.3f %7.2f %7.2f %12.4f %13.4f\n', ...
             modos{m}, B(k,[1 3 4 5 6 7 8 11 12 13]));
     end
 end
-bop_util.escribir_csv(fullfile(dirRes,'A2_barrido_amplitud.csv'), ...
+bop_comun.escribir_csv(fullfile(dirRes,'A2_barrido_amplitud.csv'), ...
     {'A_deg','modo_1rapida_2lenta','T_s','tr_s','max_thd_deg_s','max_x_nl_mm','max_err_x_mm','err_rel_x_pct','rmse_x_mm', ...
      'max_err_Xm_mm','err_rel_Xm_pct','th_eq_sen_deg','th_eq_centrif_deg'}, B);
 A_valido = NaN(2,2);

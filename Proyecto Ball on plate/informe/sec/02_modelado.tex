@@ -41,7 +41,7 @@ ejes en el punto de operación no tiene términos cruzados (diferencia relativa 
 \num{1.7e-13}), así que a primer orden los ejes quedan desacoplados y se tratan como dos lazos
 SISO iguales. La Tabla~\ref{tab:fisico} resume los valores con la geometría del diseño.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Modelo lineal por eje con los parámetros del diseño ($c = 5/7$,
 $\hsup = \SI{49}{\milli\metre}$, $h = \SI{69}{\milli\metre}$, $r_b = \SI{20}{\milli\metre}$).
 Fuente: \texttt{etapaA/resultados/A2\_consola.txt}.}
@@ -82,7 +82,7 @@ transiciones rápidas. El término dominante no es el seno, que a \SI{13}{\degre
 el cuadrado de la velocidad del plato. Por eso conviene que el controlador no pida cambios
 bruscos de inclinación.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{axis}[estilo, height=3.2cm, xlabel={Amplitud del triplete $A$ (\si{\degree})},
@@ -165,17 +165,19 @@ $\Ts$ fijo, en cada cuadro se mide $\Delta t_k$ con un reloj monotónico y se re
 transición y la covarianza del ruido de proceso,
 
 \begin{equation}
-\mathbf{F}(\Delta t_k) =
+\begin{aligned}
+\mathbf{F}(\Delta t_k) &=
 \begin{bmatrix}
 \mathbf{I}_2 & \Delta t_k\,\mathbf{I}_2 \\
 \mathbf{0}   & \mathbf{I}_2
-\end{bmatrix},
-\qquad
-\mathbf{Q}(\Delta t_k) = \sigma_a^{2}
+\end{bmatrix},\\
+\mathbf{Q}(\Delta t_k) &= \sigma_a^{2}
 \begin{bmatrix}
-\dfrac{\Delta t_k^{4}}{4}\,\mathbf{I}_2 & \dfrac{\Delta t_k^{3}}{2}\,\mathbf{I}_2 \\[8pt]
-\dfrac{\Delta t_k^{3}}{2}\,\mathbf{I}_2 & \Delta t_k^{2}\,\mathbf{I}_2
-\end{bmatrix}.
+\dfrac{\Delta t_k^{4}}{4} & \dfrac{\Delta t_k^{3}}{2} \\
+\dfrac{\Delta t_k^{3}}{2} & \Delta t_k^{2}
+\end{bmatrix}
+\otimes \mathbf{I}_2.
+\end{aligned}
 \label{eq:kalmanFQ}
 \end{equation}
 
@@ -213,7 +215,7 @@ Antes de identificar la dinámica de la bola se midieron, sobre el prototipo, lo
 cadena que el modelo trataba como ideales. La Tabla~\ref{tab:caracterizacion} resume las
 mediciones.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Mediciones de la cadena de medición y del actuador sobre el prototipo. Fuente:
 \texttt{datos\_prototipo/camara/} y \texttt{datos\_prototipo/mecanica/}.}
 \label{tab:caracterizacion}
@@ -276,7 +278,7 @@ Eso indica que el efecto no viene de la bola sino del mecanismo: holgura de rót
 respuesta del servo a cambios pequeños, que quedan dentro de la perturbación de
 $\pm\SI{1.5}{\degree}$ del ensayo.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Parámetros identificados en lazo cerrado (B3) por ensayo, en el formato eje X / eje
 Y. $\tau$ es el óptimo de cada eje. ZM: zona muerta equivalente, en grados pedidos. ---: no
 registrado. Fuente: corridas de B3 sobre cada ensayo, \texttt{etapaB/resultados/}.}
@@ -309,7 +311,7 @@ posición y la velocidad de los primeros seis cuadros de cada ventana se predije
 \SI{0.8}{\second} siguientes sin reajustar parámetros. La Tabla~\ref{tab:validacion} compara el
 modelo identificado con el del diseño (Sección~II-A) para el ensayo más reciente.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Validación del modelo identificado con \texttt{151156} sobre los datos de
 \texttt{112242}, frente al modelo nominal ($c = 5/7$, $b = 0$, $f = 0$,
 $\tau = \SI{75}{\milli\second}$). Predicción de
@@ -362,7 +364,7 @@ La Fig.~\ref{fig:validacion} muestra algunas ventanas de la validación. El mode
 la tendencia de la bola, pero en varias ventanas se separa de la medición de forma sostenida,
 que es lo que indica la autocorrelación del residuo.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=1 by 2, vertical sep=0.5cm}, estilo, height=2.9cm,

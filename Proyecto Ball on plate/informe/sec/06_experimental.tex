@@ -6,7 +6,7 @@ de dato. En la copia cambian solo la placa, que es la ESP32, y el periodo de eje
 el controlador corre una vez por cada trama recibida. El lazo físico está en
 \texttt{BoP\_Implementation.slx} (Fig.~\ref{fig:impl}), sin modelo de planta.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[font=\scriptsize, >=stealth,
   caja/.style={draw, rounded corners=1pt, align=center, minimum height=0.7cm, inner sep=2pt},
@@ -58,7 +58,7 @@ los \SI{17}{bytes} de carga útil (Tabla~\ref{tab:trama}). El campo \texttt{esta
 cuando la estimación es válida y \num{0} cuando la visión perdió la bola o el programa de la PC
 terminó, que es lo que le ordena a la ESP32 nivelar el plato y congelar el integrador.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Trama binaria de la PC a la ESP32 (\SI{20}{bytes}, \emph{little-endian}).}
 \label{tab:trama}
 \centering
@@ -109,7 +109,7 @@ definiciones de la Sección~I, junto con las del MIL para escalones de \SI{50}{\
 D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de requisitos de
 \SI{100}{\milli\metre}, pero sirve para comparar el orden de magnitud.
 
-\begin{figure}[!t]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=1 by 2, vertical sep=0.5cm}, estilo, height=2.6cm,
@@ -142,7 +142,7 @@ D4). No es el mismo ensayo, porque en el prototipo no se corrió el ensayo de re
 \label{fig:exp}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Escalones en el prototipo (\texttt{sesion\_20261113\_105834}, tramos de
 \SI{4.8}{\second}) y en MIL (D4). $\Delta$: cambio pedido desde la posición inicial; $e_{ss}$: error
 medio en el último segundo del tramo. Fuente: \texttt{informe/scripts/preparar\_datos.py} y
@@ -198,7 +198,7 @@ telemetría confirma las ganancias. La Tabla~\ref{tab:exp_lqr} compara el ensayo
 del PID. El trim y la protección del integrador no eran los mismos en las dos corridas, así que la
 comparación no es en condiciones idénticas.
 
-\begin{table}[!t]
+\begin{table}[!ht]
 \caption{Ensayo automático en el prototipo con las dos estrategias; los círculos de este ensayo
 son de \SI{50}{\milli\metre} de radio, mayores que los \SI{45}{\milli\metre} de la prueba
 funcional de la Fig.~\ref{fig:exp}, y se recorren en otra sesión. PID:
